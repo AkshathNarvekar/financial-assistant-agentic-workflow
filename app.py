@@ -42,7 +42,7 @@ BUNDLE_PATH = ROOT_DIR / "models" / "bundle_h10.pkl"
 SCORECARD_PATH = ROOT_DIR / "eval_results" / "corridor_scorecard.csv"
 COMPANIES_JSON = ROOT_DIR / "data" / "companies.json"
 HISTORICAL_JSON = ROOT_DIR / "data" / "historical_data.json"
-# Load .env
+# Load environment variables (.env locally or st.secrets on Cloud)
 _env = ROOT_DIR / ".env"
 if _env.exists():
     for line in _env.read_text().splitlines():
@@ -50,6 +50,15 @@ if _env.exists():
         if line and not line.startswith("#") and "=" in line:
             k, _, v = line.partition("=")
             os.environ.setdefault(k.strip(), v.strip())
+
+# Support Streamlit Cloud Secrets securely
+try:
+    import streamlit as st
+    for secret_key in ["GROQ_API_KEY", "GEMINI_API_KEY"]:
+        if secret_key in st.secrets:
+            os.environ.setdefault(secret_key, st.secrets[secret_key])
+except Exception:
+    pass
 
 import streamlit as st
 import pandas as pd
