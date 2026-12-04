@@ -1194,8 +1194,12 @@ elif view_mode == "MiroFish Swarm Simulation":
         m1.metric("Swarm Direction", str(consensus.get("direction", "N/A")))
         cal_conf = float(consensus.get("calibrated_confidence") or consensus.get("raw_confidence") or 0.0) * 100
         m2.metric("Calibrated Confidence", f"{cal_conf:.1f}%")
-        disagree = float(consensus.get("disagreement") or 0.0) * 100
-        m3.metric("Swarm Disagreement", f"{disagree:.1f}%")
+        disagree_obj = consensus.get("disagreement")
+        if isinstance(disagree_obj, dict):
+            disagree = float(disagree_obj.get("entropy") or 0.0) * 100
+        else:
+            disagree = float(disagree_obj or 0.0) * 100
+        m3.metric("Swarm Entropy (Disagreement)", f"{disagree:.1f}%")
         m4.metric("Decision Stance", str(decision.get("market_stance") or "N/A"))
         exp_pct = float(decision.get("suggested_exposure_pct") or 0.0)
         m5.metric("Suggested Exposure", f"{exp_pct:.0f}%")
