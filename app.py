@@ -42,6 +42,7 @@ BUNDLE_PATH = ROOT_DIR / "models" / "bundle_h10.pkl"
 SCORECARD_PATH = ROOT_DIR / "eval_results" / "corridor_scorecard.csv"
 COMPANIES_JSON = ROOT_DIR / "data" / "companies.json"
 HISTORICAL_JSON = ROOT_DIR / "data" / "historical_data.json"
+MIROFISH_RUN_JSON = ROOT_DIR / "data" / "mirofish_run.json"
 # Load environment variables (.env locally or st.secrets on Cloud)
 _env = ROOT_DIR / ".env"
 if _env.exists():
@@ -72,7 +73,7 @@ from plotly.subplots import make_subplots
 # ══════════════════════════════════════════════════════════════════════════════
 st.set_page_config(
     page_title="Financial Assistant Agentic Workflow",
-    page_icon="🤖",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -153,6 +154,15 @@ def load_index_state():
         return json.loads(INDEX_STATE.read_text(encoding="utf-8"))
     return {"confirmed_phase": "ACCUMULATION", "as_of_date": "2026-11-06", "candidate_phase": None}
 
+
+@st.cache_data(ttl=600)
+def load_mirofish_run():
+    if MIROFISH_RUN_JSON.exists():
+        try:
+            return json.loads(MIROFISH_RUN_JSON.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
 @st.cache_data(ttl=600)
 def load_scorecard():
     if SCORECARD_PATH.exists():
@@ -338,8 +348,8 @@ universe_df = load_universe_csv()
 hist_db = load_historical_database()
 
 with st.sidebar:
-    st.markdown("### 🤖 Financial Assistant")
-    st.caption("Agentic Workflow Orchestrator")
+    st.markdown("### FINANCIAL ASSISTANT")
+    st.caption("Multi-Agent Equity Intelligence")
     st.divider()
 
     st.markdown("**1. Select Stock from Universe**")
@@ -363,23 +373,24 @@ with st.sidebar:
     st.info(f"Target Asset: **{active_symbol}**")
 
     st.divider()
-    st.markdown("### 🧭 Workflow Views")
+    st.markdown("**NAVIGATION**")
     view_mode = st.radio(
         "Navigation",
         [
-            "⚡ Executive Agent Cockpit (All-in-One)",
-            "🔄 Temporal Regime Evolution (180 Bars)",
-            "📈 Conformal Price Corridor & Forward Band",
-            "🌐 Macro Climate (Tier 0 — Aarya)",
-            "🚨 Dual Veto & Risk (Tier 1 — VIX/FII/News)",
-            "📋 Indicator Ingestion & Data Lineage",
-            "✅ Verification & Kupiec Audit",
+            "Executive Cockpit",
+            "Temporal Regime Evolution",
+            "Conformal Price Corridor",
+            "Macro Climate (Tier 0)",
+            "Dual Veto & Risk (Tier 1)",
+            "MiroFish Swarm Simulation",
+            "Data Lineage & Provenance",
+            "Verification & Kupiec Audit",
         ],
         label_visibility="collapsed"
     )
 
     st.divider()
-    with st.expander("🛠️ Interactive Stress Test Sliders"):
+    with st.expander("Stress-Test Controls"):
         st.caption("Inject exogenous macro stress into Tier 1 Veto Layer:")
         sim_vix = st.slider("Simulate India VIX", 10.0, 45.0, 18.0, 0.5)
         sim_fii = st.slider("Simulate FII Net Flow (₹ Cr)", -6000, 3000, 200, 200)
@@ -547,7 +558,7 @@ composite_dilation = round(min(1.50, 1.0 + combined_penalty * 1.25), 2)
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 1: EXECUTIVE AGENT COCKPIT (ALL-IN-ONE)
 # ══════════════════════════════════════════════════════════════════════════════
-if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
+if view_mode == "Executive Cockpit":
 
     st.markdown('<div class="main-title">Financial Assistant Agentic Workflow</div>', unsafe_allow_html=True)
     st.markdown('<div class="sub-title">Autonomous 7-Agent Architecture: Macro Cycles · Micro Regimes · Dual Veto · Conformal Uncertainty</div>', unsafe_allow_html=True)
@@ -560,7 +571,7 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
     # Top Telemetry Summary
     t1, t2, t3, t4, t5 = st.columns(5)
     with t1:
-        st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Target Asset</div><div class="telemetry-val" style="color:#58a6ff;">{active_symbol}</div><small style="color:#7ee787;">● {data_source_mode}</small></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Target Asset</div><div class="telemetry-val" style="color:#58a6ff;">{active_symbol}</div><small style="color:#7ee787;">{data_source_mode}</small></div>', unsafe_allow_html=True)
     with t2:
         last_bar_date = price_df.index[-1].strftime("%d %b %Y") if not price_df.empty else "N/A"
         st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Latest Close</div><div class="telemetry-val">₹{curr_close:,.2f}</div><small style="color:#8b949e;">as of {last_bar_date}</small></div>', unsafe_allow_html=True)
@@ -581,13 +592,13 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
     col_left, col_mid, col_right = st.columns([1, 1.4, 1.2])
 
     with col_left:
-        st.markdown("### 📥 Upstream Perception Layer")
+        st.markdown("### Upstream Perception Layer")
 
         # AGENT 1: MACRO AGENT
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🌐 Agent 1: Macro & Market Cycle</span>
+                <span>Agent 1: Macro & Market Cycle</span>
                 <span class="agent-source">FRED · RBI · Wyckoff</span>
             </div>
             <small style="color:#8b949e;">Responsible for Tier 0 macro conditioning & 14-day hysteresis dwell.</small>
@@ -609,7 +620,7 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         st.markdown(f"""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🏢 Agent 2: Fundamental Research</span>
+                <span>Agent 2: Fundamental Research</span>
                 <span class="agent-source">Verified Master · yfinance</span>
             </div>
             <small style="color:#8b949e;">{co_full}</small>
@@ -624,7 +635,7 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>📈 Agent 3: Technical Strategist</span>
+                <span>Agent 3: Technical Strategist</span>
                 <span class="agent-source">OHLCV · Zero-BB Features</span>
             </div>
             <small style="color:#8b949e;">Scale-free indicators (Parkinson volatility, Yang-Zhang diffusion, ADX).</small>
@@ -635,13 +646,13 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         st.markdown('</div>', unsafe_allow_html=True)
 
     with col_mid:
-        st.markdown("### ⚙️ Reasoning & Routing Layer")
+        st.markdown("### Reasoning & Routing Layer")
 
         # AGENT 4: RISK AUDITOR & DUAL VETO
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🚨 Agent 4: Risk Auditor & Dual Veto</span>
+                <span>Agent 4: Risk Auditor & Dual Veto</span>
                 <span class="agent-source">Google RSS · Groq · VIX</span>
             </div>
             <small style="color:#8b949e;">Evaluates market-wide shock parameters and unstructured narrative news.</small>
@@ -652,15 +663,15 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
             veto_flags.append(f"News ({news_sent_label}/{news_ev_type}): −{news_penalty*100:.0f}%")
 
         if veto_flags:
-            st.error(f"⚠️ **Veto Active**: {' | '.join(veto_flags)}")
+            st.error(f"**Veto Active:** {' | '.join(veto_flags)}")
             tree_msg = "Model restricted to Tree Ensembles" if composite_force_trees else "Band dilated for narrative uncertainty"
             st.caption(f"Combined Penalty: −{combined_penalty*100:.0f}% (cap 40%) | {tree_msg}")
         else:
-            st.success("✅ **Macro Environment Nominal**: All macro veto thresholds clear.")
+            st.success("**Macro Environment Nominal:** All macro veto thresholds clear.")
             if cached_news_res is not None:
-                st.caption(f"📰 News Audit ({active_symbol}): **{news_sent_label}** · Event: `{news_ev_type}` · Penalty: `0%`")
+                st.caption(f"News Audit ({active_symbol}): **{news_sent_label}** · Event: `{news_ev_type}` · Penalty: `0%`")
             else:
-                st.caption("📰 News Audit: Run in *Dual Veto & Risk* view to include headline penalty.")
+                st.caption("News Audit: Run in *Dual Veto & Risk* view to include headline penalty.")
         st.markdown('</div>', unsafe_allow_html=True)
 
         # AGENT 5: MODEL ROUTER & SCALER
@@ -670,7 +681,7 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🔀 Agent 5: Quant Router & Scaler</span>
+                <span>Agent 5: Quant Router & Scaler</span>
                 <span class="agent-source">Bayesian Shrinkage · 7-Regimes</span>
             </div>
             <small style="color:#8b949e;">Selects optimal learner and scales prediction interval bounds.</small>
@@ -697,13 +708,13 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
             st.plotly_chart(fig_mini, use_container_width=True)
 
     with col_right:
-        st.markdown("### 🎯 Forecasting & Audit Layer")
+        st.markdown("### Forecasting & Audit Layer")
 
         # AGENT 6: CONFORMAL FORECASTER
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🔮 Agent 6: Conformal Forecaster</span>
+                <span>Agent 6: Conformal Forecaster</span>
                 <span class="agent-source">bundle_h10.pkl · 90k OOS Bars</span>
             </div>
             <small style="color:#8b949e;">Provides mathematically guaranteed coverage corridors without BB-mirroring.</small>
@@ -728,14 +739,14 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         st.markdown("""
         <div class="agent-card">
             <div class="agent-header">
-                <span>🛡️ Agent 7: Signal Verifier & Auditor</span>
+                <span>Agent 7: Signal Verifier & Auditor</span>
                 <span class="agent-source">Kupiec LR · ECE · Scorecard</span>
             </div>
             <small style="color:#8b949e;">Rigorous statistical checks verifying signal consistency.</small>
         """, unsafe_allow_html=True)
-        st.markdown(f"- **Empirical Coverage (PICP 90%)**: `{picp:.2f}%` (Pass ✅)")
-        st.markdown(f"- **Calibration Error (ECE)**: `{ece:.4f}` (< 0.02 ✅)")
-        st.markdown(f"- **BB Decoupling (ρ)**: `{decoupling:.3f}` (< 0.85 ✅)")
+        st.markdown(f"- **Empirical Coverage (PICP 90%)**: `{picp:.2f}%` (PASS)")
+        st.markdown(f"- **Calibration Error (ECE)**: `{ece:.4f}` (< 0.02 PASS)")
+        st.markdown(f"- **BB Decoupling (ρ)**: `{decoupling:.3f}` (< 0.85 PASS)")
         st.markdown("- **Signal Consistency**: Verified. No contradiction between momentum & corridor.")
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -743,8 +754,8 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 2: TEMPORAL REGIME EVOLUTION (180 BARS)
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "🔄 Temporal Regime Evolution (180 Bars)":
-    st.markdown(f"## 🔄 Temporal Regime Transitions Over Time — {active_symbol}")
+elif view_mode == "Temporal Regime Evolution":
+    st.markdown(f"## Temporal Regime Transitions Over Time — {active_symbol}")
     st.caption("Bar-by-Bar Regime Classification (Strictly No-Lookahead t-conditioned) Demonstrating Market Regime Shifts")
     st.divider()
 
@@ -808,14 +819,14 @@ elif view_mode == "🔄 Temporal Regime Evolution (180 Bars)":
         )
         st.plotly_chart(fig, use_container_width=True)
 
-        st.info("💡 **Examiner Takeaway**: Notice how the regime shifts from *Accumulation* $\\to$ *Bull Uptrend* during expansion, and snaps to *High Volatility / Shock* during rapid ATR spikes. Every label is derived strictly at bar $t$ without forward reference.")
+        st.info("**Note:** Notice how the regime shifts from *Accumulation* $\\to$ *Bull Uptrend* during expansion, and snaps to *High Volatility / Shock* during rapid ATR spikes. Every label is derived strictly at bar $t$ without forward reference.")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 3: FORWARD CONFORMAL PRICE BAND (+10D FORECAST)
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "📈 Conformal Price Corridor & Forward Band":
-    st.markdown(f"## 📈 Conformal Price Corridor & 10-Day Forward Band — {active_symbol}")
+elif view_mode == "Conformal Price Corridor":
+    st.markdown(f"## Conformal Price Corridor & 10-Day Forward Band — {active_symbol}")
     st.caption("Historical In-Sample Conformal Bands (Past 60 Bars) + Forward 10-Day Predictive Uncertainty Cone")
     st.divider()
 
@@ -925,7 +936,7 @@ elif view_mode == "📈 Conformal Price Corridor & Forward Band":
         )
 
         # Tabbed chart view: Native TradingView Engine vs Analytical Plotly
-        tab_tv, tab_pl = st.tabs(["🚀 TradingView Interactive Engine (Smooth Scroll & Pan)", "📊 Analytical Corridor View (Plotly)"])
+        tab_tv, tab_pl = st.tabs(["TradingView Interactive Engine", "Analytical Corridor View (Plotly)"])
 
         with tab_tv:
             # Prepare JSON data for TradingView Lightweight-Charts
@@ -967,7 +978,7 @@ elif view_mode == "📈 Conformal Price Corridor & Forward Band":
                 <div class="badge-bar">
                     <span class="legend-item"><span class="dot" style="background:#58a6ff;"></span> In-Sample 90% Corridor</span>
                     <span class="legend-item"><span class="dot" style="background:#f0b429;"></span> Predicted 10D Ceiling/Floor</span>
-                    <span class="legend-item" style="margin-left:auto;color:#7ee787;">💡 Smooth scroll with mouse-wheel & drag to pan seamlessly</span>
+                    <span class="legend-item" style="margin-left:auto;color:#7ee787;">Scroll to zoom · Drag to pan</span>
                 </div>
                 <div id="tv_chart"></div>
                 <script>
@@ -1044,8 +1055,8 @@ elif view_mode == "📈 Conformal Price Corridor & Forward Band":
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 4: MACRO CLIMATE (Tier 0 — Aarya)
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "🌐 Macro Climate (Tier 0 — Aarya)":
-    st.markdown("## 🌐 Tier 0: Macro Climate & Market Cycle")
+elif view_mode == "Macro Climate (Tier 0)":
+    st.markdown("## Tier 0: Macro Climate & Market Cycle")
     st.caption("Engineered by Aarya — Wyckoff 4-Phase Classification · 14-day Hysteresis Dwell · ERP Spread")
     st.divider()
 
@@ -1078,32 +1089,32 @@ elif view_mode == "🌐 Macro Climate (Tier 0 — Aarya)":
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 5: DUAL VETO & RISK
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "🚨 Dual Veto & Risk (Tier 1 — VIX/FII/News)":
-    st.markdown(f"## 🚨 Dual Veto & Shock Override Telemetry — {active_symbol}")
+elif view_mode == "Dual Veto & Risk (Tier 1)":
+    st.markdown(f"## Dual Veto & Shock Override Telemetry — {active_symbol}")
     st.caption("Layer 1: Market-Wide Fast Macro Signals (VIX, FII, USD/INR) | Layer 2: LLM Narrative News Ingestion")
     st.divider()
 
     col_v, col_n = st.columns([1, 1.2])
     with col_v:
-        st.markdown("### 🎚️ Macro & Composite Veto Status")
+        st.markdown("### Macro & Composite Veto Status")
         st.markdown(f"**Effective India VIX**: `{eff_vix}` (Threshold: > 20.0)")
         st.markdown(f"**Simulated FII Net Flow**: `₹{sim_fii} Cr` (Threshold: < -2,000 Cr)")
         st.markdown(f"**Effective USD/INR 5D ROC**: `{eff_roc}%` (Threshold: > 1.5%)")
 
         if composite_is_veto:
-            st.error("🔴 **COMPOSITE VETO STATUS: TRIGGERED**")
+            st.error("**COMPOSITE VETO STATUS: TRIGGERED**")
             st.markdown(f"- Combined Confidence Penalty Applied: **−{combined_penalty*100:.0f}%** *(Macro: −{macro_penalty*100:.0f}% + News: −{news_penalty*100:.0f}%, cap 40%)*")
             st.markdown(f"- Model Override: **{'Restricted to Tree Ensembles (XGBoost)' if composite_force_trees else 'Standard Routing (Gradient Boosting)'}**")
             st.markdown(f"- Price Band Dilation Factor: **{composite_dilation:.2f}×**")
         else:
-            st.success("🟢 **COMPOSITE VETO STATUS: NOMINAL**")
+            st.success("**COMPOSITE VETO STATUS: NOMINAL**")
             st.markdown("- System operating under standard regime routing (Dilation: `1.00×`).")
 
     with col_n:
-        st.markdown("### 📰 Multi-Channel Financial News & Sentiment Ingestion")
+        st.markdown("### Multi-Channel Financial News & Sentiment")
         st.caption("Channels: Company Wire + Moneycontrol / Economic Times Market Feeds → Groq / Gemini LLM")
 
-        if st.button("📡 Ingest Multi-Source News & Audit Narrative Risk", type="primary"):
+        if st.button("Ingest Multi-Source News & Audit Risk", type="primary"):
             co_name = profile_data.get("basic", {}).get("company", active_symbol)
             with st.spinner(f"Ingesting live headlines across channels for {active_symbol}..."):
                 headlines = fetch_multi_source_news(active_symbol, co_name)
@@ -1156,7 +1167,7 @@ elif view_mode == "🚨 Dual Veto & Risk (Tier 1 — VIX/FII/News)":
             sc3.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Severity</div><div class='telemetry-val'>{float(sev_val):.0f}/10</div></div>", unsafe_allow_html=True)
             sc4.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Confidence Penalty</div><div class='telemetry-val' style='color:#da3633;'>-{float(conf_pen)*100:.0f}%</div></div>", unsafe_allow_html=True)
             if reason_txt:
-                st.caption(f"💬 **Verdict Reason:** {reason_txt}")
+                st.caption(f"**Verdict Reason:** {reason_txt}")
         elif not shown_headlines:
             st.info("Click the button above to trigger multi-channel news ingestion and narrative sentiment evaluation.")
 
@@ -1164,8 +1175,89 @@ elif view_mode == "🚨 Dual Veto & Risk (Tier 1 — VIX/FII/News)":
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 6: INDICATOR INGESTION & DATA LINEAGE
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "📋 Indicator Ingestion & Data Lineage":
-    st.markdown("## 📋 Data Provenance & Indicator Lineage Map")
+elif view_mode == "MiroFish Swarm Simulation":
+    st.markdown("## MiroFish Swarm Simulation (18-Agent Parallel DAG)")
+    st.caption("Parallel 8-wave expert swarm simulation running independently of the sequential Tier 0-1-2 pipeline.")
+    st.divider()
+
+    mf_data = load_mirofish_run()
+    outputs = mf_data.get("outputs", {})
+    if not outputs:
+        st.warning("MiroFish run artifact not found at data/mirofish_run.json.")
+    else:
+        consensus = outputs.get("swarm_consensus", {})
+        scenario_data = outputs.get("mirofish_scenario", {})
+        decision = outputs.get("decision_intelligence", {})
+
+        # Top Swarm Summary Metrics
+        m1, m2, m3, m4, m5 = st.columns(5)
+        m1.metric("Swarm Direction", str(consensus.get("direction", "N/A")))
+        cal_conf = float(consensus.get("calibrated_confidence", 0.0)) * 100
+        m2.metric("Calibrated Confidence", f"{cal_conf:.1f}%")
+        disagree = float(consensus.get("disagreement", 0.0)) * 100
+        m3.metric("Swarm Disagreement", f"{disagree:.1f}%")
+        m4.metric("Decision Stance", str(decision.get("market_stance", "N/A")))
+        exp_pct = float(decision.get("suggested_exposure_pct", 0.0))
+        m5.metric("Suggested Exposure", f"{exp_pct:.0f}%")
+
+        st.write("")
+        col_sc, col_vt = st.columns([1.2, 1])
+
+        with col_sc:
+            st.markdown("### Simulated Forward Scenarios")
+            scenarios = scenario_data.get("scenarios", [])
+            if scenarios:
+                sc_df = pd.DataFrame([
+                    {
+                        "Scenario": s.get("name", "Scenario"),
+                        "Probability (%)": round(float(s.get("probability", 0.0)) * 100, 1),
+                        "Expected Move (%)": float(s.get("expected_move_pct", 0.0)),
+                        "Horizon (Days)": int(s.get("horizon_days", 21)),
+                        "Direction": s.get("market_direction", "NEUTRAL"),
+                    }
+                    for s in scenarios
+                ])
+                fig_sc = px.bar(
+                    sc_df, x="Scenario", y="Probability (%)", color="Direction",
+                    text_auto=True,
+                    color_discrete_map={"BULLISH": "#238636", "NEUTRAL": "#58a6ff", "BEARISH": "#da3633"}
+                )
+                fig_sc.update_layout(
+                    height=280, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
+                    font=dict(color="#c9d1d9"), margin=dict(t=10, b=10, l=10, r=10)
+                )
+                st.plotly_chart(fig_sc, use_container_width=True)
+
+                for s in scenarios:
+                    with st.expander(f"{s.get('name')} — {float(s.get('probability',0))*100:.0f}% prob | Move: {s.get('expected_move_pct')}% ({s.get('horizon_days')}D)"):
+                        st.markdown(s.get("narrative", ""))
+                        st.caption(f"Triggers: {', '.join(s.get('triggers', []))} | Winning Sectors: {', '.join(s.get('winning_sectors', []))}")
+
+        with col_vt:
+            st.markdown("### Expert Swarm Votes")
+            votes = consensus.get("votes", [])
+            if votes:
+                v_df = pd.DataFrame([
+                    {
+                        "Agent": v.get("author", ""),
+                        "Direction": v.get("direction", ""),
+                        "Conviction": round(float(v.get("conviction", 0.0)), 2),
+                        "Weight": round(float(v.get("weight", 1.0)), 2),
+                        "Contribution": round(float(v.get("contribution", 0.0)), 3),
+                    }
+                    for v in votes
+                ])
+                st.dataframe(v_df, use_container_width=True, hide_index=True)
+
+            st.markdown("### Synthesis & Rationale")
+            if consensus.get("synthesis"):
+                st.info(consensus.get("synthesis"))
+            if consensus.get("confidence_rationale"):
+                st.caption(consensus.get("confidence_rationale"))
+
+
+elif view_mode == "Data Lineage & Provenance":
+    st.markdown("## Data Provenance & Indicator Lineage")
     st.caption("Exact sources, retrieval frequencies, and processing layers for every signal in the system.")
     st.divider()
 
@@ -1187,8 +1279,8 @@ elif view_mode == "📋 Indicator Ingestion & Data Lineage":
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 7: VERIFICATION & KUPIEC AUDIT
 # ══════════════════════════════════════════════════════════════════════════════
-elif view_mode == "✅ Verification & Kupiec Audit":
-    st.markdown("## ✅ Verification & Empirical Audit Scorecard")
+elif view_mode == "Verification & Kupiec Audit":
+    st.markdown("## Verification & Empirical Audit Scorecard")
     st.caption("Rigorous Out-of-Sample Empirical Evaluation (2004–2023 · 25 Representative Stocks · 90,639 Observations)")
     st.divider()
 
@@ -1205,7 +1297,7 @@ elif view_mode == "✅ Verification & Kupiec Audit":
         st.metric("Bollinger Decoupling ρ", f"{float(sc.get('Corr_width_BB', 0.582)):.3f}", delta="< 0.85 (No Mirroring)")
 
     st.write("")
-    st.markdown("### 🏆 Systematic Model Routing Improvement (MAPE)")
+    st.markdown("### Systematic Model Routing Improvement (MAPE)")
 
     c_m1, c_m2 = st.columns([1.5, 1])
     with c_m1:
