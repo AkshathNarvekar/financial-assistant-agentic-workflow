@@ -55,7 +55,7 @@ if _env.exists():
 # Support Streamlit Cloud Secrets securely
 try:
     import streamlit as st
-    for secret_key in ["GROQ_API_KEY", "GEMINI_API_KEY"]:
+    for secret_key in ["GROQ_API_KEY", "GEMINI_API_KEY", "FMP_API_KEY"]:
         if secret_key in st.secrets:
             os.environ.setdefault(secret_key, st.secrets[secret_key])
 except Exception:
@@ -383,6 +383,7 @@ with st.sidebar:
             "Macro Climate (Tier 0)",
             "Dual Veto & Risk (Tier 1)",
             "MiroFish Swarm Simulation",
+            "Forensic Screening",
             "Data Lineage & Provenance",
             "Verification & Kupiec Audit",
         ],
@@ -1258,6 +1259,88 @@ elif view_mode == "MiroFish Swarm Simulation":
                 st.info(consensus.get("synthesis"))
             if consensus.get("confidence_rationale"):
                 st.caption(consensus.get("confidence_rationale"))
+
+
+elif view_mode == "Forensic Screening":
+    st.markdown(f"## Forensic Screening & Due Diligence — {active_symbol}")
+    st.caption("Evidence-first screening for accounting, liquidity, and governance red flags (Microcap Forensic Agent).")
+    st.divider()
+
+    fmp_key = os.environ.get("FMP_API_KEY", "").strip()
+    fmp_sym = active_symbol if "." in active_symbol else f"{active_symbol}.NS"
+
+    # 1. Liquidity & Market Screening (from local NSE-500 / yfinance)
+    st.markdown("### 1. Liquidity & Valuation Screening")
+    liq_val = None
+    pe_val = profile_data.get("fundamentals", {}).get("pe_ratio")
+    pb_val = profile_data.get("fundamentals", {}).get("pb_ratio")
+    eq_growth = None
+
+    if not universe_df.empty:
+        u_match = universe_df[universe_df["ticker"].str.startswith(active_symbol)]
+        if not u_match.empty:
+            ur = u_match.iloc[0]
+            liq_val = ur.get("avg_traded_value_cr")
+            eq_growth = ur.get("earnings_quarterly_growth_percent")
+
+    avg_vol = float(price_df["Volume"].tail(20).mean()) if (not price_df.empty and "Volume" in price_df.columns) else 0.0
+    liq_status = "PASS (Liquid)" if (liq_val is not None and float(liq_val) >= 5.0) or avg_vol >= 100000 else "CAUTION (Low Liquidity)"
+
+    fc1, fc2, fc3, fc4 = st.columns(4)
+    fc1.metric("Liquidity Status", liq_status)
+    fc2.metric("Avg Traded Value", f"₹{float(liq_val):.2f} Cr" if liq_val is not None and pd.notna(liq_val) else f"{avg_vol:,.0f} sh/day")
+    fc3.metric("P/E Ratio", f"{float(pe_val):.2f}" if pe_val is not None and pd.notna(pe_val) else "N/A")
+    fc4.metric("Qtr Earnings Growth", f"{float(eq_growth):+.1f}%" if eq_growth is not None and pd.notna(eq_growth) else "N/A")
+
+    st.divider()
+
+    # 2. Financial Statement Forensics (FMP API)
+    st.markdown("### 2. Financial Statement Forensics (FMP API)")
+    if not fmp_key:
+        st.warning("FMP_API_KEY is not configured. Live financial statement fetching (Income Statement, Balance Sheet, Cash Flow) requires a working FMP_API_KEY in .env or Streamlit Secrets.")
+    else:
+        try:
+            import requests
+            inc_r = requests.get(f"https://financialmodelingprep.com/api/v3/income-statement/{fmp_sym}?limit=2&apikey={fmp_key}", timeout=8)
+            cf_r = requests.get(f"https://financialmodelingprep.com/api/v3/cash-flow-statement/{fmp_sym}?limit=2&apikey={fmp_key}", timeout=8)
+            bs_r = requests.get(f"https://financialmodelingprep.com/api/v3/balance-sheet-statement/{fmp_sym}?limit=2&apikey={fmp_key}", timeout=8)
+
+            if inc_r.status_code != 200 or cf_r.status_code != 200 or bs_r.status_code != 200:
+                st.error(f"FMP_API_KEY not working for live statement fetching (HTTP {inc_r.status_code}/{cf_r.status_code}/{bs_r.status_code}). Check key validity, plan limits, or symbol support.")
+            else:
+                inc_data, cf_data, bs_data = inc_r.json(), cf_r.json(), bs_r.json()
+                if not isinstance(inc_data, list) or not inc_data or not isinstance(cf_data, list) or not cf_data:
+                    err_msg = inc_data.get("Error Message", "Empty response") if isinstance(inc_data, dict) else "No statement rows returned"
+                    st.warning(f"FMP_API_KEY did not return statement data for {fmp_sym}: {err_msg}")
+                else:
+                    ni = float(inc_data[0].get("netIncome") or 0.0)
+                    rev = float(inc_data[0].get("revenue") or 1.0)
+                    ocf = float(cf_data[0].get("operatingCashFlow") or 0.0)
+                    debt = float(bs_data[0].get("totalDebt") or 0.0) if isinstance(bs_data, list) and bs_data else 0.0
+                    eq = float(bs_data[0].get("totalStockholdersEquity") or 1.0) if isinstance(bs_data, list) and bs_data else 1.0
+
+                    cfo_ni = ocf / ni if ni != 0 else 0.0
+                    de_ratio = debt / eq if eq != 0 else 0.0
+
+                    s1, s2, s3 = st.columns(3)
+                    s1.metric("CFO / Net Income", f"{cfo_ni:.2f}x", "Healthy (>= 0.8x)" if cfo_ni >= 0.8 else "Cash-Flow Divergence")
+                    s2.metric("Debt / Equity", f"{de_ratio:.2f}x", "Low Leverage" if de_ratio <= 1.0 else "Elevated Debt")
+                    s3.metric("Net Margin", f"{(ni/rev)*100:.1f}%")
+        except Exception as e:
+            st.error(f"FMP_API_KEY fetch failed: {e}")
+
+    st.divider()
+
+    # 3. Governance & Exchange Filings Checklist
+    st.markdown("### 3. Governance & Exchange Verification Checklist")
+    st.caption("Official sources requiring manual or exchange-filing verification (not covered by price/FMP feeds):")
+    gov_df = pd.DataFrame([
+        ["Promoter Shareholding & Pledges", "Manual Verification Required", "NSE / BSE Shareholding Pattern"],
+        ["Related Party Transactions (RPT)", "Manual Verification Required", "Annual Report / BSE Filings"],
+        ["Auditor Qualifications / Resignations", "Manual Verification Required", "SEBI / Exchange Corporate Announcements"],
+        ["KMP Attrition Tracking", "Local DB Diff Only", "Requires sequential runs via forensic DB"],
+    ], columns=["Forensic Check", "Status", "Official Source"])
+    st.dataframe(gov_df, use_container_width=True, hide_index=True)
 
 
 elif view_mode == "Data Lineage & Provenance":
