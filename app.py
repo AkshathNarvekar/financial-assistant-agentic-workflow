@@ -1192,12 +1192,12 @@ elif view_mode == "MiroFish Swarm Simulation":
         # Top Swarm Summary Metrics
         m1, m2, m3, m4, m5 = st.columns(5)
         m1.metric("Swarm Direction", str(consensus.get("direction", "N/A")))
-        cal_conf = float(consensus.get("calibrated_confidence", 0.0)) * 100
+        cal_conf = float(consensus.get("calibrated_confidence") or consensus.get("raw_confidence") or 0.0) * 100
         m2.metric("Calibrated Confidence", f"{cal_conf:.1f}%")
-        disagree = float(consensus.get("disagreement", 0.0)) * 100
+        disagree = float(consensus.get("disagreement") or 0.0) * 100
         m3.metric("Swarm Disagreement", f"{disagree:.1f}%")
-        m4.metric("Decision Stance", str(decision.get("market_stance", "N/A")))
-        exp_pct = float(decision.get("suggested_exposure_pct", 0.0))
+        m4.metric("Decision Stance", str(decision.get("market_stance") or "N/A"))
+        exp_pct = float(decision.get("suggested_exposure_pct") or 0.0)
         m5.metric("Suggested Exposure", f"{exp_pct:.0f}%")
 
         st.write("")
@@ -1210,9 +1210,9 @@ elif view_mode == "MiroFish Swarm Simulation":
                 sc_df = pd.DataFrame([
                     {
                         "Scenario": s.get("name", "Scenario"),
-                        "Probability (%)": round(float(s.get("probability", 0.0)) * 100, 1),
-                        "Expected Move (%)": float(s.get("expected_move_pct", 0.0)),
-                        "Horizon (Days)": int(s.get("horizon_days", 21)),
+                        "Probability (%)": round(float(s.get("probability") or 0.0) * 100, 1),
+                        "Expected Move (%)": float(s.get("expected_move_pct") or 0.0),
+                        "Horizon (Days)": int(s.get("horizon_days") or 21),
                         "Direction": s.get("market_direction", "NEUTRAL"),
                     }
                     for s in scenarios
@@ -1229,7 +1229,7 @@ elif view_mode == "MiroFish Swarm Simulation":
                 st.plotly_chart(fig_sc, use_container_width=True)
 
                 for s in scenarios:
-                    with st.expander(f"{s.get('name')} — {float(s.get('probability',0))*100:.0f}% prob | Move: {s.get('expected_move_pct')}% ({s.get('horizon_days')}D)"):
+                    with st.expander(f"{s.get('name')} — {float(s.get('probability') or 0)*100:.0f}% prob | Move: {s.get('expected_move_pct')}% ({s.get('horizon_days')}D)"):
                         st.markdown(s.get("narrative", ""))
                         st.caption(f"Triggers: {', '.join(s.get('triggers', []))} | Winning Sectors: {', '.join(s.get('winning_sectors', []))}")
 
@@ -1241,9 +1241,9 @@ elif view_mode == "MiroFish Swarm Simulation":
                     {
                         "Agent": v.get("author", ""),
                         "Direction": v.get("direction", ""),
-                        "Conviction": round(float(v.get("conviction", 0.0)), 2),
-                        "Weight": round(float(v.get("weight", 1.0)), 2),
-                        "Contribution": round(float(v.get("contribution", 0.0)), 3),
+                        "Conviction": round(float(v.get("conviction") or 0.0), 2),
+                        "Weight": round(float(v.get("weight") or 1.0), 2),
+                        "Contribution": round(float(v.get("contribution") or 0.0), 3),
                     }
                     for v in votes
                 ])
