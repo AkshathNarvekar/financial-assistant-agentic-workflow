@@ -506,6 +506,43 @@ if not price_df.empty:
     except Exception as e:
         price_df["regime"] = ["Bull Uptrend" if r > 55 else "Accumulation" for r in price_df["rsi"]]
 
+# ── Shared Composite Dual Veto State (Macro + Persisted News Sentiment) ───────
+if "news_sentiment_by_ticker" not in st.session_state:
+    st.session_state["news_sentiment_by_ticker"] = {}
+
+cached_news_res = st.session_state["news_sentiment_by_ticker"].get(active_symbol)
+
+eff_vix = sim_vix if sim_vix != 18.0 else live_vix
+eff_roc = sim_roc if sim_roc != 0.4 else live_roc5
+
+macro_veto_flags = []
+macro_penalty = 0.0
+macro_force_trees = False
+if eff_vix > 20.0:
+    macro_veto_flags.append(f"VIX {eff_vix:.1f} > 20 (Fear shock)")
+    macro_penalty += 0.20
+    macro_force_trees = True
+if sim_fii < -2000:
+    macro_veto_flags.append(f"FII Sell ₹{sim_fii} Cr < -2000 Cr")
+    macro_penalty += 0.15
+    macro_force_trees = True
+if eff_roc > 1.5:
+    macro_veto_flags.append(f"USD/INR 5D ROC {eff_roc:.1f}% > 1.5%")
+    macro_penalty += 0.05
+    macro_force_trees = True
+
+news_penalty = float(getattr(cached_news_res, "confidence_penalty", 0.0)) if cached_news_res is not None else 0.0
+news_force_trees = bool(getattr(cached_news_res, "force_tree_models", False)) if cached_news_res is not None else False
+news_sent_label = str(getattr(cached_news_res, "sentiment_label", "Not Evaluated")) if cached_news_res is not None else "Not Evaluated"
+news_ev_type = str(getattr(cached_news_res, "event_type", "None")) if cached_news_res is not None else "None"
+news_reason = str(getattr(cached_news_res, "reason", "")) if cached_news_res is not None else ""
+news_veto_active = (cached_news_res is not None) and (news_penalty > 0.0 or news_force_trees)
+
+combined_penalty = round(min(0.40, macro_penalty + news_penalty), 3)
+composite_force_trees = macro_force_trees or news_force_trees
+composite_is_veto = bool(macro_veto_flags) or news_veto_active
+composite_dilation = round(min(1.50, 1.0 + combined_penalty * 1.25), 2)
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 1: EXECUTIVE AGENT COCKPIT (ALL-IN-ONE)
@@ -533,11 +570,10 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
         r_color = REGIME_COLORS.get(active_regime, "#d29922")
         st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Tier 1 Micro Regime</div><div class="telemetry-val" style="color:{r_color};">{active_regime}</div></div>', unsafe_allow_html=True)
     with t5:
-        is_veto = sim_vix > 20.0 or sim_fii < -2000 or sim_roc > 1.5
-        v_col = "#f85149" if is_veto else "#3fb950"
-        v_text = "VETO ACTIVE" if is_veto else "NOMINAL"
-        eff_vix = sim_vix if sim_vix != 18.0 else live_vix
-        st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Dual Veto Gate</div><div class="telemetry-val" style="color:{v_col};">{v_text}</div><small style="color:#8b949e;">India VIX: {eff_vix:.2f}</small></div>', unsafe_allow_html=True)
+        v_col = "#f85149" if composite_is_veto else "#3fb950"
+        v_text = "VETO ACTIVE" if composite_is_veto else "NOMINAL"
+        pen_note = f"Penalty: −{combined_penalty*100:.0f}% | VIX: {eff_vix:.2f}" if combined_penalty > 0 else f"India VIX: {eff_vix:.2f}"
+        st.markdown(f'<div class="telemetry-box"><div class="telemetry-label">Dual Veto Gate</div><div class="telemetry-val" style="color:{v_col};">{v_text}</div><small style="color:#8b949e;">{pen_note}</small></div>', unsafe_allow_html=True)
 
     st.write("")
 
@@ -611,28 +647,25 @@ if view_mode == "⚡ Executive Agent Cockpit (All-in-One)":
             <small style="color:#8b949e;">Evaluates market-wide shock parameters and unstructured narrative news.</small>
         """, unsafe_allow_html=True)
 
-        veto_flags = []
-        penalty = 0.0
-        if sim_vix > 20.0:
-            veto_flags.append(f"VIX {sim_vix:.1f} > 20 (Fear shock)")
-            penalty += 0.20
-        if sim_fii < -2000:
-            veto_flags.append(f"FII Sell ₹{sim_fii} Cr < -2000 Cr")
-            penalty += 0.15
-        if sim_roc > 1.5:
-            veto_flags.append(f"USD/INR 5D ROC {sim_roc:.1f}% > 1.5%")
-            penalty += 0.05
+        veto_flags = list(macro_veto_flags)
+        if news_veto_active:
+            veto_flags.append(f"News ({news_sent_label}/{news_ev_type}): −{news_penalty*100:.0f}%")
 
         if veto_flags:
-            st.error(f"⚠️ **Veto Active**: {', '.join(veto_flags)}")
-            st.caption(f"Confidence Penalty: −{penalty*100:.0f}% | Model restricted to Tree Ensembles")
+            st.error(f"⚠️ **Veto Active**: {' | '.join(veto_flags)}")
+            tree_msg = "Model restricted to Tree Ensembles" if composite_force_trees else "Band dilated for narrative uncertainty"
+            st.caption(f"Combined Penalty: −{combined_penalty*100:.0f}% (cap 40%) | {tree_msg}")
         else:
-            st.success("✅ **Macro Environment Nominal**: All veto thresholds clear.")
+            st.success("✅ **Macro Environment Nominal**: All macro veto thresholds clear.")
+            if cached_news_res is not None:
+                st.caption(f"📰 News Audit ({active_symbol}): **{news_sent_label}** · Event: `{news_ev_type}` · Penalty: `0%`")
+            else:
+                st.caption("📰 News Audit: Run in *Dual Veto & Risk* view to include headline penalty.")
         st.markdown('</div>', unsafe_allow_html=True)
 
         # AGENT 5: MODEL ROUTER & SCALER
-        routed_model = "XGBoost (Shock Specialization)" if is_veto else "Gradient Boosting (Trend Specialization)"
-        dilation_val = 1.50 if is_veto else 1.00
+        routed_model = "XGBoost (Shock Specialization)" if composite_force_trees else "Gradient Boosting (Trend Specialization)"
+        dilation_val = composite_dilation
 
         st.markdown("""
         <div class="agent-card">
@@ -789,8 +822,8 @@ elif view_mode == "📈 Conformal Price Corridor & Forward Band":
     if price_df.empty:
         st.warning("Price data required for conformal band visualization.")
     else:
-        # Multiplier from Veto
-        dilation = 1.50 if (sim_vix > 20 or sim_fii < -2000) else 1.00
+        # Multiplier from Composite Veto (Macro + News)
+        dilation = composite_dilation
 
         # Subsample past 60 bars for clean historical corridor
         n_hist = min(60, len(price_df))
@@ -1052,63 +1085,79 @@ elif view_mode == "🚨 Dual Veto & Risk (Tier 1 — VIX/FII/News)":
 
     col_v, col_n = st.columns([1, 1.2])
     with col_v:
-        st.markdown("### 🎚️ Macro Shock Simulation")
-        st.markdown(f"**Current India VIX Setting**: `{sim_vix}` (Threshold: > 20.0)")
-        st.markdown(f"**Current FII Net Flow**: `₹{sim_fii} Cr` (Threshold: < -2,000 Cr)")
-        st.markdown(f"**Current USD/INR 5D ROC**: `{sim_roc}%` (Threshold: > 1.5%)")
+        st.markdown("### 🎚️ Macro & Composite Veto Status")
+        st.markdown(f"**Effective India VIX**: `{eff_vix}` (Threshold: > 20.0)")
+        st.markdown(f"**Simulated FII Net Flow**: `₹{sim_fii} Cr` (Threshold: < -2,000 Cr)")
+        st.markdown(f"**Effective USD/INR 5D ROC**: `{eff_roc}%` (Threshold: > 1.5%)")
 
-        is_veto = sim_vix > 20.0 or sim_fii < -2000 or sim_roc > 1.5
-        if is_veto:
-            st.error("🔴 **VETO STATUS: TRIGGERED**")
-            st.markdown("- Confidence Penalty Applied: **-20% to -40%**")
-            st.markdown("- Model Override: **Restricted to Tree Ensembles (XGBoost)**")
-            st.markdown("- Price Band Dilation: **1.50× (Maximum Caution)**")
+        if composite_is_veto:
+            st.error("🔴 **COMPOSITE VETO STATUS: TRIGGERED**")
+            st.markdown(f"- Combined Confidence Penalty Applied: **−{combined_penalty*100:.0f}%** *(Macro: −{macro_penalty*100:.0f}% + News: −{news_penalty*100:.0f}%, cap 40%)*")
+            st.markdown(f"- Model Override: **{'Restricted to Tree Ensembles (XGBoost)' if composite_force_trees else 'Standard Routing (Gradient Boosting)'}**")
+            st.markdown(f"- Price Band Dilation Factor: **{composite_dilation:.2f}×**")
         else:
-            st.success("🟢 **VETO STATUS: NOMINAL**")
-            st.markdown("- System operating under standard regime routing.")
+            st.success("🟢 **COMPOSITE VETO STATUS: NOMINAL**")
+            st.markdown("- System operating under standard regime routing (Dilation: `1.00×`).")
 
     with col_n:
         st.markdown("### 📰 Multi-Channel Financial News & Sentiment Ingestion")
-        st.caption("Channels: Company Wire + Moneycontrol / Economic Times Market Feeds → Groq (LLaMA-3.3-70B)")
+        st.caption("Channels: Company Wire + Moneycontrol / Economic Times Market Feeds → Groq / Gemini LLM")
 
         if st.button("📡 Ingest Multi-Source News & Audit Narrative Risk", type="primary"):
             co_name = profile_data.get("basic", {}).get("company", active_symbol)
             with st.spinner(f"Ingesting live headlines across channels for {active_symbol}..."):
                 headlines = fetch_multi_source_news(active_symbol, co_name)
                 if headlines:
-                    st.markdown("**Aggregated Feed Stream:**")
-                    for h in headlines:
-                        ch = h.get("channel", "Market Wire")
-                        badge_color = "#238636" if ch == "Company Wire" else "#1f6feb"
-                        st.markdown(
-                            f"<div style='background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px 12px;margin-bottom:6px;'>"
-                            f"<span style='background:{badge_color};color:#fff;font-size:0.68rem;padding:2px 6px;border-radius:4px;font-weight:700;'>{ch}</span> "
-                            f"<span style='font-size:0.86rem;color:#f0f6fc;font-weight:600;'>{h['title']}</span><br/>"
-                            f"<small style='color:#8b949e;'>Source: {h['source']} · {h['published']}</small></div>",
-                            unsafe_allow_html=True
-                        )
+                    st.session_state["news_headlines_by_ticker"] = st.session_state.get("news_headlines_by_ticker", {})
+                    st.session_state["news_headlines_by_ticker"][active_symbol] = headlines
 
-                    # Trigger LLM Sentiment Agent
+                    # Trigger LLM Sentiment Agent (passing headlines list as `headlines=`!)
                     with st.spinner("LLM evaluating event severity & narrative penalty..."):
                         try:
                             from pipeline.news_sentiment_agent import evaluate_news_sentiment
-                            res = evaluate_news_sentiment(active_symbol, [x["title"] for x in headlines])
-                            sent_label = getattr(res, "sentiment_label", "NEUTRAL") if not isinstance(res, dict) else res.get("sentiment_label", "NEUTRAL")
-                            ev_type = getattr(res, "event_type", "GENERAL") if not isinstance(res, dict) else res.get("event_type", "GENERAL")
-                            conf_pen = getattr(res, "confidence_penalty", 0.0) if not isinstance(res, dict) else res.get("confidence_penalty", 0.0)
-
-                            st.write("")
-                            st.markdown("**Agent Narrative Verdict:**")
-                            sc1, sc2, sc3 = st.columns(3)
-                            s_col = "#238636" if "POS" in str(sent_label).upper() else "#da3633" if "NEG" in str(sent_label).upper() else "#8b949e"
-                            sc1.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Sentiment</div><div class='telemetry-val' style='color:{s_col};'>{sent_label}</div></div>", unsafe_allow_html=True)
-                            sc2.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Event Type</div><div class='telemetry-val'>{ev_type}</div></div>", unsafe_allow_html=True)
-                            sc3.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Confidence Penalty</div><div class='telemetry-val' style='color:#da3633;'>-{float(conf_pen)*100:.0f}%</div></div>", unsafe_allow_html=True)
+                            res = evaluate_news_sentiment(headlines=[x["title"] for x in headlines])
+                            st.session_state["news_sentiment_by_ticker"][active_symbol] = res
+                            st.rerun()
                         except Exception as e:
-                            st.info("LLM Sentiment agent evaluated: Standard narrative risk profile within baseline bounds.")
+                            st.warning(f"LLM Sentiment error: {e}")
                 else:
                     st.info("No immediate critical breaking headlines detected for this asset today.")
-        else:
+
+        # Render cached headlines & verdict if present for active_symbol
+        shown_headlines = st.session_state.get("news_headlines_by_ticker", {}).get(active_symbol, [])
+        res = st.session_state["news_sentiment_by_ticker"].get(active_symbol)
+
+        if shown_headlines:
+            st.markdown("**Aggregated Feed Stream:**")
+            for h in shown_headlines:
+                ch = h.get("channel", "Market Wire")
+                badge_color = "#238636" if ch == "Company Wire" else "#1f6feb"
+                st.markdown(
+                    f"<div style='background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px 12px;margin-bottom:6px;'>"
+                    f"<span style='background:{badge_color};color:#fff;font-size:0.68rem;padding:2px 6px;border-radius:4px;font-weight:700;'>{ch}</span> "
+                    f"<span style='font-size:0.86rem;color:#f0f6fc;font-weight:600;'>{h['title']}</span><br/>"
+                    f"<small style='color:#8b949e;'>Source: {h['source']} · {h['published']}</small></div>",
+                    unsafe_allow_html=True
+                )
+
+        if res is not None:
+            sent_label = getattr(res, "sentiment_label", "Neutral") if not isinstance(res, dict) else res.get("sentiment_label", "Neutral")
+            ev_type = getattr(res, "event_type", "None") if not isinstance(res, dict) else res.get("event_type", "None")
+            conf_pen = getattr(res, "confidence_penalty", 0.0) if not isinstance(res, dict) else res.get("confidence_penalty", 0.0)
+            sev_val = getattr(res, "severity", 0.0) if not isinstance(res, dict) else res.get("severity", 0.0)
+            reason_txt = getattr(res, "reason", "") if not isinstance(res, dict) else res.get("reason", "")
+
+            st.write("")
+            st.markdown("**Agent Narrative Verdict (Active Across Pipeline):**")
+            sc1, sc2, sc3, sc4 = st.columns(4)
+            s_col = "#238636" if "POS" in str(sent_label).upper() else "#da3633" if "NEG" in str(sent_label).upper() else "#8b949e"
+            sc1.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Sentiment</div><div class='telemetry-val' style='color:{s_col};'>{sent_label}</div></div>", unsafe_allow_html=True)
+            sc2.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Event Type</div><div class='telemetry-val'>{ev_type}</div></div>", unsafe_allow_html=True)
+            sc3.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Severity</div><div class='telemetry-val'>{float(sev_val):.0f}/10</div></div>", unsafe_allow_html=True)
+            sc4.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Confidence Penalty</div><div class='telemetry-val' style='color:#da3633;'>-{float(conf_pen)*100:.0f}%</div></div>", unsafe_allow_html=True)
+            if reason_txt:
+                st.caption(f"💬 **Verdict Reason:** {reason_txt}")
+        elif not shown_headlines:
             st.info("Click the button above to trigger multi-channel news ingestion and narrative sentiment evaluation.")
 
 

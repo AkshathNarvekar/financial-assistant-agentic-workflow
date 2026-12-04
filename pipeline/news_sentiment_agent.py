@@ -157,17 +157,22 @@ You MUST output ONLY valid JSON matching this exact schema -- no other text:
     "market_impact": "Positive" or "Negative" or "Neutral"
 }
 
-CRITICAL 'RISK-FIRST' RULE:
+CRITICAL 'RISK-FIRST' & SEVERITY RULES:
 - If ANY headline describes a SIGNIFICANT downside event (regulatory crackdown,
   accounting fraud, geopolitical shock, supply chain crisis, major promoter sell-off,
-  severe earnings miss, credit downgrade), output 'Negative', confidence_penalty >= 0.20,
+  severe earnings miss, credit downgrade), output 'Negative', active true,
+  confidence_penalty between 0.20 and 0.40 (proportional to severity 6-10),
   force_tree_models true. This applies EVEN IF other headlines are positive.
-- If headlines are unambiguously positive (earnings blowout, major contract win,
-  credit upgrade, strong guidance), output 'Positive', confidence_penalty 0.0.
+- If headlines show MILD or MODERATE negative risk (minor profit dip, market volatility,
+  cautious guidance, sector weakness), output 'Negative', active true,
+  confidence_penalty between 0.05 and 0.15 (severity 2-5), force_tree_models false.
+- If headlines are unambiguously positive (earnings blowout, 52-week high momentum,
+  major contract win, credit upgrade, strong guidance), output 'Positive', active true,
+  confidence_penalty 0.0 (Risk-First: positive news does not penalize confidence).
 - Otherwise output 'Neutral', active false, confidence_penalty 0.0.
 
 For structured fields:
-- event_type: the PRIMARY category of the most significant event in the headlines.
+- event_type: MUST be one of "Geopolitical", "Earnings", "Regulatory", "Macro", "Corporate", or "None". Only use "None" if all headlines are meaningless spam/generic price-target pages with zero real news. (e.g. Q2/Q3 results -> "Earnings", 52-week high/acquisition/management -> "Corporate", Nifty/Sensex/RBI/FII -> "Macro").
 - severity: 0 = immaterial noise, 5 = moderate market event, 10 = extreme shock (war, fraud, collapse).
 - confidence: your confidence in this classification (0.0 = very uncertain, 1.0 = certain).
 - expected_horizon: how long will the impact likely persist?
@@ -175,51 +180,96 @@ For structured fields:
 Headlines:
 """
 
-    import os, json
+    import os, json, re, requests
     from dotenv import load_dotenv
     load_dotenv()
 
-    def _get_llm():
-        try:
-            if os.environ.get("GROQ_API_KEY"):
-                from langchain_openai import ChatOpenAI
-                return ChatOpenAI(
-                    model="llama-3.3-70b-versatile",
-                    openai_api_key=os.environ.get("GROQ_API_KEY"),
-                    openai_api_base="https://api.groq.com/openai/v1",
-                    temperature=0.1,
-                )
-            elif os.environ.get("GEMINI_API_KEY"):
-                from langchain_google_genai import ChatGoogleGenerativeAI
-                return ChatGoogleGenerativeAI(
-                    model="gemini-2.0-flash",
-                    google_api_key=os.environ.get("GEMINI_API_KEY"),
-                    temperature=0.1,
-                )
-        except Exception:
-            pass
-        return None
+    headlines_str = "\n".join(f"- {h}" for h in headlines[:15])
+    full_prompt = PROMPT + headlines_str
 
-    llm = _get_llm()
-    if not llm:
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    if not groq_key and not gemini_key:
         return NewsSentimentResult(
             active=False,
             sentiment_label="Neutral",
-            reason="No LLM API key configured; defaulting to Neutral",
+            reason="No LLM API key configured (set GROQ_API_KEY or GEMINI_API_KEY)",
             confidence_penalty=0.0,
             force_tree_models=False
         )
 
-    headlines_str = "\n".join(f"- {h}" for h in headlines[:15])
+    errors = []
+    content = None
+
+    # 1. Try Groq via direct OpenAI-compatible HTTP API (no fragile LangChain wrapper)
+    if groq_key:
+        for groq_model in ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"):
+            try:
+                resp = requests.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {groq_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": groq_model,
+                        "messages": [{"role": "user", "content": full_prompt}],
+                        "temperature": 0.1,
+                    },
+                    timeout=15,
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    content = data["choices"][0]["message"]["content"]
+                    break
+                else:
+                    errors.append(f"Groq({groq_model}): HTTP {resp.status_code}")
+            except Exception as e:
+                errors.append(f"Groq({groq_model}): {str(e)[:60]}")
+
+    # 2. Fallback to Gemini REST API
+    if content is None and gemini_key:
+        for gem_model in ("gemini-2.5-flash", "gemini-flash-latest"):
+            try:
+                resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{gem_model}:generateContent?key={gemini_key}",
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "contents": [{"parts": [{"text": full_prompt}]}],
+                        "generationConfig": {"temperature": 0.1},
+                    },
+                    timeout=15,
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    content = data["candidates"][0]["content"]["parts"][0]["text"]
+                    break
+                else:
+                    errors.append(f"Gemini({gem_model}): HTTP {resp.status_code}")
+            except Exception as e:
+                errors.append(f"Gemini({gem_model}): {str(e)[:60]}")
+
+    if not content:
+        return NewsSentimentResult(
+            active=False,
+            sentiment_label="Neutral",
+            reason=f"LLM request failed: {'; '.join(errors)[:140]}",
+            confidence_penalty=0.0,
+            force_tree_models=False
+        )
+
     try:
-        response = llm.invoke(PROMPT + headlines_str)
-        content  = response.content.replace("```json", "").replace("```", "").strip()
-        parsed   = json.loads(content)
+        cleaned = content.replace("```json", "").replace("```", "").strip()
+        m = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        if m:
+            cleaned = m.group(0)
+        parsed = json.loads(cleaned)
         return NewsSentimentResult(
             active             = bool(parsed.get("active", False)),
             sentiment_label    = str(parsed.get("sentiment_label", "Neutral")),
             reason             = str(parsed.get("reason", ""))[:200],
-            confidence_penalty = min(float(parsed.get("confidence_penalty", 0.0)), 0.40),
+            confidence_penalty = min(max(float(parsed.get("confidence_penalty", 0.0)), 0.0), 0.40),
             force_tree_models  = bool(parsed.get("force_tree_models", False)),
             event_type         = str(parsed.get("event_type", "None")),
             affected_sector    = str(parsed.get("affected_sector", "")),
