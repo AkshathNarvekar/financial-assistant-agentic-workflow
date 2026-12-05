@@ -1356,8 +1356,11 @@ elif view_mode == "Data Lineage & Provenance":
         ["Company Fundamentals", "Tier 1", "NSE Corporate Filings / FMP API", "Quarterly", "companies.json / FMP"],
         ["India VIX (Volatility)", "Tier 1 Veto", "NSE India Real-time Indices", "Real-time Intraday", "Live Feed / Interactive Slider"],
         ["FII Institutional Flows", "Tier 1 Veto", "NSDL / StockEdge Reports", "Daily (End of Day)", "Daily Ledger / Interactive Slider"],
-        ["Unstructured News", "Tier 1 Veto", "Google News RSS", "Event Driven", "Live RSS + Groq LLaMA-3.3-70B"],
+        ["Unstructured News", "Tier 1 Veto", "Google News RSS + Moneycontrol + ET Wire", "Event Driven", "Live RSS + Groq / Gemini LLM"],
         ["Conformal Bands", "Tier 2 (Shreyas)", "bundle_h10.pkl (Quantile Gradient Boosting)", "Horizon = 10 Days", "Local Model (90k OOS Bars)"],
+        ["MiroFish Swarm & Scenarios", "Parallel Swarm (18-Agent DAG)", "8-Wave Expert Consensus + Entropy Calibration", "Horizon = 21 Days", "mirofish_run.json (Precomputed Run)"],
+        ["Forensic Liquidity & Ratios", "Forensic Screening", "Avg Traded Value, P/E, CFO/NI, Debt/Equity", "Quarterly / EOD", "latest.csv / yfinance / FMP_API_KEY"],
+        ["Governance & Exchange Filings", "Forensic Screening", "Promoter Pledges, RPTs, Auditor & KMP Checks", "Event Driven", "NSE / BSE / SEBI (Manual Verification)"],
     ], columns=["Indicator / Signal", "Architecture Tier", "Computation / Extraction Method", "Frequency", "Data Source / Access Mode"])
 
     st.dataframe(provenance_table, use_container_width=True, hide_index=True)
