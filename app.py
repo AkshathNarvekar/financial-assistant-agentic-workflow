@@ -1294,10 +1294,13 @@ elif view_mode == "Forensic Screening":
 
     st.divider()
 
-    # 2. Financial Statement Forensics (FMP API)
-    st.markdown("### 2. Financial Statement Forensics (FMP API)")
+    # 2. Financial Statement Forensics (FMP API + yfinance Fallback)
+    st.markdown("### 2. Financial Statement Forensics (FMP API + yfinance Fallback)")
+    ni = rev = ocf = debt = eq = None
+    stmt_source = None
+
     if not fmp_key:
-        st.warning("FMP_API_KEY is not configured. Live financial statement fetching (Income Statement, Balance Sheet, Cash Flow) requires a working FMP_API_KEY in .env or Streamlit Secrets.")
+        st.warning("FMP_API_KEY is not configured. Using yfinance statement fallback.")
     else:
         try:
             import requests
@@ -1306,28 +1309,89 @@ elif view_mode == "Forensic Screening":
             bs_r = requests.get(f"https://financialmodelingprep.com/api/v3/balance-sheet-statement/{fmp_sym}?limit=2&apikey={fmp_key}", timeout=8)
 
             if inc_r.status_code != 200 or cf_r.status_code != 200 or bs_r.status_code != 200:
-                st.error(f"FMP_API_KEY not working for live statement fetching (HTTP {inc_r.status_code}/{cf_r.status_code}/{bs_r.status_code}). Check key validity, plan limits, or symbol support.")
+                st.warning(f"FMP_API_KEY not working for live statement fetching (HTTP {inc_r.status_code}/{cf_r.status_code}/{bs_r.status_code}). Falling back to yfinance.")
             else:
                 inc_data, cf_data, bs_data = inc_r.json(), cf_r.json(), bs_r.json()
-                if not isinstance(inc_data, list) or not inc_data or not isinstance(cf_data, list) or not cf_data:
-                    err_msg = inc_data.get("Error Message", "Empty response") if isinstance(inc_data, dict) else "No statement rows returned"
-                    st.warning(f"FMP_API_KEY did not return statement data for {fmp_sym}: {err_msg}")
-                else:
+                if isinstance(inc_data, list) and inc_data and isinstance(cf_data, list) and cf_data:
                     ni = float(inc_data[0].get("netIncome") or 0.0)
                     rev = float(inc_data[0].get("revenue") or 1.0)
                     ocf = float(cf_data[0].get("operatingCashFlow") or 0.0)
                     debt = float(bs_data[0].get("totalDebt") or 0.0) if isinstance(bs_data, list) and bs_data else 0.0
                     eq = float(bs_data[0].get("totalStockholdersEquity") or 1.0) if isinstance(bs_data, list) and bs_data else 1.0
-
-                    cfo_ni = ocf / ni if ni != 0 else 0.0
-                    de_ratio = debt / eq if eq != 0 else 0.0
-
-                    s1, s2, s3 = st.columns(3)
-                    s1.metric("CFO / Net Income", f"{cfo_ni:.2f}x", "Healthy (>= 0.8x)" if cfo_ni >= 0.8 else "Cash-Flow Divergence")
-                    s2.metric("Debt / Equity", f"{de_ratio:.2f}x", "Low Leverage" if de_ratio <= 1.0 else "Elevated Debt")
-                    s3.metric("Net Margin", f"{(ni/rev)*100:.1f}%")
+                    stmt_source = "FMP API"
+                else:
+                    err_msg = inc_data.get("Error Message", "Empty response") if isinstance(inc_data, dict) else "No statement rows returned"
+                    st.warning(f"FMP_API_KEY did not return statement data for {fmp_sym} ({err_msg}). Falling back to yfinance.")
         except Exception as e:
-            st.error(f"FMP_API_KEY fetch failed: {e}")
+            st.warning(f"FMP_API_KEY fetch failed ({e}). Falling back to yfinance.")
+
+    # yfinance fallback for statements + major holders
+    insider_pct = inst_pct = None
+    try:
+        import yfinance as yf
+        yt = yf.Ticker(fmp_sym)
+        if stmt_source is None:
+            inc_yf = yt.financials
+            cf_yf = yt.cashflow
+            bs_yf = yt.balance_sheet
+            if inc_yf is not None and not inc_yf.empty and cf_yf is not None and not cf_yf.empty:
+                ni = float(inc_yf.loc["Net Income"].iloc[0]) if "Net Income" in inc_yf.index else 0.0
+                rev = float(inc_yf.loc["Total Revenue"].iloc[0]) if "Total Revenue" in inc_yf.index else 1.0
+                ocf_key = next((k for k in ["Operating Cash Flow", "Total Cash From Operating Activities"] if k in cf_yf.index), None)
+                ocf = float(cf_yf.loc[ocf_key].iloc[0]) if ocf_key else 0.0
+                if bs_yf is not None and not bs_yf.empty:
+                    debt_key = next((k for k in ["Total Debt", "Long Term Debt"] if k in bs_yf.index), None)
+                    eq_key = next((k for k in ["Stockholders Equity", "Total Stockholder Equity", "Common Stock Equity"] if k in bs_yf.index), None)
+                    debt = float(bs_yf.loc[debt_key].iloc[0]) if debt_key else 0.0
+                    eq = float(bs_yf.loc[eq_key].iloc[0]) if eq_key else 1.0
+                else:
+                    debt, eq = 0.0, 1.0
+                stmt_source = "yfinance"
+        mh = yt.major_holders
+        if mh is not None and not mh.empty:
+            for idx_lbl, row_val in mh.iterrows():
+                lbl_s = str(idx_lbl).lower()
+                if "insider" in lbl_s:
+                    insider_pct = float(row_val.iloc[0]) * 100 if float(row_val.iloc[0]) <= 1.0 else float(row_val.iloc[0])
+                elif "institution" in lbl_s:
+                    inst_pct = float(row_val.iloc[0]) * 100 if float(row_val.iloc[0]) <= 1.0 else float(row_val.iloc[0])
+    except Exception:
+        pass
+
+    cfo_ni = de_ratio = net_margin = None
+    if stmt_source and ni is not None:
+        cfo_ni = ocf / ni if ni != 0 else 0.0
+        de_ratio = debt / eq if eq != 0 else 0.0
+        net_margin = (ni / rev) * 100 if rev != 0 else 0.0
+        st.caption(f"Statement Source: **{stmt_source}**")
+        s1, s2, s3, s4 = st.columns(4)
+        s1.metric("CFO / Net Income", f"{cfo_ni:.2f}x", "Healthy (>= 0.8x)" if cfo_ni >= 0.8 else "Cash-Flow Divergence")
+        s2.metric("Debt / Equity", f"{de_ratio:.2f}x", "Low Leverage" if de_ratio <= 1.0 else "Elevated Debt")
+        s3.metric("Net Margin", f"{net_margin:.1f}%")
+        s4.metric("Promoter / Insider %", f"{insider_pct:.1f}%" if insider_pct is not None else "N/A", f"Inst: {inst_pct:.1f}%" if inst_pct is not None else None)
+    else:
+        st.info("Financial statement rows unavailable from both FMP and yfinance for this symbol.")
+
+    st.divider()
+
+    # 3. Automated Forensic Evidence Scorecard
+    st.markdown("### 3. Automated Forensic Evidence Scorecard")
+    flags = []
+    if "CAUTION" in liq_status:
+        flags.append("Low Liquidity (< 5 Cr/day)")
+    if cfo_ni is not None and cfo_ni < 0.8:
+        flags.append(f"Cash-Flow Divergence (CFO/NI = {cfo_ni:.2f}x < 0.8x)")
+    if de_ratio is not None and de_ratio > 1.5:
+        flags.append(f"Elevated Leverage (D/E = {de_ratio:.2f}x > 1.5x)")
+    if net_margin is not None and net_margin < 0:
+        flags.append(f"Negative Net Margin ({net_margin:.1f}%)")
+
+    if len(flags) >= 2:
+        st.error(f"FORENSIC VERDICT: FLAG ({len(flags)} red flags detected) — " + " | ".join(flags))
+    elif len(flags) == 1:
+        st.warning(f"FORENSIC VERDICT: CAUTION — {flags[0]}")
+    else:
+        st.success("FORENSIC VERDICT: PASS — No automated liquidity, cash-flow, or leverage red flags detected.")
 
     st.divider()
 
