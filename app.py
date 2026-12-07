@@ -962,6 +962,20 @@ elif view_mode == "Conformal Price Corridor":
             fwd_c90_data = [{"time": dt.strftime("%Y-%m-%d"), "value": round(float(val), 2)} for dt, val in zip(future_dates, forward_c90)]
             fwd_f90_data = [{"time": dt.strftime("%Y-%m-%d"), "value": round(float(val), 2)} for dt, val in zip(future_dates, forward_f90)]
 
+            # Shock detected markers (High Volatility / Market Shock or 90% band breach)
+            shock_markers = []
+            for idx_i, (dt, row) in enumerate(hist_sub.iterrows()):
+                reg_val = str(row.get("regime", "")) if "regime" in hist_sub.columns else ""
+                is_band_breach = float(row["High"]) > float(hist_c90[idx_i]) or float(row["Low"]) < float(hist_f90[idx_i])
+                if "Shock" in reg_val or is_band_breach:
+                    shock_markers.append({
+                        "time": dt.strftime("%Y-%m-%d"),
+                        "position": "aboveBar",
+                        "color": "#f85149",
+                        "shape": "arrowDown",
+                        "text": "SHOCK"
+                    })
+
             tv_html = f"""
             <!DOCTYPE html>
             <html>
@@ -1010,6 +1024,7 @@ elif view_mode == "Conformal Price Corridor":
                         wickUpColor: '#26a69a', wickDownColor: '#ef5350',
                     }});
                     candleSeries.setData({json.dumps(candles_data)});
+                    candleSeries.setMarkers({json.dumps(shock_markers)});
 
                     // 2. Historical Conformal Bands (Blue)
                     const c90Series = chart.addLineSeries({{
