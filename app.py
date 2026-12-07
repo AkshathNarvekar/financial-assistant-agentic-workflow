@@ -299,18 +299,27 @@ def fetch_multi_source_news(ticker: str, company_name: str = ""):
 
 @st.cache_data(ttl=300, show_spinner=False)
 def auto_evaluate_news(symbol: str, company_name: str):
-    """Auto-runs live multi-source news scan + veto evaluation on ticker load (cached 5 min)."""
+    """Auto-runs live multi-source news scan + LLM sentiment evaluation on ticker load (cached 5 min)."""
     try:
         hl = fetch_multi_source_news(symbol, company_name)
-        nres = evaluate_news_veto(hl, symbol)
+        if not hl:
+            return [], {
+                "sentiment_label": "Neutral",
+                "event_type": "None",
+                "confidence_penalty": 0.0,
+                "severity": 0.0,
+                "reason": "No critical breaking headlines detected for this asset.",
+            }
+        from pipeline.news_sentiment_agent import evaluate_news_sentiment
+        nres = evaluate_news_sentiment(headlines=[x["title"] for x in hl])
         return hl, nres
-    except Exception:
+    except Exception as e:
         return [], {
-            "veto_triggered": False,
-            "severity": "NONE",
-            "reason": "Auto-scan unavailable; nominal fallback.",
-            "matched_keywords": [],
-            "headline_count": 0,
+            "sentiment_label": "Neutral",
+            "event_type": "None",
+            "confidence_penalty": 0.0,
+            "severity": 0.0,
+            "reason": f"Auto-scan fallback ({e})",
         }
 
 
@@ -1234,6 +1243,7 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
     col_v, col_n = st.columns([1, 1.2])
     with col_v:
         st.markdown("### Macro & Composite Veto Status")
+        st.caption(f"Layer 1: India-wide macro stress (VIX, FII, USD/INR) · Layer 2: {active_symbol}-specific news")
         st.markdown(f"**Effective India VIX**: `{eff_vix}` (Threshold: > 20.0)")
         st.markdown(f"**Simulated FII Net Flow**: `₹{sim_fii} Cr` (Threshold: < -2,000 Cr)")
         st.markdown(f"**Effective USD/INR 5D ROC**: `{eff_roc}%` (Threshold: > 1.5%)")
@@ -1244,7 +1254,7 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
             st.markdown(f"- Model Override: **{'Restricted to Tree Ensembles (XGBoost)' if composite_force_trees else 'Standard Routing (Gradient Boosting)'}**")
             st.markdown(f"- Price Band Dilation Factor: **{composite_dilation:.2f}×**")
         else:
-            st.success("**COMPOSITE VETO STATUS: NOMINAL**")
+            st.success("**COMPOSITE VETO STATUS: NOMINAL (No Macro or Stock Shock — Standard Routing)**")
             st.markdown("- System operating under standard regime routing (Dilation: `1.00×`).")
 
     with col_n:
