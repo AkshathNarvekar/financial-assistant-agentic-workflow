@@ -1,0 +1,1729 @@
+# ---------------------------------------------------------------------------
+# Curated catalogue of dated, Indian-market-relevant events.
+#
+# Used by the event_analogue agent to look up "what did the benchmark do after
+# comparable events". Rules for this file:
+#   * every event_date was checked against the source_url on `verified_on`;
+#     an event that could not be verified was dropped, not guessed
+#   * event_type must be one of contracts.shock.ShockType
+#   * after_close: true only when the news clearly reached Indian investors
+#     after the NSE close on event_date (so the next session is the first one
+#     affected). When timing is unclear it is left false, which keeps the
+#     reaction day inside the 1-day window at the cost of one pre-event day.
+#   * origin: where the event happened (IN / US / GLOBAL); informational.
+#
+#   * optional descriptors (see contracts.shock.CatalogueEvent): direction (UP, DOWN,
+#     HOLD, NONE), surprise (EXPECTED, SURPRISE, UNKNOWN), magnitude (free text),
+#     tags (short lowercase), sectors (from the 11 project sectors). Each is filled
+#     only where a source shows it.
+#
+# This is a hand-picked list, not a complete census: it is biased toward events
+# people remember. Per-type samples are small (see docs/event_catalogue.md).
+# ---------------------------------------------------------------------------
+
+events:
+
+  # ---- Global / external shocks ---------------------------------------------
+  - id: lehman_2008
+    title: "Lehman Brothers files for bankruptcy"
+    description: "Lehman Brothers filed for Chapter 11 protection, the peak of the 2008 global financial crisis."
+    event_type: GLOBAL_SHOCK
+    event_date: 2008-09-15
+    origin: US
+    source_url: https://en.wikipedia.org/wiki/Lehman_Brothers
+    verified_on: 2026-10-21
+
+  - id: sp_us_downgrade_2011
+    title: "S&P downgrades US sovereign rating to AA+"
+    description: "Standard & Poor's cut the US credit rating from AAA to AA+ on a Friday; Indian markets reacted on the following Monday."
+    event_type: GLOBAL_SHOCK
+    event_date: 2011-08-05
+    origin: US
+    after_close: true
+    source_url: https://www.business-standard.com/amp/article/markets/us-downgrade-will-lead-to-volatile-stock-markets-111080700067_1.html
+    verified_on: 2026-10-21
+
+  - id: fed_taper_signal_2013
+    title: "Fed signals tapering of asset purchases"
+    description: "Bernanke said the Fed could slow bond purchases later in 2013, triggering the emerging-market 'taper tantrum' including a sharp rupee fall."
+    event_type: GLOBAL_SHOCK
+    event_date: 2013-06-19
+    origin: US
+    after_close: true
+    source_url: https://en.wikipedia.org/wiki/Taper_tantrum
+    verified_on: 2026-10-21
+
+  - id: china_devaluation_selloff_2015
+    title: "China-led global market fall ('Black Monday')"
+    description: "Fears of a China slowdown after the yuan devaluation; Sensex fell 1,624 points in one session."
+    event_type: GLOBAL_SHOCK
+    event_date: 2015-08-24
+    origin: GLOBAL
+    source_url: https://en.wikipedia.org/wiki/Stock_market_crashes_in_India
+    verified_on: 2026-10-21
+
+  - id: brexit_2016
+    title: "UK votes to leave the EU (Brexit result)"
+    description: "Leave won the 23 June referendum; the result was known on the morning of 24 June and global markets sold off."
+    event_type: GLOBAL_SHOCK
+    event_date: 2016-06-24
+    origin: GLOBAL
+    source_url: https://www.business-standard.com/amp/article/pti-stories/brexit-fallout-sensex-crashes-605-pts-nifty-takes-181-pt-hit-116062400795_1.html
+    verified_on: 2026-10-21
+
+  - id: covid_who_pandemic_2020
+    title: "WHO declares COVID-19 a pandemic; Indian crash day"
+    description: "Sensex fell 2,919 points (8.18%) on the session attributed to the WHO pandemic declaration, one leg of the March 2020 COVID crash."
+    event_type: GLOBAL_SHOCK
+    event_date: 2020-03-12
+    origin: GLOBAL
+    source_url: https://en.wikipedia.org/wiki/Stock_market_crashes_in_India
+    verified_on: 2026-10-21
+
+  - id: svb_collapse_2023
+    title: "Silicon Valley Bank closed by regulators"
+    description: "California regulators closed SVB and appointed the FDIC receiver on a Friday in the US, after Indian markets had shut."
+    event_type: GLOBAL_SHOCK
+    event_date: 2023-03-10
+    origin: US
+    after_close: true
+    source_url: https://en.wikipedia.org/wiki/2023_United_States_banking_crisis
+    verified_on: 2026-10-21
+    tags: [banking-crisis]
+    sectors: ["Financial Services"]
+
+  - id: yen_carry_selloff_2024
+    title: "Global market fall, Nikkei -12.4% in a day"
+    description: "Tokyo's Nikkei 225 recorded a single-day loss of 12.4% on 5 August 2024, dragging Asian markets."
+    event_type: GLOBAL_SHOCK
+    event_date: 2024-08-05
+    origin: GLOBAL
+    source_url: https://en.wikipedia.org/wiki/List_of_stock_market_crashes_and_bear_markets
+    verified_on: 2026-10-21
+
+  - id: us_reciprocal_tariffs_2025
+    title: "US announces 'Liberation Day' reciprocal tariffs"
+    description: "President Trump announced broad reciprocal tariffs at a White House event in the US afternoon; global markets sold off."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-04-02
+    origin: US
+    after_close: true
+    source_url: https://en.wikipedia.org/wiki/Liberation_Day_tariffs
+    verified_on: 2026-10-21
+
+  # ---- Rate decisions (RBI and US Fed) --------------------------------------
+  - id: rbi_hike_2018_06
+    title: "RBI raises repo rate to 6.25%"
+    description: "RBI MPC raised the repo rate by 25 bps, the first hike since January 2014, against market expectations of a hold."
+    event_type: RATE_DECISION
+    event_date: 2018-06-06
+    origin: IN
+    source_url: https://rbi.org.in/Scripts/NotificationUser.aspx?ID=11286
+    verified_on: 2026-10-21
+    direction: UP
+    surprise: SURPRISE
+    magnitude: "25 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+
+  - id: rbi_cut_covid_2020
+    title: "RBI cuts repo rate 75 bps to 4.40% (off-cycle COVID response)"
+    description: "RBI MPC met ahead of schedule, cut the repo rate to 4.40% (4:2 vote), cut CRR by 100 bps and announced a loan-instalment moratorium."
+    event_type: RATE_DECISION
+    event_date: 2020-03-27
+    origin: IN
+    source_url: https://www.business-standard.com/amp/article/finance/rbi-follows-global-central-banks-cuts-repo-by-75-bps-to-fight-coronavirus-120032700292_1.html
+    verified_on: 2026-10-21
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "75 bp"
+    tags: [rbi, repo, cut, covid, moratorium]
+    sectors: ["Financial Services"]
+
+  - id: fed_first_hike_2022
+    title: "US Fed begins hiking cycle (25 bps)"
+    description: "FOMC raised the federal funds target range to 0.25%-0.50% and signalled ongoing increases."
+    event_type: RATE_DECISION
+    event_date: 2022-03-16
+    origin: US
+    after_close: true
+    source_url: https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm
+    verified_on: 2026-10-21
+    direction: UP
+    surprise: UNKNOWN
+    magnitude: "25 bp"
+    tags: [fed, hike]
+
+  - id: rbi_offcycle_hike_2022
+    title: "RBI surprise off-cycle repo hike to 4.40%"
+    description: "RBI raised the repo rate 40 bps in an unscheduled MPC meeting and CRR by 50 bps; Sensex closed down 2.29%."
+    event_type: RATE_DECISION
+    event_date: 2022-05-04
+    origin: IN
+    source_url: https://businesstoday.in/markets/top-story/story/sensex-crashes-over-1400-points-as-rbi-hikes-repo-rate-by-40-bps-to-440-332272-2022-05-04
+    verified_on: 2026-10-21
+    direction: UP
+    surprise: SURPRISE
+    magnitude: "40 bp"
+    tags: [rbi, repo, hike, off-cycle]
+    sectors: ["Financial Services", "Real Estate"]
+
+  - id: rbi_first_cut_2025
+    title: "RBI cuts repo rate 25 bps to 6.25%"
+    description: "First cut in nearly five years, unanimous MPC vote, first policy under Governor Malhotra."
+    event_type: RATE_DECISION
+    event_date: 2025-02-07
+    origin: IN
+    source_url: https://www.business-standard.com/amp/finance/news/rbi-rate-cut-february-2025-sanjay-malhotra-125020700479_1.html
+    verified_on: 2026-10-21
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "25 bp"
+    tags: [rbi, repo, cut]
+    sectors: ["Financial Services", "Real Estate"]
+
+  # ---- Union Budgets ---------------------------------------------------------
+  - id: budget_2018
+    title: "Union Budget 2018-19 (LTCG tax reintroduced)"
+    description: "Budget presented 1 Feb 2018 brought back a 10% tax on long-term capital gains; Sensex and Nifty fell sharply."
+    event_type: BUDGET
+    event_date: 2018-02-01
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2018_Union_budget_of_India
+    verified_on: 2026-10-21
+    magnitude: "LTCG 10%"
+    tags: [budget, capital-gains-tax]
+
+  - id: budget_2019_07
+    title: "Union Budget 2019-20 (first full budget of Modi 2.0)"
+    description: "Full budget presented by FM Sitharaman on 5 July 2019."
+    event_type: BUDGET
+    event_date: 2019-07-05
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2019_Union_budget_of_India
+    verified_on: 2026-10-21
+
+  - id: budget_2020
+    title: "Union Budget 2020-21"
+    description: "Presented on a Saturday, 1 Feb 2020; DDT abolished, new income-tax slabs. Nifty fell more than 3% on the day."
+    event_type: BUDGET
+    event_date: 2020-02-01
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2020_Union_budget_of_India
+    verified_on: 2026-10-21
+
+  - id: budget_2021
+    title: "Union Budget 2021-22"
+    description: "Presented 1 Feb 2021; Sensex closed up more than 5%, its best budget-day gain since 1997."
+    event_type: BUDGET
+    event_date: 2021-02-01
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2021_Union_budget_of_India
+    verified_on: 2026-10-21
+
+  - id: budget_2024_07
+    title: "Union Budget 2024-25 (capital gains tax raised)"
+    description: "Presented 23 July 2024; STCG raised to 20% and LTCG to 12.5%; Indian stocks declined."
+    event_type: BUDGET
+    event_date: 2024-07-23
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2024_Union_budget_of_India
+    verified_on: 2026-10-21
+    magnitude: "STCG 20%, LTCG 12.5%"
+    tags: [budget, capital-gains-tax]
+
+  - id: budget_2025
+    title: "Union Budget 2025-26"
+    description: "Presented 1 Feb 2025 by FM Sitharaman."
+    event_type: BUDGET
+    event_date: 2025-02-01
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2025_Union_budget_of_India
+    verified_on: 2026-10-21
+
+  # ---- General election results ----------------------------------------------
+  - id: election_2009
+    title: "Lok Sabha election result 2009"
+    description: "Counting and results declared Saturday 16 May 2009; first market reaction on the following Monday."
+    event_type: ELECTION
+    event_date: 2009-05-16
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2009_Indian_general_election
+    verified_on: 2026-10-21
+
+  - id: election_2014
+    title: "Lok Sabha election result 2014"
+    description: "Results declared 16 May 2014 (BJP-led NDA majority)."
+    event_type: ELECTION
+    event_date: 2014-05-16
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2014_Indian_general_election
+    verified_on: 2026-10-21
+
+  - id: election_2019
+    title: "Lok Sabha election result 2019"
+    description: "Results declared 23 May 2019."
+    event_type: ELECTION
+    event_date: 2019-05-23
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2019_Indian_general_election
+    verified_on: 2026-10-21
+
+  - id: election_2024
+    title: "Lok Sabha election result 2024"
+    description: "Results declared 4 June 2024; BJP won 240 seats against exit polls; Nifty fell about 5.9% on the day."
+    event_type: ELECTION
+    event_date: 2024-06-04
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2024_Indian_general_election
+    verified_on: 2026-10-21
+
+  # ---- Geopolitical ----------------------------------------------------------
+  - id: mumbai_attacks_2008
+    title: "Mumbai terror attacks begin"
+    description: "Attacks began on the evening of 26 November 2008."
+    event_type: GEOPOLITICAL
+    event_date: 2008-11-26
+    origin: IN
+    after_close: true
+    source_url: https://en.wikipedia.org/wiki/2008_Mumbai_attacks
+    verified_on: 2026-10-21
+
+  - id: surgical_strikes_2016
+    title: "Indian surgical strikes across the LoC"
+    description: "Strikes carried out shortly after midnight IST on 29 September 2016."
+    event_type: GEOPOLITICAL
+    event_date: 2016-09-29
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2016_Indian_Line_of_Control_strike
+    verified_on: 2026-10-21
+
+  - id: balakot_2019
+    title: "Balakot airstrike"
+    description: "Indian air strike near Balakot, Pakistan, in the early morning of 26 February 2019."
+    event_type: GEOPOLITICAL
+    event_date: 2019-02-26
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/2019_Balakot_airstrike
+    verified_on: 2026-10-21
+
+  - id: russia_ukraine_2022
+    title: "Russia launches full-scale invasion of Ukraine"
+    description: "Invasion began 24 February 2022; oil spiked and global equities fell."
+    event_type: GEOPOLITICAL
+    event_date: 2022-02-24
+    origin: GLOBAL
+    source_url: https://en.wikipedia.org/wiki/2022_Russian_invasion_of_Ukraine
+    verified_on: 2026-10-21
+
+  - id: operation_sindoor_2025
+    title: "Operation Sindoor (India-Pakistan strikes)"
+    description: "India launched missile and air strikes on targets in Pakistan and Pakistan-administered Kashmir on 7 May 2025."
+    event_type: GEOPOLITICAL
+    event_date: 2025-05-07
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Operation_Sindoor
+    verified_on: 2026-10-21
+
+  # ---- Short-seller reports ----------------------------------------------------
+  - id: hindenburg_adani_2023
+    title: "Hindenburg Research report on Adani Group"
+    description: "Hindenburg published its report alleging stock manipulation and accounting fraud on 24 January 2023; Adani stocks fell sharply."
+    event_type: SHORT_SELLER_REPORT
+    event_date: 2023-01-24
+    origin: GLOBAL
+    after_close: true
+    source_url: https://adani.com/newsroom/media-releases/media-statement-25-jan
+    verified_on: 2026-10-21
+    tags: [short-seller, adani]
+    sectors: ["Industrials", "Energy", "Utilities"]
+
+  - id: hindenburg_sebi_2024
+    title: "Hindenburg report on SEBI chair Madhabi Buch"
+    description: "Report dated Saturday 10 August 2024 alleging undisclosed offshore fund interests; markets reacted on Monday 12 August (Sensex -0.07%)."
+    event_type: SHORT_SELLER_REPORT
+    event_date: 2024-08-10
+    origin: GLOBAL
+    source_url: https://www.theweek.in/news/biz-tech/2024/08/12/sensex-nifty-decline-in-early-trade-as-investors-cautious-over-hindenburg-report.html
+    verified_on: 2026-10-21
+    tags: [short-seller, sebi]
+    sectors: ["Financial Services"]
+
+  # ---- Corporate governance / financial-sector stress -------------------------
+  - id: satyam_2009
+    title: "Satyam chairman confesses to accounting fraud"
+    description: "Byrraju Ramalinga Raju resigned and admitted manipulating the accounts by about Rs 7,000 crore on 7 January 2009."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2009-01-07
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Satyam_scandal
+    verified_on: 2026-10-21
+
+  - id: mistry_removal_2016
+    title: "Tata Sons removes Cyrus Mistry as chairman"
+    description: "Tata Sons announced Mistry's removal on 24 October 2016."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2016-10-24
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Cyrus_Mistry
+    verified_on: 2026-10-21
+
+  - id: ilfs_default_2018
+    title: "IL&FS Financial Services discloses repayment defaults"
+    description: "On 27 September 2018 IL&FS Financial Services told BSE it had defaulted on deposit repayments, deepening the NBFC liquidity crunch (earlier subsidiary payment problems from July 2018)."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2018-09-27
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Infrastructure_Leasing_%26_Financial_Services
+    verified_on: 2026-10-21
+    tags: [nbfc, default]
+    sectors: ["Financial Services"]
+
+  - id: yes_bank_moratorium_2020
+    title: "RBI imposes moratorium on Yes Bank"
+    description: "RBI superseded the board and capped withdrawals at Rs 50,000 on 5 March 2020."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2020-03-05
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Yes_Bank
+    verified_on: 2026-10-21
+    tags: [rbi, bank-failure]
+    sectors: ["Financial Services"]
+
+  - id: adani_us_indictment_2024
+    title: "US prosecutors indict Gautam Adani on bribery charges"
+    description: "Indictment unsealed 20 November 2024 (US time); Adani Enterprises fell about 22% and Sensex fell 0.54% on 21 November."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2024-11-20
+    origin: US
+    after_close: true
+    source_url: https://www.theweek.in/news/biz-tech/2024/11/21/adani-group-stock-india-market-sensex-nifty-adani-power-ports-green-energy-us-indictment.amp.html
+    verified_on: 2026-10-21
+
+  # ---- Regulatory / policy ----------------------------------------------------
+  - id: demonetisation_2016
+    title: "Demonetisation of Rs 500 and Rs 1,000 notes"
+    description: "Announced in a televised address at about 20:15 IST on 8 November 2016; Sensex fell about 1,689 points on 9 November (confounded by the US election result)."
+    event_type: REGULATORY
+    event_date: 2016-11-08
+    origin: IN
+    after_close: true
+    source_url: https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation
+    verified_on: 2026-10-21
+
+  - id: gst_launch_2017
+    title: "GST comes into effect"
+    description: "Goods and Services Tax launched at midnight on 1 July 2017 (a Saturday)."
+    event_type: REGULATORY
+    event_date: 2017-07-01
+    origin: IN
+    source_url: https://en.wikipedia.org/wiki/Goods_and_Services_Tax_(India)
+    verified_on: 2026-10-21
+
+  - id: corporate_tax_cut_2019
+    title: "Corporate tax rates slashed"
+    description: "FM Sitharaman cut the base corporate tax rate to 22% from 30% on 20 September 2019; Sensex closed up 1,921 points (5.32%)."
+    event_type: REGULATORY
+    event_date: 2019-09-20
+    origin: IN
+    source_url: https://www.business-standard.com/amp/article/pti-stories/friday-blockbuster-sensex-rockets-1-921-pts-on-fm-s-tax-booster-investor-wealth-soars-rs-6-8-lk-cr-119092000899_1.html
+    verified_on: 2026-10-21
+    magnitude: "30% to 22% base rate"
+    tags: [tax-cut]
+
+  # ---- Earnings shocks ---------------------------------------------------------
+  - id: hdfc_bank_q3fy24_2024
+    title: "HDFC Bank Q3 FY24 results disappoint"
+    description: "Results released 16 January 2024 after market hours; HDFC Bank fell about 8.5% next day and the Sensex lost 1,628 points (2.23%)."
+    event_type: EARNINGS_SHOCK
+    event_date: 2024-01-16
+    origin: IN
+    after_close: true
+    source_url: https://icicidirect.com/share-market-today/market-news-commentary/sensex-plunges-1628-pts,-nifty-below-21,600-as-private-banks-falter-vix-crosses-15-mark/1481771
+    verified_on: 2026-10-21
+    tags: [results, bank]
+    sectors: ["Financial Services"]
+
+  # ---- RBI rate decisions ----------------------------------------------------
+  - id: rbi_cut_2019_02
+    title: "RBI cuts repo rate to 6.25%, stance to neutral"
+    description: "First policy under Governor Das; 25 bp cut passed 4-2. Only 21 of 65 analysts polled by Reuters had expected a cut. Sensex ended flat that day."
+    event_type: RATE_DECISION
+    event_date: 2019-02-07
+    origin: IN
+    direction: DOWN
+    surprise: SURPRISE
+    magnitude: "25 bp"
+    tags: [rbi, repo, cut]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.business-standard.com/amp/article/reuters/nifty-sensex-end-nearly-flat-yields-lower-after-rbi-cuts-key-rate-119020700824_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_cut_2019_08
+    title: "RBI cuts repo rate 35 bps to 5.40%"
+    description: "Fourth straight cut and larger than the usual 25 bp step; four members voted for 35 bp, two for 25 bp."
+    event_type: RATE_DECISION
+    event_date: 2019-08-07
+    origin: IN
+    direction: DOWN
+    surprise: SURPRISE
+    magnitude: "35 bp"
+    tags: [rbi, repo, cut]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.theweek.in/news/biz-tech/2019/08/07/rbi-cuts-repo-rate-by-35-bps-fourth-in-a-row.html
+    verified_on: 2026-10-29
+
+  - id: rbi_cut_2020_05
+    title: "RBI cuts repo rate 40 bps to 4.00%, extends loan moratorium"
+    description: "Announced by Governor Das on 22 May 2020; MPC voted 5-1, loan moratorium extended to 31 August. Sensex closed 260 points lower, banks weakest."
+    event_type: RATE_DECISION
+    event_date: 2020-05-22
+    origin: IN
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "40 bp"
+    tags: [rbi, repo, cut, covid, moratorium]
+    sectors: ["Financial Services"]
+    source_url: https://www.businesstoday.in/amp/latest/economy-politics/story/rbi-governor-shaktikanta-announces-repo-rate-cut-of-40-bps-to-boost-economy-259064-2020-05-22
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2022_06
+    title: "RBI raises repo rate 50 bps to 4.90%"
+    description: "Second hike in two months, unanimous vote, stance changed to withdrawal of accommodation. A Reuters poll had ranged from 25 to 75 bp."
+    event_type: RATE_DECISION
+    event_date: 2022-06-08
+    origin: IN
+    direction: UP
+    surprise: UNKNOWN
+    magnitude: "50 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.business-standard.com/amp/article/news-cm/rbi-hikes-repo-rate-by-50-bps-to-4-90-122060800280_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2022_08
+    title: "RBI raises repo rate 50 bps to 5.40%"
+    description: "Third hike of the cycle; economists polled by Reuters were split between 25 and 50 bp."
+    event_type: RATE_DECISION
+    event_date: 2022-08-05
+    origin: IN
+    direction: UP
+    surprise: UNKNOWN
+    magnitude: "50 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.business-standard.com/amp/article/news-cm/rbi-hikes-repo-rate-by-50-bps-to-5-40-122080500376_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2022_09
+    title: "RBI raises repo rate 50 bps to 5.90%"
+    description: "Fourth straight hike, widely expected; five of six MPC members voted for it. Sensex gained about 1.8% on the day."
+    event_type: RATE_DECISION
+    event_date: 2022-09-30
+    origin: IN
+    direction: UP
+    surprise: EXPECTED
+    magnitude: "50 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.theweek.in/news/biz-tech/2022/09/30/rbi-hikes-repo-rate-by-50-bps-to-combat-inflation.amp.html
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2022_12
+    title: "RBI raises repo rate 35 bps to 6.25%"
+    description: "Smaller hike after the Fed signalled slower increases; markets had largely priced it in. Five of six members voted for it."
+    event_type: RATE_DECISION
+    event_date: 2022-12-07
+    origin: IN
+    direction: UP
+    surprise: EXPECTED
+    magnitude: "35 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.business-standard.com/amp/article/news-cm/rbi-raises-repo-rate-by-35-bps-to-6-25-122120700348_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2023_02
+    title: "RBI raises repo rate 25 bps to 6.50%"
+    description: "Sixth consecutive hike and the last of the cycle, widely expected; vote was 4-2."
+    event_type: RATE_DECISION
+    event_date: 2023-02-08
+    origin: IN
+    direction: UP
+    surprise: EXPECTED
+    magnitude: "25 bp"
+    tags: [rbi, repo, hike]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://gulfnews.com/amp/business/banking/india-central-bank-raises-rates-by-25-bps-as-widely-expected-1.1675832437295
+    verified_on: 2026-10-29
+
+  - id: rbi_pause_2023_04
+    title: "RBI pauses at 6.50% after six hikes"
+    description: "Unanimous hold. Most analysts had expected one more 25 bp hike (Reuters said it surprised nearly every analyst; one PTI report called it in line). The 10-year yield fell to a near seven-month low."
+    event_type: RATE_DECISION
+    event_date: 2023-04-06
+    origin: IN
+    direction: HOLD
+    surprise: SURPRISE
+    magnitude: "0 bp"
+    tags: [rbi, repo, pause]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://yourstory.com/2023/04/rbi-unexpectedly-keeps-interest-rate-unchanged
+    verified_on: 2026-10-29
+
+  - id: rbi_cut_2025_04
+    title: "RBI cuts repo rate 25 bps to 6.00%, stance accommodative"
+    description: "Second cut of 2025, unanimous; stance moved from neutral to accommodative, FY26 growth forecast cut to 6.5% amid US tariff uncertainty."
+    event_type: RATE_DECISION
+    event_date: 2025-04-09
+    origin: IN
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "25 bp"
+    tags: [rbi, repo, cut]
+    sectors: ["Financial Services", "Real Estate", "Consumer Cyclical"]
+    source_url: https://upstox.com/news/business-news/financial-regulations/rbi-mpc-meet-repo-rate-cut-by-25-bps-to-6-gdp-growth-projection-for-fy-26-lowered-to-6-5-key-takeaways/article-159362
+    verified_on: 2026-10-29
+
+  - id: rbi_cut_2025_06
+    title: "RBI cuts repo rate 50 bps to 5.50% and CRR by 100 bps"
+    description: "Third cut in a row; CRR cut by 100 bp in four tranches to 3%; stance moved to neutral. Most outlets said the market had expected 25 bp."
+    event_type: RATE_DECISION
+    event_date: 2025-06-06
+    origin: IN
+    direction: DOWN
+    surprise: SURPRISE
+    magnitude: "50 bp repo, 100 bp CRR"
+    tags: [rbi, repo, cut, crr]
+    sectors: ["Financial Services", "Real Estate", "Consumer Cyclical"]
+    source_url: https://www.business-standard.com/amp/markets/capital-market-news/rbi-cuts-repo-rate-by-50bps-to-5-50-crr-by-100-bps-125060600238_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_cut_2025_12
+    title: "RBI cuts repo rate 25 bps to 5.25%"
+    description: "Unanimous cut with neutral stance, despite strong Q2 GDP data and a rupee weaker than 90 per dollar. Sensex closed up 447 points (0.52%)."
+    event_type: RATE_DECISION
+    event_date: 2025-12-05
+    origin: IN
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "25 bp"
+    tags: [rbi, repo, cut]
+    sectors: ["Financial Services", "Real Estate", "Consumer Cyclical"]
+    source_url: https://www.freepressjournal.in/business/sensex-jumps-447-points-nifty-gains-153-after-rbis-25-bps-cut-markets-cheer-softer-inflation-outlook
+    verified_on: 2026-10-29
+
+  - id: rbi_hold_2026_04
+    title: "RBI holds repo rate at 5.25% amid West Asia war"
+    description: "First MPC meeting since the US-Israeli strikes on Iran began on 28 February 2026; unanimous hold, neutral stance, FY27 inflation projected at 4.6%."
+    event_type: RATE_DECISION
+    event_date: 2026-04-08
+    origin: IN
+    direction: HOLD
+    surprise: UNKNOWN
+    magnitude: "0 bp"
+    tags: [rbi, repo, pause, oil]
+    sectors: ["Financial Services"]
+    source_url: https://eng.ruralvoice.in/rbi-keeps-repo-rate-at-5.25-percent-amid-iran-war-risks-gdp-growth-seen-slowing-and-inflation-rising-this-year
+    verified_on: 2026-10-29
+
+  - id: rbi_hike_2026_10
+    title: "RBI raises repo rate 25 bps to 5.50%, stance to calibrated tightening"
+    description: "First hike since February 2023; unanimous. A Reuters poll before the meeting found 35 of 61 economists expecting a 25 bp hike. FY27 CPI projection raised to 5.2%."
+    event_type: RATE_DECISION
+    event_date: 2026-10-07
+    origin: IN
+    direction: UP
+    surprise: EXPECTED
+    magnitude: "25 bp"
+    tags: [rbi, repo, hike, stance]
+    sectors: ["Financial Services", "Real Estate"]
+    source_url: https://www.scconline.com/blog/post/2026/10/09/rbi-hikes-repo-rate-to-5-50-percent-october-2026/
+    verified_on: 2026-10-29
+
+  # ---- US Fed decisions ------------------------------------------------------
+  - id: fed_emergency_cut_2020
+    title: "Fed cuts rates to near zero in emergency Sunday move"
+    description: "FOMC cut the target range by 100 bp to 0%-0.25% on Sunday 15 March 2020 and announced at least $700 billion of asset purchases; one dissent (Mester)."
+    event_type: RATE_DECISION
+    event_date: 2020-03-15
+    origin: US
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "100 bp"
+    tags: [fed, emergency, covid]
+    source_url: https://m.washingtontimes.com/news/2020/mar/15/federal-reserve-slashes-interest-rates-eases-banki/
+    verified_on: 2026-10-29
+
+  - id: fed_hike_75_2022
+    title: "Fed raises rates 75 bps, largest since 1994"
+    description: "Target range moved to 1.50%-1.75% on 15 June 2022; Sensex fell 1,045 points (about 2%) to a 12-month low the next day."
+    event_type: RATE_DECISION
+    event_date: 2022-06-15
+    origin: US
+    after_close: true
+    direction: UP
+    surprise: UNKNOWN
+    magnitude: "75 bp"
+    tags: [fed, hike]
+    source_url: https://udayavani.com/english-news/markets-stumble-for-fifth-day-as-fed-hike-triggers-recession-fears-sensex-nifty-close-at-over-1-yr-lows
+    verified_on: 2026-10-29
+
+  - id: fed_first_cut_2024
+    title: "Fed cuts rates 50 bps, first cut since 2020"
+    description: "FOMC cut on 18 September 2024; Sensex and Nifty hit record highs on 19 September."
+    event_type: RATE_DECISION
+    event_date: 2024-09-18
+    origin: US
+    after_close: true
+    direction: DOWN
+    surprise: UNKNOWN
+    magnitude: "50 bp"
+    tags: [fed, cut]
+    source_url: https://www.theweek.in/news/biz-tech/2024/09/19/sensex-nifty-hit-record-highs-on-us-fed-rate-cut-banks-lead-gains.html
+    verified_on: 2026-10-29
+
+  - id: fed_cut_2025_09
+    title: "Fed cuts rates 25 bps to 4.00%-4.25%"
+    description: "First cut of Trump's second term, 11-1 vote with Miran dissenting for a larger cut; a report described the move as largely priced in."
+    event_type: RATE_DECISION
+    event_date: 2025-09-17
+    origin: US
+    after_close: true
+    direction: DOWN
+    surprise: EXPECTED
+    magnitude: "25 bp"
+    tags: [fed, cut]
+    source_url: https://www.wionews.com/business-economy/us-fed-announces-first-rate-cut-in-nine-months-amid-slower-job-growth-and-economic-uncertainty-1758132851150/amp
+    verified_on: 2026-10-29
+
+  # ---- Union Budgets ---------------------------------------------------------
+  - id: budget_2014_07
+    title: "Union Budget 2014-15 (full budget, FM Jaitley)"
+    description: "Full budget presented 10 July 2014."
+    event_type: BUDGET
+    event_date: 2014-07-10
+    origin: IN
+    tags: [budget]
+    source_url: https://en.wikipedia.org/wiki/Union_budget_of_India
+    verified_on: 2026-10-29
+
+  - id: budget_2015
+    title: "Union Budget 2015-16 (Saturday budget)"
+    description: "Presented 28 February 2015 by FM Jaitley."
+    event_type: BUDGET
+    event_date: 2015-02-28
+    origin: IN
+    tags: [budget]
+    source_url: https://en.wikipedia.org/wiki/Union_budget_of_India
+    verified_on: 2026-10-29
+
+  - id: budget_2016
+    title: "Union Budget 2016-17"
+    description: "Presented 29 February 2016 by FM Jaitley."
+    event_type: BUDGET
+    event_date: 2016-02-29
+    origin: IN
+    tags: [budget]
+    source_url: https://en.wikipedia.org/wiki/Union_budget_of_India
+    verified_on: 2026-10-29
+
+  - id: budget_2017
+    title: "Union Budget 2017-18 (Railway Budget merged)"
+    description: "First time since 1924 that the Railway Budget was presented together with the Union Budget; presented 1 February 2017."
+    event_type: BUDGET
+    event_date: 2017-02-01
+    origin: IN
+    tags: [budget, rail]
+    source_url: https://prsindia.org/budgets/parliament/demand-for-grants-2017-18-analysis-railways
+    verified_on: 2026-10-29
+
+  - id: budget_2019_02
+    title: "Interim Budget 2019-20 (FM Goyal)"
+    description: "Interim budget presented 1 February 2019 ahead of the general election."
+    event_type: BUDGET
+    event_date: 2019-02-01
+    origin: IN
+    tags: [budget, interim]
+    source_url: https://en.wikipedia.org/wiki/Union_budget_of_India
+    verified_on: 2026-10-29
+
+  - id: budget_2022
+    title: "Union Budget 2022-23 (capex push)"
+    description: "Presented 1 February 2022; Sensex closed up 848 points (1.46%) on higher capital expenditure and infrastructure focus; metals, IT, pharma and FMCG gained, autos and oil and gas fell."
+    event_type: BUDGET
+    event_date: 2022-02-01
+    origin: IN
+    tags: [budget, capex]
+    sectors: ["Industrials", "Basic Materials"]
+    source_url: https://www.business-standard.com/amp/article/news-cm/sensex-soars-848-pts-nifty-ends-above-17-570-steel-stocks-rally-122020101430_1.html
+    verified_on: 2026-10-29
+
+  - id: budget_2023
+    title: "Union Budget 2023-24"
+    description: "Presented 1 February 2023; Sensex swung more than 1,000 points intraday and closed 158 points higher while Adani Enterprises fell 28% amid the Hindenburg fallout."
+    event_type: BUDGET
+    event_date: 2023-02-01
+    origin: IN
+    tags: [budget]
+    source_url: https://www.business-standard.com/article/news-cm/sensex-rises-158-pts-after-roller-coaster-budget-day-nifty-below-17-650-adani-enterprise-slumps-28-123020101555_1.html
+    verified_on: 2026-10-29
+
+  - id: budget_2024_02
+    title: "Interim Budget 2024-25 (vote on account)"
+    description: "Presented 1 February 2024; no major announcements, Sensex closed down 107 points (0.15%), PSU banks gained."
+    event_type: BUDGET
+    event_date: 2024-02-01
+    origin: IN
+    tags: [budget, interim]
+    source_url: https://www.theweek.in/news/biz-tech/2024/02/01/equity-markets-range-bound-on-budget-day-psu-banks-shine-realty-capital-goods-stocks-decline.html
+    verified_on: 2026-10-29
+
+  - id: budget_2026
+    title: "Union Budget 2026-27 (STT raised on F&O)"
+    description: "Presented on Sunday 1 February 2026 in a special session; futures STT raised from 0.02% to 0.05% and options premium STT from 0.10% to 0.15%. Nifty closed 1.96% and Sensex 1.88% lower, the worst budget-day fall since 2020; broker and exchange stocks fell hardest."
+    event_type: BUDGET
+    event_date: 2026-02-01
+    origin: IN
+    magnitude: "futures STT 0.02% to 0.05%"
+    tags: [budget, stt, fo]
+    sectors: ["Financial Services"]
+    source_url: https://www.businesstoday.in/amp/union-budget/story/budget-2026-stock-market-sensex-nifty-plunge-2-after-stt-hike-on-fo-trades-513924-2026-02-01
+    verified_on: 2026-10-29
+
+  # ---- Elections (state, exit polls, US) -------------------------------------
+  - id: us_election_2016
+    title: "US presidential election result (Trump wins)"
+    description: "Result became known on the morning of 9 November 2016 IST; Sensex fell 1,689 points intraday and closed 339 points lower, together with the demonetisation announcement."
+    event_type: ELECTION
+    event_date: 2016-11-08
+    origin: US
+    after_close: true
+    tags: [us-election]
+    source_url: https://www.business-standard.com/amp/article/pti-stories/mkt-crashes-on-trump-win-black-money-curb-ends-339-pts-down-116110901119_1.html
+    verified_on: 2026-10-29
+
+  - id: state_results_2018_12
+    title: "Counting day for five state elections (Dec 2018)"
+    description: "Counting on 11 December 2018; Congress led early trends. Sensex had fallen 713 points on 10 December on exit polls, and RBI Governor Patel resigned that evening."
+    event_type: ELECTION
+    event_date: 2018-12-11
+    origin: IN
+    tags: [state-election]
+    source_url: https://www.business-standard.com/amp/article/news-ians/sensex-drops-500-points-nifty-below-10-400-mark-118121100250_1.html
+    verified_on: 2026-10-29
+
+  - id: state_results_2022_03
+    title: "Counting day for UP and four other state elections (Mar 2022)"
+    description: "Counting on 10 March 2022; BJP led in Uttar Pradesh. Sensex closed 817 points (1.5%) higher after a 1,223-point gain the day before."
+    event_type: ELECTION
+    event_date: 2022-03-10
+    origin: IN
+    tags: [state-election]
+    source_url: https://www.businesstoday.in/amp/markets/stocks/story/up-election-results-2022-how-poll-results-will-impact-stock-market-today-325399-2022-03-10
+    verified_on: 2026-10-29
+
+  - id: state_results_2023_12
+    title: "Assembly election results: BJP wins three of four states"
+    description: "Counting on Sunday 3 December 2023; BJP won Madhya Pradesh, Rajasthan and Chhattisgarh, Congress won Telangana. Sensex rose 1,384 points (2.05%) to a record on 4 December."
+    event_type: ELECTION
+    event_date: 2023-12-03
+    origin: IN
+    tags: [state-election]
+    source_url: https://business-standard.com/markets/news/stock-market-live-today-dec-4-nse-bse-sensex-nifty-gift-nifty-hero-moto-eicher-suzlon-123120400061_1.html
+    verified_on: 2026-10-29
+
+  - id: exit_polls_2024
+    title: "Lok Sabha exit polls predict third NDA term"
+    description: "Exit polls released Saturday 1 June 2024; on 3 June Sensex closed up 2,507 points (3.39%) and Nifty 3.25%, record highs. The 4 June result was far weaker than the polls."
+    event_type: ELECTION
+    event_date: 2024-06-01
+    origin: IN
+    tags: [exit-poll, general-election]
+    source_url: https://www.businesstoday.in/amp/markets/market-perspective/story/election-results-2024-abki-baar-400-par-looks-likely-sensex-nifty-hit-fresh-closing-highs-431988-2024-06-03
+    verified_on: 2026-10-29
+
+  - id: us_election_2024
+    title: "US presidential election result (Trump wins)"
+    description: "Trump's win became clear on 6 November 2024 IST; Sensex closed up 901 points (1.13%), IT stocks up about 4%, then fell on 7 November."
+    event_type: ELECTION
+    event_date: 2024-11-06
+    origin: US
+    tags: [us-election]
+    sectors: ["Technology", "Healthcare"]
+    source_url: https://business-standard.com/markets/stock-market-news/markets-post-biggest-gain-in-six-weeks-on-donald-trump-win-in-us-polls-124110601657_1.html
+    verified_on: 2026-10-29
+
+  - id: bihar_2025
+    title: "Bihar assembly election result: NDA wins 202 seats"
+    description: "Counting on 14 November 2025. Sensex closed only 84 points higher; the bigger rally came in the five sessions of exit polls before."
+    event_type: ELECTION
+    event_date: 2025-11-14
+    origin: IN
+    tags: [state-election]
+    source_url: https://ianslive.in/stock-markets-end-week-on-a-strong-note-as-nda-secures-landmark-win-in-bihar--20251115095218
+    verified_on: 2026-10-29
+
+  - id: state_results_2026_05
+    title: "West Bengal, Tamil Nadu, Kerala, Assam, Puducherry results"
+    description: "Counting on 4 May 2026; BJP won West Bengal. Sensex rose nearly 1,000 points intraday and closed up 356 points at 77,269."
+    event_type: ELECTION
+    event_date: 2026-05-04
+    origin: IN
+    tags: [state-election]
+    source_url: https://www.outlookmoney.com/invest/west-bengal-tamil-nadu-election-results-exit-poll-2026-day-sensex-surges-1000-points-as-vote-counting-begins-nifty-50-above-24200
+    verified_on: 2026-10-29
+
+  # ---- Geopolitical ----------------------------------------------------------
+  - id: uri_attack_2016
+    title: "Uri army base attack"
+    description: "Four militants attacked an army brigade headquarters near Uri on 18 September 2016, killing 19 soldiers; precursor to the 29 September surgical strikes."
+    event_type: GEOPOLITICAL
+    event_date: 2016-09-18
+    origin: IN
+    tags: [india-pakistan, terror]
+    source_url: https://en.wikipedia.org/wiki/2016_Uri_attack
+    verified_on: 2026-10-29
+
+  - id: pulwama_2019
+    title: "Pulwama attack on CRPF convoy"
+    description: "Attack on 14 February 2019 killed about 40 CRPF personnel; Sensex fell 310 points on 18 February, the first session of broad selling, alongside election and earnings worries."
+    event_type: GEOPOLITICAL
+    event_date: 2019-02-14
+    origin: IN
+    after_close: true
+    tags: [india-pakistan, terror]
+    source_url: https://business-standard.com/amp/article/news-ani/geopolitical-tension-after-pulwama-terror-strike-erodes-investor-confidence-119021800634_1.html
+    verified_on: 2026-10-29
+
+  - id: soleimani_2020
+    title: "US strike kills Iran's General Soleimani"
+    description: "US-Iran flare-up on 3 January 2020; Sensex fell about 162 points that day and 788 points on 6 January."
+    event_type: GEOPOLITICAL
+    event_date: 2020-01-03
+    origin: GLOBAL
+    tags: [us-iran, oil]
+    sectors: ["Energy"]
+    source_url: https://www.business-standard.com/amp/article/pti-stories/sensex-drops-over-162-pts-on-us-iran-flare-up-120010300707_1.html
+    verified_on: 2026-10-29
+
+  - id: galwan_2020
+    title: "Galwan Valley clash with China"
+    description: "Violent India-China face-off on the night of 15 June 2020; on 16 June Sensex fell as much as 275 points on the news before closing 376 points higher."
+    event_type: GEOPOLITICAL
+    event_date: 2020-06-15
+    origin: IN
+    after_close: true
+    tags: [india-china, border]
+    source_url: https://www.businesstoday.in/amp/markets/stocks/story/sensex-loses-275-points-nifty-falls-indian-army-personnel-clashes-china-261357-2020-06-16
+    verified_on: 2026-10-29
+
+  - id: hamas_attack_2023
+    title: "Hamas attack on Israel"
+    description: "Attack on Saturday 7 October 2023; on Monday 9 October Sensex fell 483 points (0.73%), India VIX rose 12% and Brent rose about 3.5% to $87.5."
+    event_type: GEOPOLITICAL
+    event_date: 2023-10-07
+    origin: GLOBAL
+    tags: [israel-gaza, oil]
+    sectors: ["Energy"]
+    source_url: https://business-standard.com/markets/news/stock-market-live-sensex-nifty-global-markets-israel-hamas-crude-oil-123100900067_1.html
+    verified_on: 2026-10-29
+
+  - id: iran_attacks_israel_2024
+    title: "Iran launches drones and missiles at Israel"
+    description: "First direct Iranian attack on Israel on Saturday 13 April 2024; Sensex closed 845 points lower on 15 April, its sharpest fall since 27 March."
+    event_type: GEOPOLITICAL
+    event_date: 2024-04-13
+    origin: GLOBAL
+    tags: [israel-iran, oil]
+    sectors: ["Energy"]
+    source_url: https://www.businesstoday.in/markets/market-commentary/story/iran-drones-missile-strike-sensex-nifty-4-other-reasons-for-todays-market-fall-425513-2024-04-15
+    verified_on: 2026-10-29
+
+  - id: pahalgam_2025
+    title: "Pahalgam terror attack"
+    description: "Attack in Kashmir on 22 April 2025 followed by India suspending the Indus Waters Treaty; Sensex fell about 1,000 points intraday on 25 April."
+    event_type: GEOPOLITICAL
+    event_date: 2025-04-22
+    origin: IN
+    tags: [india-pakistan, terror]
+    source_url: https://www.business-standard.com/amp/markets/news/pahalgam-attack-impact-india-vix-logs-biggest-intraday-rally-since-april-7-125042300638_1.html
+    verified_on: 2026-10-29
+
+  - id: india_pak_ceasefire_2025
+    title: "India-Pakistan ceasefire announced"
+    description: "Ceasefire announced on Saturday 10 May 2025 after Operation Sindoor; on 12 May Sensex rose 2,000+ points intraday."
+    event_type: GEOPOLITICAL
+    event_date: 2025-05-10
+    origin: IN
+    tags: [india-pakistan, ceasefire]
+    source_url: https://www.theweek.in/news/biz-tech/2025/05/12/sensex-jumps-over-2-000-points-in-a-relief-rally-after-india-pakistan-truce-but-pharma-stocks-tumble.amp.html
+    verified_on: 2026-10-29
+
+  - id: israel_strikes_iran_2025
+    title: "Israel strikes Iran's nuclear sites"
+    description: "Strikes on 13 June 2025; Brent jumped 8-13% intraday, Sensex closed 573 points (0.70%) lower."
+    event_type: GEOPOLITICAL
+    event_date: 2025-06-13
+    origin: GLOBAL
+    tags: [israel-iran, oil]
+    sectors: ["Energy"]
+    source_url: https://www.businesstoday.in/markets/stocks/story/sensex-nifty-bleed-on-friday-the-13th-as-brent-crude-oil-prices-boil-further-480250-2025-06-13
+    verified_on: 2026-10-29
+
+  - id: us_strikes_iran_2025
+    title: "US bombs Iranian nuclear sites"
+    description: "US strikes on Fordow, Natanz and Isfahan on the weekend of 21-22 June 2025; on 23 June Sensex closed 511 points (0.62%) lower after a 931-point intraday dip."
+    event_type: GEOPOLITICAL
+    event_date: 2025-06-22
+    origin: GLOBAL
+    tags: [us-iran, oil]
+    sectors: ["Energy"]
+    source_url: https://www.outlookmoney.com/invest/equity/us-attacks-iran-trigger-broad-based-sell-off-sensex-nifty50-falls
+    verified_on: 2026-10-29
+
+  - id: iran_war_2026
+    title: "US and Israel strike Iran, 2026 Iran war begins"
+    description: "Joint US-Israeli airstrikes began on Saturday 28 February 2026. Brent rose from $72.48 to $112.57 by 27 March; on 2 March Sensex fell as much as about 2,700 points intraday."
+    event_type: GEOPOLITICAL
+    event_date: 2026-02-28
+    origin: GLOBAL
+    tags: [us-iran, oil, war]
+    sectors: ["Energy", "Industrials"]
+    source_url: https://en.wikipedia.org/wiki/Economic_impact_of_the_2026_Iran_war
+    verified_on: 2026-10-29
+
+  # ---- Global and external shocks --------------------------------------------
+  - id: covid_lockdown_crash_2020
+    title: "Indian markets crash as lockdowns spread"
+    description: "Sensex fell 3,935 points (13.15%) and Nifty 12.98% on 23 March 2020, the worst day of the COVID crash."
+    event_type: GLOBAL_SHOCK
+    event_date: 2020-03-23
+    origin: GLOBAL
+    tags: [covid, lockdown]
+    source_url: https://en.wikipedia.org/wiki/Stock_market_crashes_in_India
+    verified_on: 2026-10-29
+
+  - id: oil_price_war_2020
+    title: "Oil collapses as Saudi Arabia and Russia fail to agree cuts"
+    description: "After OPEC+ talks broke down, Brent fell as much as 31.5% to $31.02 on 9 March 2020, its worst day since 1991."
+    event_type: GLOBAL_SHOCK
+    event_date: 2020-03-09
+    origin: GLOBAL
+    tags: [oil, opec]
+    sectors: ["Energy"]
+    source_url: https://www.bnnbloomberg.ca/oil-slammed-by-price-war-and-virus-in-worst-loss-since-1991-1.1402231
+    verified_on: 2026-10-29
+
+  - id: omicron_2021
+    title: "WHO names Omicron a variant of concern"
+    description: "Sensex fell 1,688 points (2.87%) to 57,107 on 26 November 2021 and Nifty fell 510 points."
+    event_type: GLOBAL_SHOCK
+    event_date: 2021-11-26
+    origin: GLOBAL
+    tags: [covid, omicron]
+    source_url: https://gulfnews.com/business/markets/covid-19-omicron-variant-indian-investors-lose-over-rs735-trillion-as-markets-plummet-1.83997714
+    verified_on: 2026-10-29
+
+  - id: jackson_hole_2022
+    title: "Powell warns of 'some pain' at Jackson Hole"
+    description: "Fed Chair Powell's 26 August 2022 speech dashed pivot hopes; S&P 500 fell 3.4%, Nasdaq 3.9%."
+    event_type: GLOBAL_SHOCK
+    event_date: 2022-08-26
+    origin: US
+    after_close: true
+    tags: [fed, hawkish]
+    source_url: https://www.thinkadvisor.com/2022/08/26/stocks-tumble-as-powell-throws-cold-water-on-pivot/
+    verified_on: 2026-10-29
+
+  - id: credit_suisse_2023
+    title: "Credit Suisse shares plunge after top holder rules out more funding"
+    description: "Saudi National Bank said on 15 March 2023 it would not add to its stake; Credit Suisse fell as much as 30% and European lenders tumbled."
+    event_type: GLOBAL_SHOCK
+    event_date: 2023-03-15
+    origin: GLOBAL
+    after_close: true
+    tags: [banking-crisis]
+    sectors: ["Financial Services"]
+    source_url: https://www.thenationalnews.com/business/banking/2023/03/15/credit-suisse-shares-sink-more-than-30-as-top-shareholder-rules-out-further-investment/
+    verified_on: 2026-10-29
+
+  - id: us_auto_tariff_2025
+    title: "US announces 25% tariff on imported cars and auto parts"
+    description: "Announced on 26 March 2025 US time; Tata Motors (via JLR) fell about 5.6% on 27 March and auto-parts makers fell."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-03-26
+    origin: US
+    after_close: true
+    magnitude: "25% tariff"
+    tags: [tariff, auto]
+    sectors: ["Consumer Cyclical"]
+    source_url: https://finance.yahoo.com/news/jlr-parent-tata-motors-teslas-041938032.html
+    verified_on: 2026-10-29
+
+  - id: us_tariff_pause_2025
+    title: "US pauses reciprocal tariffs for 90 days"
+    description: "Announced 9 April 2025 US time. Indian markets were shut on 10 April; on 11 April Sensex closed 1,310 points higher at 75,157 and Nifty rose 1.92%."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-04-09
+    origin: US
+    after_close: true
+    magnitude: "90-day pause"
+    tags: [tariff]
+    source_url: https://www.outlookmoney.com/invest/equity/sensex-surges-1400-points-nifty-tops-22800-on-donald-trumps-90-day-tariff-pause
+    verified_on: 2026-10-29
+
+  - id: us_tariff_india_2025_07
+    title: "Trump announces 25% tariff on India plus a Russia-oil penalty"
+    description: "Announced 30 July 2025, effective 1 August; Sensex closed 296 points lower on 31 July after falling as much as 787."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-07-30
+    origin: US
+    after_close: true
+    magnitude: "25% tariff"
+    tags: [tariff, india-us]
+    source_url: https://www.tribuneindia.com/news/business/sensex-nifty-tank-in-early-trade-as-us-announces-25-tariff-on-india-from-august-1
+    verified_on: 2026-10-29
+
+  - id: us_tariff_india_2025_08
+    title: "Trump adds 25% tariff on India over Russian oil, total 50%"
+    description: "Executive order signed 6 August 2025; the additional duty took effect 27 August."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-08-06
+    origin: US
+    after_close: true
+    magnitude: "additional 25% tariff"
+    tags: [tariff, india-us, russia-oil]
+    source_url: https://www.businesstoday.in/india/story/directly-or-indirectly-importing-russian-oil-trump-imposes-additional-25-tariff-on-india-488174-2025-08-06
+    verified_on: 2026-10-29
+
+  - id: h1b_fee_2025
+    title: "US imposes $100,000 fee on new H-1B petitions"
+    description: "Proclamation on 19 September 2025; Nifty IT fell over 3% early on 22 September, Tech Mahindra fell 6.5%, Infosys ADRs fell as much as 4.5%."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-09-19
+    origin: US
+    after_close: true
+    magnitude: "$100,000 fee"
+    tags: [visa, h1b]
+    sectors: ["Technology"]
+    source_url: https://www.theweek.in/news/biz-tech/2025/09/22/sensex-falls-by-475-points-it-stocks-plunge-as-h-1b-visa-fee-bombshell-rattles-india-s-tech-giants.html
+    verified_on: 2026-10-29
+
+  - id: us_pharma_tariff_2025
+    title: "Trump announces 100% tariff on branded and patented drugs"
+    description: "Announced 25 September 2025; Nifty Pharma fell 2.4% intraday on 26 September and Sun Pharma hit a 52-week low. Generics were not covered."
+    event_type: GLOBAL_SHOCK
+    event_date: 2025-09-25
+    origin: US
+    after_close: true
+    magnitude: "100% tariff"
+    tags: [tariff, pharma]
+    sectors: ["Healthcare"]
+    source_url: https://www.deccanherald.com/business/pharma-stocks-fall-after-trumps-new-drug-tariffs-mostly-sentimental-say-analysts-3743986
+    verified_on: 2026-10-29
+
+  - id: india_us_trade_deal_2026
+    title: "Trump announces US-India trade deal, tariff cut to 18%"
+    description: "Announced 2 February 2026; reciprocal tariff cut from 25% to 18% and the extra 25% Russia-oil duty dropped. Sensex closed up 2,073 points (2.54%), its best day in over 14 months, after touching 5% higher intraday."
+    event_type: GLOBAL_SHOCK
+    event_date: 2026-02-02
+    origin: US
+    after_close: true
+    magnitude: "tariff 25% to 18%"
+    tags: [tariff, india-us, trade-deal]
+    source_url: https://upstox.com/news/market-news/stocks/sensex-surges-2-073-points-nifty-50-ends-above-25-700-as-markets-post-best-day-in-over-14-months-on-india-us-trade-deal/article-188866
+    verified_on: 2026-10-29
+
+  # ---- Regulatory, policy and sector rules -----------------------------------
+  - id: rera_2017
+    title: "RERA comes into force"
+    description: "Real Estate (Regulation and Development) Act took effect 1 May 2017; Godrej Properties rose 8.9% and Sobha 6.5% on one reported day, though the sector had already rallied."
+    event_type: REGULATORY
+    event_date: 2017-05-01
+    origin: IN
+    tags: [rera, housing]
+    sectors: ["Real Estate"]
+    source_url: https://www.business-standard.com/amp/article/markets/should-you-rush-to-ride-realty-rally-as-rera-comes-into-force-today-117050100207_1.html
+    verified_on: 2026-10-29
+
+  - id: psu_bank_recap_2017
+    title: "Government announces Rs 2.11 lakh crore PSU bank recapitalisation"
+    description: "Announced 24 October 2017 (Rs 18,139 crore budgetary, Rs 1.35 lakh crore bonds, rest market raises); on 25 October Sensex rose 435 points to a record close and PSU banks surged."
+    event_type: REGULATORY
+    event_date: 2017-10-24
+    origin: IN
+    after_close: true
+    magnitude: "Rs 2.11 lakh crore"
+    tags: [psu-banks, recapitalisation]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/amp/article/pti-stories/sensex-nifty-at-historic-high-levels-banks-steal-the-show-117102500163_1.html
+    verified_on: 2026-10-29
+
+  - id: rbi_governor_patel_resigns_2018
+    title: "RBI Governor Urjit Patel resigns"
+    description: "Patel resigned on the evening of 10 December 2018; Sensex fell over 500 points on 11 December together with the state election counting."
+    event_type: REGULATORY
+    event_date: 2018-12-10
+    origin: IN
+    after_close: true
+    tags: [rbi, governor]
+    sectors: ["Financial Services"]
+    source_url: https://www.latestly.com/india/news/sensex-nifty-rupee-on-a-free-fall-markets-tank-after-rbi-governor-resigns-and-congress-leads-in-2018-assembly-elections-results-533150.html
+    verified_on: 2026-10-29
+
+  - id: fpi_surcharge_rollback_2019
+    title: "Government rolls back FPI surcharge"
+    description: "FM Sitharaman withdrew the enhanced surcharge on FPI capital gains after market hours on Friday 23 August 2019; Sensex rose 793 points (2.16%) on 26 August."
+    event_type: REGULATORY
+    event_date: 2019-08-23
+    origin: IN
+    after_close: true
+    tags: [fpi, tax]
+    sectors: ["Financial Services"]
+    source_url: https://www.thestatesman.com/india/big-relief-markets-controversial-fpi-levy-rolled-back-1502791580.html
+    verified_on: 2026-10-29
+
+  - id: psu_bank_merger_2019
+    title: "Government announces merger of 10 PSU banks into four"
+    description: "Announced 30 August 2019: PNB with OBC and United Bank, Canara with Syndicate, Union with Andhra and Corporation, Indian Bank with Allahabad."
+    event_type: REGULATORY
+    event_date: 2019-08-30
+    origin: IN
+    tags: [psu-banks, merger]
+    sectors: ["Financial Services"]
+    source_url: https://www.theweek.in/news/biz-tech/2019/08/30/sitharaman-announces-4-mega-bank-mergers.html
+    verified_on: 2026-10-29
+
+  - id: agr_verdict_2019
+    title: "Supreme Court upholds DoT definition of AGR"
+    description: "Verdict on 24 October 2019 on about Rs 92,000 crore of dues; Vodafone Idea fell 23% on the BSE and Airtel 9.7% before recovering."
+    event_type: REGULATORY
+    event_date: 2019-10-24
+    origin: IN
+    tags: [telecom, agr, supreme-court]
+    sectors: ["Communication Services"]
+    source_url: https://www.business-standard.com/amp/article/pti-stories/telecom-stocks-plummet-vodafone-idea-crashes-23-pc-after-sc-order-119102401005_1.html
+    verified_on: 2026-10-29
+
+  - id: telecom_relief_2021
+    title: "Cabinet approves telecom relief package"
+    description: "Approved 15 September 2021: four-year moratorium on statutory dues, 100% FDI via automatic route. Airtel closed 4.5% higher and Vodafone Idea rose about 20% the next day."
+    event_type: REGULATORY
+    event_date: 2021-09-15
+    origin: IN
+    tags: [telecom, relief]
+    sectors: ["Communication Services"]
+    source_url: https://www.onmanorama.com/news/business/2021/09/15/cabinet-approves-relief-package-for-telecoms-sector-.html
+    verified_on: 2026-10-29
+
+  - id: wheat_export_ban_2022
+    title: "India bans wheat exports"
+    description: "DGFT notification dated 13 May 2022 prohibited wheat exports with immediate effect, citing food security after a spike in global prices."
+    event_type: REGULATORY
+    event_date: 2022-05-13
+    origin: IN
+    tags: [export-ban, wheat, food]
+    sectors: ["Consumer Defensive"]
+    source_url: https://www.onmanorama.com/news/business/2022/05/14/india-prohibits-wheat-exports-with-immediate-effect.html
+    verified_on: 2026-10-29
+
+  - id: steel_export_duty_2022
+    title: "India imposes export duties on steel and iron ore, cuts coking coal duty"
+    description: "Notified 21 May 2022: iron ore 50%, pellets 45%, many steel products 15%; coking coal import duty cut to zero. On 23 May Tata Steel fell up to 14% and JSW Steel up to 13%."
+    event_type: REGULATORY
+    event_date: 2022-05-21
+    origin: IN
+    magnitude: "15% on steel, 45% on pellets, 50% on ore"
+    tags: [export-duty, steel]
+    sectors: ["Basic Materials"]
+    source_url: https://www.businesstoday.in/amp/markets/company-stock/story/tata-steel-jsw-steel-sail-shares-52-week-lows-export-duty-raised-334678-2022-05-23
+    verified_on: 2026-10-29
+
+  - id: windfall_tax_2022
+    title: "India imposes windfall tax and fuel export duties"
+    description: "Announced 1 July 2022: export duty of Rs 6 per litre on petrol and ATF and Rs 13 on diesel, plus Rs 23,250 per tonne windfall tax on domestic crude; reviewed fortnightly."
+    event_type: REGULATORY
+    event_date: 2022-07-01
+    origin: IN
+    magnitude: "Rs 6 to Rs 13 per litre export duty"
+    tags: [windfall-tax, oil]
+    sectors: ["Energy"]
+    source_url: https://www.pressreader.com/india/hindustan-times-st-mumbai/20220702/282071985596408
+    verified_on: 2026-10-29
+
+  - id: sun_pharma_halol_2022
+    title: "USFDA places Sun Pharma's Halol plant on import alert"
+    description: "Import alert on 8 December 2022 after an inspection earlier that year; shares fell 3.6%, the worst day since May 2021."
+    event_type: REGULATORY
+    event_date: 2022-12-08
+    origin: US
+    tags: [usfda, pharma]
+    sectors: ["Healthcare"]
+    source_url: https://business-standard.com/amp/article/markets/sun-pharma-slips-nearly-4-as-usfda-issues-import-alert-on-halol-facility-122120800340_1.html
+    verified_on: 2026-10-29
+
+  - id: rice_export_ban_2023
+    title: "India bans non-basmati white rice exports"
+    description: "DGFT notification 20/2023 of 20 July 2023 moved non-basmati white rice (about 25% of rice exports) from free to prohibited."
+    event_type: REGULATORY
+    event_date: 2023-07-20
+    origin: IN
+    tags: [export-ban, rice, food]
+    sectors: ["Consumer Defensive"]
+    source_url: https://business-standard.com/india-news/govt-prohibits-export-of-non-basmati-white-rice-says-dgft-notification-123072000768_1.html
+    verified_on: 2026-10-29
+
+  - id: bajaj_finance_rbi_2023
+    title: "RBI bars Bajaj Finance from two lending products"
+    description: "RBI order of 15 November 2023 stopped sanction and disbursal under eCOM and Insta EMI Card over Key Fact Statement lapses; shares fell almost 4% early on 16 November before recovering."
+    event_type: REGULATORY
+    event_date: 2023-11-15
+    origin: IN
+    after_close: true
+    tags: [rbi, nbfc, enforcement]
+    sectors: ["Financial Services"]
+    source_url: https://www.theweek.in/news/biz-tech/2023/11/15/rbi-bars-bajaj-finance-from-disbursing-loans-under-two-of-its-products.html
+    verified_on: 2026-10-29
+
+  - id: rbi_risk_weights_2023
+    title: "RBI raises risk weights on unsecured consumer loans"
+    description: "Circular of 16 November 2023 raised consumer-credit risk weights by 25 percentage points to 125% and card receivables; on 17 November RBL Bank fell almost 7% and SBI Card over 5%."
+    event_type: REGULATORY
+    event_date: 2023-11-16
+    origin: IN
+    after_close: true
+    magnitude: "+25 percentage points"
+    tags: [rbi, risk-weights, unsecured-loans]
+    sectors: ["Financial Services"]
+    source_url: https://www.businesstoday.in/markets/stock-picks/story/sbi-card-hdfc-bank-rbl-bank-kotak-bank-shares-how-rbis-raising-of-risk-weights-may-hit-stocks-406021-2023-11-17
+    verified_on: 2026-10-29
+
+  - id: paytm_payments_bank_2024
+    title: "RBI bars Paytm Payments Bank from taking new deposits"
+    description: "RBI order of 31 January 2024 under section 35A; Paytm (One97) hit the 20% lower circuit on 1 February at Rs 608.8 and fell about 40% in two sessions."
+    event_type: REGULATORY
+    event_date: 2024-01-31
+    origin: IN
+    after_close: true
+    tags: [rbi, fintech, enforcement]
+    sectors: ["Financial Services"]
+    source_url: https://www.theweek.in/news/biz-tech/2024/02/02/paytm-shares-decline-further-will-it-be-business-as-usual-for-the-fintech-giant-after-rbi-curbs.amp.html
+    verified_on: 2026-10-29
+
+  - id: sebi_froth_warning_2024
+    title: "SEBI chief warns of froth in small and mid caps"
+    description: "Remarks on 11 March 2024 plus a stress-test order for mutual-fund small and mid-cap schemes; over 80% of BSE small-cap stocks had fallen since 19 February."
+    event_type: REGULATORY
+    event_date: 2024-03-11
+    origin: IN
+    tags: [sebi, smallcap, mutual-funds]
+    sectors: ["Financial Services"]
+    source_url: https://deccanchronicle.com/business/pockets-of-froth-in-mid-small-caps-that-can-build-into-bubble-says-sebi-chief-884917
+    verified_on: 2026-10-29
+
+  - id: kotak_rbi_curbs_2024
+    title: "RBI bars Kotak Mahindra Bank from onboarding online customers and issuing credit cards"
+    description: "Order of 24 April 2024 over IT examination findings; shares fell 10.85% to Rs 1,643 on 25 April."
+    event_type: REGULATORY
+    event_date: 2024-04-24
+    origin: IN
+    after_close: true
+    tags: [rbi, enforcement, it-audit]
+    sectors: ["Financial Services"]
+    source_url: https://www.businesstoday.in/amp/markets/company-stock/story/kotak-mahindra-bank-shares-crashed-10-today-heres-fresh-stock-price-target-426829-2024-04-25
+    verified_on: 2026-10-29
+
+  - id: sebi_fo_measures_2024
+    title: "SEBI announces six new measures for equity derivatives"
+    description: "Circular of 1 October 2024: one weekly expiry per exchange, higher minimum contract size (Rs 15-20 lakh), phased in from 20 November 2024."
+    event_type: REGULATORY
+    event_date: 2024-10-01
+    origin: IN
+    tags: [sebi, fo, derivatives]
+    sectors: ["Financial Services"]
+    source_url: https://morungexpress.com/sebi-announces-new-measures-to-curb-fo-trading-strengthen-equity-markets
+    verified_on: 2026-10-29
+
+  - id: rbi_governor_malhotra_2024
+    title: "Sanjay Malhotra named RBI Governor"
+    description: "Government announced on 9 December 2024 that Revenue Secretary Malhotra would succeed Shaktikanta Das for three years from 11 December."
+    event_type: REGULATORY
+    event_date: 2024-12-09
+    origin: IN
+    after_close: true
+    tags: [rbi, governor]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/amp/industry/banking/sanjay-malhotra-is-new-governor-of-rbi-to-replace-shaktikanta-das-124120900854_1.html
+    verified_on: 2026-10-29
+
+  - id: jane_street_sebi_2025
+    title: "SEBI bars Jane Street and impounds Rs 4,843 crore"
+    description: "Interim order of 3 July 2025 alleging manipulation of Bank Nifty and Nifty on expiry days; the firm deposited the amount in escrow and disputes the findings."
+    event_type: REGULATORY
+    event_date: 2025-07-03
+    origin: GLOBAL
+    after_close: true
+    magnitude: "Rs 4,843.57 crore"
+    tags: [sebi, derivatives, manipulation]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/amp/markets/news/sebi-bars-jane-street-orders-rs-4844-cr-disgorgement-market-manipulation-125070400081_1.html
+    verified_on: 2026-10-29
+
+  - id: online_gaming_ban_2025
+    title: "Parliament passes bill banning online money games"
+    description: "Passed in August 2025 with penalties of up to three years in prison; Nazara Technologies fell 13.96% over two sessions to 21 August."
+    event_type: REGULATORY
+    event_date: 2025-08-21
+    origin: IN
+    tags: [online-gaming, ban]
+    sectors: ["Consumer Cyclical", "Communication Services"]
+    source_url: https://www.theweek.in/wire-updates/business/2025/08/21/dcm69-biz-stocks-nazara.html
+    verified_on: 2026-10-29
+
+  - id: gst_reforms_2025
+    title: "GST Council approves two-slab GST (5% and 18%)"
+    description: "Approved 3 September 2025, effective 22 September, with a 40% rate for luxury and sin goods; small cars, packaged foods and toiletries became cheaper and Mahindra and Mahindra jumped over 7%."
+    event_type: REGULATORY
+    event_date: 2025-09-03
+    origin: IN
+    after_close: true
+    magnitude: "two slabs, 5% and 18%"
+    tags: [gst, tax-cut]
+    sectors: ["Consumer Cyclical", "Consumer Defensive"]
+    source_url: https://www.deccanchronicle.com/news/gst-bonanza-fuels-stock-markets-rally-sensex-jumps-nearly-900-points-1901490
+    verified_on: 2026-10-29
+
+  # ---- Corporate governance, defaults and company stress ---------------------
+  - id: pnb_fraud_2018
+    title: "Punjab National Bank discloses Rs 11,400 crore fraud"
+    description: "Disclosed 14 February 2018 (Nirav Modi letters of undertaking); PNB closed down 9.8% that day and 12% on 15 February."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2018-02-14
+    origin: IN
+    magnitude: "Rs 11,400 crore"
+    tags: [bank-fraud, psu-banks]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/article/news-ians/pnb-stocks-slump-for-second-day-118021500687_1.html
+    verified_on: 2026-10-29
+
+  - id: dhfl_dsp_2018
+    title: "DSP sells DHFL bonds, NBFC stocks crash"
+    description: "On 21 September 2018 DHFL closed 42% lower (60% intraday) and Indiabulls Housing fell sharply; Sensex swung about 1,500 points but closed under 1% lower. IL&FS defaults had already unsettled markets."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2018-09-21
+    origin: IN
+    tags: [nbfc, liquidity]
+    sectors: ["Financial Services"]
+    source_url: https://www.theweek.in/news/biz-tech/2018/09/21/Have-strong-liquidity-no-exposure-to-ILFS-says-DHFL-CMD-after-stock-crashes.amp.html
+    verified_on: 2026-10-29
+
+  - id: jet_airways_grounded_2019
+    title: "Jet Airways suspends all operations"
+    description: "Lenders refused emergency funding and the airline grounded itself late on 17 April 2019; shares fell 31-34%."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2019-04-17
+    origin: IN
+    after_close: true
+    tags: [airline, insolvency]
+    sectors: ["Industrials"]
+    source_url: https://www.gulf-times.com/story/629035/indias-jet-airways-suspends-all-operations-statement/amp
+    verified_on: 2026-10-29
+
+  - id: dhfl_default_2019
+    title: "DHFL defaults on bond payment, debt funds mark down"
+    description: "Missed a bond interest payment due 4 June 2019; ratings cut to default grade next day; some debt funds lost 30-50% of NAV."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2019-06-04
+    origin: IN
+    tags: [nbfc, default, mutual-funds]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/amp/article/finance/mutual-fund-industry-in-a-tizzy-over-dhfl-fallout-halts-fresh-inflows-119060601280_1.html
+    verified_on: 2026-10-29
+
+  - id: infosys_whistleblower_2019
+    title: "Infosys discloses whistleblower complaints against CEO and CFO"
+    description: "Complaints disclosed on 21 October 2019; shares closed 16.2% lower on 22 October, wiping out Rs 53,451 crore of market value."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2019-10-21
+    origin: IN
+    after_close: true
+    tags: [whistleblower, it]
+    sectors: ["Technology"]
+    source_url: https://www.business-standard.com/amp/article/markets/infosys-tumbles-16-as-whistleblowers-accuse-of-unehtical-practices-119102200213_1.html
+    verified_on: 2026-10-29
+
+  - id: adani_fpo_withdrawn_2023
+    title: "Adani Enterprises withdraws Rs 20,000 crore FPO"
+    description: "Board cancelled the fully subscribed FPO on 1 February 2023 and returned the money; Adani Enterprises closed about 28% lower that day."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2023-02-01
+    origin: IN
+    tags: [adani, fpo]
+    sectors: ["Industrials", "Energy"]
+    source_url: https://www.outlookbusiness.com/news/adani-enterprises-fpo-news-adani-enterprises-calls-off-rs-20-000-crore-fpo-money-to-be-returned-to-investors--news-258741
+    verified_on: 2026-10-29
+
+  - id: zee_sony_terminated_2024
+    title: "Sony terminates merger with Zee Entertainment"
+    description: "Termination notice issued 22 January 2024; Zee fell 30.5% on 23 January, its worst single day."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2024-01-22
+    origin: IN
+    after_close: true
+    tags: [merger, media]
+    sectors: ["Communication Services"]
+    source_url: https://www.business-standard.com/amp/markets/news/zee-entertainment-stock-slumps-30-after-failed-merger-deal-with-sony-124012300553_1.html
+    verified_on: 2026-10-29
+
+  - id: anil_ambani_sebi_ban_2024
+    title: "SEBI bars Anil Ambani from markets for five years"
+    description: "Order of 22 August 2024 over fund diversion at Reliance Home Finance, with a Rs 25 crore penalty; Reliance Infrastructure fell 14% on 23 August."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2024-08-22
+    origin: IN
+    after_close: true
+    magnitude: "Rs 25 crore penalty, 5-year ban"
+    tags: [sebi, enforcement]
+    sectors: ["Financial Services", "Energy"]
+    source_url: https://www.business-standard.com/amp/markets/news/adag-stocks-crack-up-to-7-as-sebi-bans-anil-ambani-from-markets-for-5-yrs-124082300318_1.html
+    verified_on: 2026-10-29
+
+  - id: indusind_accounting_2025
+    title: "IndusInd Bank flags derivatives accounting discrepancies"
+    description: "Shares fell between 22% and 27% (sources differ) on 11 March 2025 after the bank flagged discrepancies of about 2.35% of net worth and RBI approved a one-year CEO extension."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2025-03-11
+    origin: IN
+    tags: [accounting, bank]
+    sectors: ["Financial Services"]
+    source_url: https://www.theweek.in/news/biz-tech/2025/03/11/explainer-indusind-bank-share-crash-what-is-causing-the-slump.amp.html
+    verified_on: 2026-10-29
+
+  - id: sebi_clears_adani_2025
+    title: "SEBI clears Adani Group of Hindenburg-linked allegations"
+    description: "Two SEBI orders of 18 September 2025 found the related-party allegations could not be established and imposed no penalty."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2025-09-18
+    origin: IN
+    tags: [adani, sebi]
+    sectors: ["Industrials", "Energy"]
+    source_url: https://www.thenewsminute.com/news/sebi-clears-adani-group-and-its-entities-of-all-allegations-in-hindenburg-case
+    verified_on: 2026-10-29
+
+  - id: hdfc_bank_chairman_2026
+    title: "HDFC Bank chairman resigns citing ethical concerns"
+    description: "Atanu Chakraborty's letter dated 17 March 2026 was received on 18 March; one outlet reported the shares falling about 8% to a 52-week low."
+    event_type: CORPORATE_GOVERNANCE
+    event_date: 2026-03-18
+    origin: IN
+    tags: [board, bank]
+    sectors: ["Financial Services"]
+    source_url: https://www.deccanchronicle.com/business/companies/hdfc-bank-chairman-resigns-citing-ethical-concerns-shares-fall-9-pc-1944889
+    verified_on: 2026-10-29
+
+  # ---- Short-seller reports --------------------------------------------------
+  - id: glaucus_rolta_2015
+    title: "Glaucus Research short report on Rolta India"
+    description: "Report of 16 April 2015 alleged fabricated capex; Rolta closed 12.1% lower on the BSE and its dollar bonds hit record lows."
+    event_type: SHORT_SELLER_REPORT
+    event_date: 2015-04-16
+    origin: GLOBAL
+    tags: [short-seller, bonds]
+    sectors: ["Technology"]
+    source_url: https://www.business-standard.com/amp/article/pti-stories/rolta-india-slumps-12-denies-charges-of-fin-irregularities-115041600886_1.html
+    verified_on: 2026-10-29
+
+  - id: viceroy_vedanta_2025
+    title: "Viceroy Research short report on Vedanta Resources"
+    description: "85-page report compared the parent's funding to a Ponzi-like structure; Vedanta fell up to 8% on 9 July 2025 and closed 3.4% lower."
+    event_type: SHORT_SELLER_REPORT
+    event_date: 2025-07-09
+    origin: GLOBAL
+    tags: [short-seller, bonds]
+    sectors: ["Basic Materials", "Energy"]
+    source_url: https://businesstoday.in/markets/stocks/story/vedanta-shares-tumble-after-us-short-seller-viceroy-alleges-ponzi-like-operations-company-rejects-report-483863-2025-07-09
+    verified_on: 2026-10-29
+
+  - id: morpheus_mmt_2026
+    title: "Morpheus Research short report on MakeMyTrip"
+    description: "First India-focused report from Morpheus, released 30 March 2026; the Nasdaq-listed company fell about 3.5-4%. Small effect on Indian indices."
+    event_type: SHORT_SELLER_REPORT
+    event_date: 2026-03-30
+    origin: US
+    tags: [short-seller, us-listed]
+    sectors: ["Consumer Cyclical"]
+    source_url: https://www.businesstoday.in/latest/corporate/story/makemytrip-padded-profits-misled-customers-allowed-bad-actor-hotels-in-its-platform-report-523291-2026-03-31
+    verified_on: 2026-10-29
+
+  # ---- Earnings and guidance shocks ------------------------------------------
+  - id: reliance_q2fy19_2018
+    title: "Reliance Industries Q2 results disappoint"
+    description: "Indian shares fell over 1% for a second session on 19 October 2018, dragged by Reliance after its second-quarter performance; debt and a delayed refining project weighed."
+    event_type: EARNINGS_SHOCK
+    event_date: 2018-10-19
+    origin: IN
+    tags: [results, reliance]
+    sectors: ["Energy"]
+    source_url: https://www.business-standard.com/amp/article/reuters/nifty-sensex-drop-over-1-percent-as-reliance-sinks-118101900647_1.html
+    verified_on: 2026-10-29
+
+  - id: infosys_q4fy24_2024
+    title: "Infosys Q4 FY24 results and muted FY25 guidance"
+    description: "Revenue missed estimates and FY25 constant-currency growth guidance was 1-3%; shares closed 0.6% lower on 19 April after a 3% intraday fall, and the ADR fell about 8% in the US."
+    event_type: EARNINGS_SHOCK
+    event_date: 2024-04-18
+    origin: IN
+    after_close: true
+    tags: [results, guidance, it]
+    sectors: ["Technology"]
+    source_url: https://business-standard.com/amp/markets/news/infosys-dips-3-hits-over-four-month-low-on-modest-fy25-guidance-124041900225_1.html
+    verified_on: 2026-10-29
+
+  - id: asian_paints_q2fy25_2024
+    title: "Asian Paints Q2 FY25 profit falls over 40%"
+    description: "Profit fell about 42-44% year on year on weak demand and higher input costs; shares fell 8% on 11 November 2024, the sharpest one-day drop in over two years."
+    event_type: EARNINGS_SHOCK
+    event_date: 2024-11-11
+    origin: IN
+    tags: [results, paints]
+    sectors: ["Consumer Defensive", "Consumer Cyclical"]
+    source_url: https://www.angelone.in/news/share-market/asian-paints-share-price-tumbles-as-q2-profit-plunges
+    verified_on: 2026-10-29
+
+  - id: infosys_q4fy26_2026
+    title: "Infosys Q4 FY26 results and FY27 guidance of 1.5-3.5%"
+    description: "Shares fell over 4.6% to a 52-week low of Rs 1,185 on 24 April 2026."
+    event_type: EARNINGS_SHOCK
+    event_date: 2026-04-24
+    origin: IN
+    tags: [results, guidance, it]
+    sectors: ["Technology"]
+    source_url: https://www.businesstoday.in/amp/markets/stocks/story/infosys-shares-fall-5-to-hit-52-week-low-post-q4-show-should-you-buy-sell-or-hold-527250-2026-04-24
+    verified_on: 2026-10-29
+
+  - id: infosys_q1fy27_2026
+    title: "Infosys Q1 FY27 results, guidance trimmed, CEO successor named"
+    description: "Reported 23 July 2026: FY27 constant-currency growth narrowed to 1.5-3.0% from 1.5-3.5%, revenue below expectations; shares fell about 2% the next session."
+    event_type: EARNINGS_SHOCK
+    event_date: 2026-07-23
+    origin: IN
+    after_close: true
+    tags: [results, guidance, it]
+    sectors: ["Technology"]
+    source_url: https://upstox.com/news/market-news/earnings/infosys-q1-results-fy-27-revenue-growth-guidance-narrowed-to-1-5-3-0-in-constant-currency/article-197461/
+    verified_on: 2026-10-29
+
+  - id: axis_bank_q2fy27_2026
+    title: "Axis Bank Q2 FY27 results, margin and fee concerns"
+    description: "Profit rose 38% to Rs 7,003 crore but NIM fell to 3.36%; shares dropped as much as 5% on 19 October 2026, the biggest one-day fall since December 2025, and Sensex fell 1.17%."
+    event_type: EARNINGS_SHOCK
+    event_date: 2026-10-17
+    origin: IN
+    tags: [results, bank, nim]
+    sectors: ["Financial Services"]
+    source_url: https://www.businesstoday.in/markets/stocks/story/axis-bank-shares-drop-5-after-q2-results-check-target-price-562462-2026-10-19
+    verified_on: 2026-10-29
+
+  # ---- IPOs, market structure and other --------------------------------------
+  - id: paytm_listing_2021
+    title: "Paytm lists at a discount in India's largest IPO to date"
+    description: "Listed 18 November 2021 at a 9.3% discount to the Rs 2,150 issue price and closed 27% lower on day one."
+    event_type: OTHER
+    event_date: 2021-11-18
+    origin: IN
+    tags: [ipo, listing]
+    sectors: ["Financial Services", "Technology"]
+    source_url: https://www.business-standard.com/amp/article/news-cm/paytm-lists-at-discount-121111800362_1.html
+    verified_on: 2026-10-29
+
+  - id: hdfc_merger_2022
+    title: "HDFC Ltd and HDFC Bank announce merger"
+    description: "Announced 4 April 2022 (42 HDFC Bank shares for 25 HDFC Ltd shares); HDFC Bank rose 9.6% and HDFC Ltd 13.5%."
+    event_type: OTHER
+    event_date: 2022-04-04
+    origin: IN
+    tags: [merger, bank]
+    sectors: ["Financial Services"]
+    source_url: https://www.business-standard.com/amp/article/companies/hdfc-bank-merger-with-hdfc-ltd-companies-hdfc-bank-shares-jump-to-9-62-percent-hdfc-ltd-shares-jump-to-13-49-percent-122040400272_1.html
+    verified_on: 2026-10-29
+
+  - id: lic_listing_2022
+    title: "LIC lists at a discount after India's then-largest IPO"
+    description: "Listed 17 May 2022 at Rs 872 on the NSE, an 8.1% discount to the Rs 949 issue price."
+    event_type: OTHER
+    event_date: 2022-05-17
+    origin: IN
+    tags: [ipo, listing]
+    sectors: ["Financial Services"]
+    source_url: https://www.udayavani.com/english-news/lic-lists-at-an-8-11-discount-at-rs-872-per-share-on-nse
+    verified_on: 2026-10-29
+
+  - id: jpm_bond_index_2023
+    title: "JPMorgan to add Indian government bonds to GBI-EM indices"
+    description: "Announced 22 September 2023: inclusion in 1%-per-month steps from 28 June 2024 to 31 March 2025, weight capped at 10%."
+    event_type: OTHER
+    event_date: 2023-09-22
+    origin: GLOBAL
+    magnitude: "10% index weight cap"
+    tags: [index-inclusion, bonds]
+    sectors: ["Financial Services"]
+    source_url: https://moneylife.in/article/india-to-be-included-in-jp-morgans-emerging-markets-bond-index-from-june-2024/72069.html
+    verified_on: 2026-10-29
+
+  - id: jio_tariff_hike_2024
+    title: "Reliance Jio raises mobile tariffs 12-25%, Airtel follows"
+    description: "Jio announced on 27 June 2024 (effective 1 July), its first major hike since 2021; Airtel followed on 28 June and hit a record high intraday."
+    event_type: OTHER
+    event_date: 2024-06-27
+    origin: IN
+    after_close: true
+    magnitude: "12-25%"
+    tags: [telecom, tariff-hike]
+    sectors: ["Communication Services"]
+    source_url: https://www.business-standard.com/amp/markets/news/tariff-hike-impact-airtel-soars-5-hits-new-high-ril-mcap-tops-rs-21-trn-124062800161_1.html
+    verified_on: 2026-10-29
+
+  - id: hyundai_listing_2024
+    title: "Hyundai Motor India lists after India's largest IPO"
+    description: "Rs 27,870 crore offer for sale; listed 22 October 2024 at Rs 1,934 on the NSE, a 1.3% discount to the Rs 1,960 issue price."
+    event_type: OTHER
+    event_date: 2024-10-22
+    origin: IN
+    tags: [ipo, listing]
+    sectors: ["Consumer Cyclical"]
+    source_url: https://www.business-standard.com/markets/news/hyundai-motor-india-shares-make-poor-start-on-bourses-list-at-1-discount-124102200237_1.html
+    verified_on: 2026-10-29
+
+  - id: indigo_crisis_2025
+    title: "IndiGo flight cancellations after new pilot duty rules"
+    description: "More than 550 flights cancelled by 5 December 2025; shares fell 6.6% intraday on 8 December after DGCA issued show-cause notices."
+    event_type: OTHER
+    event_date: 2025-12-08
+    origin: IN
+    tags: [airline, dgca]
+    sectors: ["Industrials"]
+    source_url: https://ianslive.in/indigo-shares-sink-over-65-pc-amid-ongoing-flight-disruptions--20251208095515
+    verified_on: 2026-10-29
+
+  - id: citrini_it_selloff_2026
+    title: "Nifty IT falls 4.7% on AI-disruption research note"
+    description: "A Citrini Research scenario note and Anthropic product launches drove Nifty IT down 4.74% to 30,053 on 24 February 2026, a 30-month low."
+    event_type: OTHER
+    event_date: 2026-02-24
+    origin: GLOBAL
+    tags: [ai, it, research-note]
+    sectors: ["Technology"]
+    source_url: https://www.businesstoday.in/amp/markets/stocks/story/nifty-it-index-crash-anthropic-claude-code-ai-led-disruption-concerns-tcs-infosys-hcl-fall-517727-2026-02-24
+    verified_on: 2026-10-29
+
+  - id: jio_listing_2026
+    title: "Jio Platforms lists after Rs 30,213 crore IPO"
+    description: "Listed 28 October 2026 at Rs 1,358 on NSE and BSE, a 21% premium to the Rs 1,119 issue price; the IPO was subscribed 22.2 times."
+    event_type: OTHER
+    event_date: 2026-10-28
+    origin: IN
+    tags: [ipo, listing]
+    sectors: ["Communication Services"]
+    source_url: https://upstox.com/news/market-news/ipo/jio-platforms-shares-list-at-over-21-premium-on-nse-bse-here-s-how-much-investors-made-per-lot/article-202512/
+    verified_on: 2026-10-29
