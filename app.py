@@ -1162,29 +1162,38 @@ elif view_mode == "Conformal Price Corridor":
         p_col3.metric("Predicted Band Width", f"±{((forward_c90[-1] - forward_f90[-1]) / (2 * curr_close))*100:.1f}%", delta="Finite-Sample Coverage")
         p_col4.metric("Regime Dilation Factor (s_r)", f"{dilation:.2f}×", delta="Macro Guard Active" if dilation>1 else "Normal")
 
-        # 1-Week-Ago Replay Verification
+        # Interactive Replay Verification (Predicted vs. Actual)
         if len(price_df) >= 20:
             st.divider()
-            st.markdown("### 1-Week-Ago Replay Verification (Predicted vs. Actual)")
-            st.caption("Slices data at t - 5 trading days, generates the 5-day conformal corridor from that past point, and checks whether actual prices stayed inside.")
-            past_df = price_df.iloc[:-5]
-            actual_5d = price_df.iloc[-5:]
+            st.markdown("### Replay Verification (Predicted Band vs. Actual Price)")
+            max_rep = min(15, max(5, len(price_df) - 10))
+            rep_days = st.slider(
+                "Replay Lookback Window (Trading Days)",
+                min_value=3,
+                max_value=max_rep,
+                value=5,
+                step=1,
+                key="replay_days_slider",
+            )
+            st.caption(f"Slices data at t - {rep_days} trading days, generates the {rep_days}-day conformal corridor from that past point, and checks whether actual prices stayed inside.")
+            past_df = price_df.iloc[:-rep_days]
+            actual_nd = price_df.iloc[-rep_days:]
             p_spot = float(past_df["Close"].iloc[-1])
             p_std = float(past_df["Close"].pct_change().tail(20).std() or 0.015)
-            rep_dates = [past_df.index[-1]] + list(actual_5d.index)
-            rep_c90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, 6)]
-            rep_f90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(-1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, 6)]
+            rep_dates = [past_df.index[-1]] + list(actual_nd.index)
+            rep_c90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, rep_days + 1)]
+            rep_f90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(-1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, rep_days + 1)]
 
             fig_rep = go.Figure()
             fig_rep.add_trace(go.Scatter(
                 x=rep_dates + rep_dates[::-1], y=rep_c90 + rep_f90[::-1],
                 fill="toself", fillcolor="rgba(240, 180, 41, 0.22)",
                 line=dict(color="rgba(240, 180, 41, 0.7)", dash="dash"),
-                name="Predicted 90% Band (5D Ago)"
+                name=f"Predicted 90% Band ({rep_days}D Ago)"
             ))
             fig_rep.add_trace(go.Candlestick(
-                x=actual_5d.index, open=actual_5d["Open"], high=actual_5d["High"],
-                low=actual_5d["Low"], close=actual_5d["Close"], name="Actual Last 5 Days"
+                x=actual_nd.index, open=actual_nd["Open"], high=actual_nd["High"],
+                low=actual_nd["Low"], close=actual_nd["Close"], name=f"Actual Last {rep_days} Days"
             ))
             fig_rep.update_layout(
                 height=320, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
@@ -1192,11 +1201,11 @@ elif view_mode == "Conformal Price Corridor":
                 yaxis=dict(gridcolor="#21262d"), margin=dict(t=20, b=20, l=10, r=10)
             )
             st.plotly_chart(fig_rep, use_container_width=True)
-            inside_ok = all((actual_5d["High"].iloc[i] <= rep_c90[i+1]) and (actual_5d["Low"].iloc[i] >= rep_f90[i+1]) for i in range(5))
+            inside_ok = all((actual_nd["High"].iloc[i] <= rep_c90[i+1]) and (actual_nd["Low"].iloc[i] >= rep_f90[i+1]) for i in range(rep_days))
             if inside_ok:
-                st.success("REPLAY VERIFICATION: PASS — All 5 actual trading sessions stayed inside the 1-week-ago 90% conformal band.")
+                st.success(f"REPLAY VERIFICATION: PASS — All {rep_days} actual trading sessions stayed inside the {rep_days}-day-ago 90% conformal band.")
             else:
-                st.warning("REPLAY VERIFICATION: BREACH — Price touched/crossed the 90% boundary (expected ~10% of the time under 90% coverage).")
+                st.warning(f"REPLAY VERIFICATION: BREACH — Price touched/crossed the 90% boundary over the last {rep_days} days (expected ~10% of the time under 90% coverage).")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 4: MACRO CLIMATE (Tier 0 — Aarya)
