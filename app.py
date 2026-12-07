@@ -297,6 +297,23 @@ def fetch_multi_source_news(ticker: str, company_name: str = ""):
     return articles[:8]
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def auto_evaluate_news(symbol: str, company_name: str):
+    """Auto-runs live multi-source news scan + veto evaluation on ticker load (cached 5 min)."""
+    try:
+        hl = fetch_multi_source_news(symbol, company_name)
+        nres = evaluate_news_veto(hl, symbol)
+        return hl, nres
+    except Exception:
+        return [], {
+            "veto_triggered": False,
+            "severity": "NONE",
+            "reason": "Auto-scan unavailable; nominal fallback.",
+            "matched_keywords": [],
+            "headline_count": 0,
+        }
+
+
 def fetch_company_info(symbol: str):
     """Accurately resolves company sector, industry, and official name."""
     # Explicit curated overrides for common ambiguous Indian tickers
