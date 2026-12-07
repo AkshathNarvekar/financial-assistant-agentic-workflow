@@ -1301,7 +1301,11 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
             s_col = "#238636" if "POS" in str(sent_label).upper() else "#da3633" if "NEG" in str(sent_label).upper() else "#8b949e"
             sc1.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Sentiment</div><div class='telemetry-val' style='color:{s_col};'>{sent_label}</div></div>", unsafe_allow_html=True)
             sc2.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Event Type</div><div class='telemetry-val'>{ev_type}</div></div>", unsafe_allow_html=True)
-            sc3.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Severity</div><div class='telemetry-val'>{float(sev_val):.0f}/10</div></div>", unsafe_allow_html=True)
+            try:
+                sev_disp = f"{float(sev_val):.0f}/10"
+            except (ValueError, TypeError):
+                sev_disp = str(sev_val).upper()
+            sc3.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Severity</div><div class='telemetry-val'>{sev_disp}</div></div>", unsafe_allow_html=True)
             sc4.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Confidence Penalty</div><div class='telemetry-val' style='color:#da3633;'>-{float(conf_pen)*100:.0f}%</div></div>", unsafe_allow_html=True)
             if reason_txt:
                 st.caption(f"**Verdict Reason:** {reason_txt}")
