@@ -448,10 +448,15 @@ with st.sidebar:
             st.session_state["sim_fii_val"] = -4500
             st.session_state["sim_roc_val"] = 2.2
             st.rerun()
+        if st.button("Positive Tailwind (+FII / Calm VIX)", use_container_width=True, key="preset_tailwind"):
+            st.session_state["sim_vix_val"] = 12.5
+            st.session_state["sim_fii_val"] = 2400
+            st.session_state["sim_roc_val"] = -1.2
+            st.rerun()
 
         sim_vix = st.slider("Simulate India VIX (>20 triggers)", 10.0, 45.0, key="sim_vix_val", step=0.5)
         sim_fii = st.slider("Simulate FII Net Flow ₹ Cr (<-2000 triggers)", -6000, 3000, key="sim_fii_val", step=200)
-        sim_roc = st.slider("Simulate USD/INR 5D ROC % (>1.5 triggers)", 0.0, 3.5, key="sim_roc_val", step=0.1)
+        sim_roc = st.slider("Simulate USD/INR 5D ROC % (>1.5 triggers)", -3.5, 3.5, key="sim_roc_val", step=0.1)
 
         _trig = []
         if sim_vix > 20.0:
@@ -464,6 +469,8 @@ with st.sidebar:
             _dil = 1.0 + 0.15 * len(_trig)
             _pen = min(40, 15 * len(_trig))
             st.warning(f"**STRESS ACTIVE:** {', '.join(_trig)} → Dilation `{_dil:.2f}×` · Penalty `-{_pen}%` · Routing: `XGBoost`")
+        elif sim_fii >= 1500 or sim_vix <= 13.0 or sim_roc <= -1.0:
+            st.success("**MACRO TAILWIND:** Calm VIX / Strong FII Inflow → Dilation `1.00×` · Standard Routing")
         else:
             st.caption("Status: **Nominal** (Dilation `1.00×` · Standard Routing)")
 
