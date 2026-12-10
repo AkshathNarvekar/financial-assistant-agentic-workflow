@@ -990,20 +990,39 @@ elif view_mode == "Temporal Regime Evolution":
         st.divider()
         # Item 7: Signal File Export for Backtesting
         st.markdown("### Export Regime Signal File for Backtesting")
-        st.caption("Standardized CSV (`Date, Ticker, Close, Regime, Position_Signal, Veto_Active, Scaler_Dilation`) ready for backtrader / vectorbt.")
+        st.caption("Standardized `(date, ticker)` signal table (`roc_20d`, `atr_pctile`, `mkt_regime`, `p_risk_off`, `predicted_direction`, `floor_90`, `ceil_90`) ready for backtesting.")
         sig_map = {
             "Bull Uptrend": 1, "Recovery": 1, "Accumulation": 1,
             "Sideways / Rangebound": 0, "Unknown": 0,
             "Distribution": -1, "Bear Downtrend": -1, "High Volatility / Market Shock": -1
         }
+        _close = price_df["Close"].astype(float)
+        _roc20 = (_close.pct_change(20) * 100).round(2)
+        _tr = (price_df["High"] - price_df["Low"]).astype(float)
+        _atr14 = _tr.rolling(14, min_periods=1).mean()
+        _atr_pctile = (_atr14.rank(pct=True) * 100).round(1)
+        _ret_std20 = _close.pct_change().rolling(20, min_periods=5).std().fillna(0.015)
+        _floor90 = (_close * np.exp(-1.645 * _ret_std20 * composite_dilation)).round(2)
+        _ceil90 = (_close * np.exp(1.645 * _ret_std20 * composite_dilation)).round(2)
+        _sector = profile_data.get("basic", {}).get("sector", "Unknown")
+        _p_risk_off = round(min(1.0, max(0.0, (eff_vix - 12.0) / 20.0)), 2)
+        _vix_pctile = round(min(100.0, max(0.0, (eff_vix - 10.0) / 35.0 * 100.0)), 1)
+
         sig_df = pd.DataFrame({
-            "Date": price_df.index.strftime("%Y-%m-%d"),
-            "Ticker": active_symbol,
-            "Close": price_df["Close"].round(2).values,
-            "Regime": price_df["regime"].values,
-            "Position_Signal": [sig_map.get(r, 0) for r in price_df["regime"].values],
-            "Veto_Active": composite_is_veto,
-            "Scaler_Dilation": composite_dilation,
+            "date": price_df.index.strftime("%Y-%m-%d"),
+            "ticker": active_symbol,
+            "sector": _sector,
+            "close": _close.round(2).values,
+            "roc_20d": _roc20.values,
+            "atr_pctile": _atr_pctile.values,
+            "mkt_regime": price_df["regime"].values,
+            "p_risk_off": _p_risk_off,
+            "vix_pctile": _vix_pctile,
+            "predicted_direction": [sig_map.get(r, 0) for r in price_df["regime"].values],
+            "floor_90": _floor90.values,
+            "ceil_90": _ceil90.values,
+            "veto_active": composite_is_veto,
+            "scaler_dilation": composite_dilation,
         })
         st.download_button(
             label="Download Backtest Signal File (CSV)",
