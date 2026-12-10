@@ -997,7 +997,7 @@ elif view_mode == "Temporal Regime Evolution":
             "Distribution": -1, "Bear Downtrend": -1, "High Volatility / Market Shock": -1
         }
         _close = price_df["Close"].astype(float)
-        _roc20 = (_close.pct_change(20) * 100).round(2)
+        _roc20 = (_close.pct_change(20) * 100).fillna(0.0).round(2)
         _tr = (price_df["High"] - price_df["Low"]).astype(float)
         _atr14 = _tr.rolling(14, min_periods=1).mean()
         _atr_pctile = (_atr14.rank(pct=True) * 100).round(1)
