@@ -186,30 +186,54 @@ def load_conformal_bundle():
 
 @st.cache_data(ttl=120)
 def fetch_online_ohlcv(symbol: str, period="6mo"):
-    """Fetches real live OHLCV data using yfinance for any NSE (.NS), BSE (.BO), or global stock."""
+    """Fetches real live OHLCV data using yfinance, with direct Yahoo Chart v8 JSON fallback."""
+    raw_sym = symbol.strip().upper()
+    candidates = [raw_sym] if ("." in raw_sym or "^" in raw_sym or "=" in raw_sym) else [f"{raw_sym}.NS", f"{raw_sym}.BO", raw_sym]
+    last_err = "No price bars returned"
+
+    # Tier 1: yfinance
     try:
         import yfinance as yf
-        raw_sym = symbol.strip().upper()
-        candidates = [raw_sym] if ("." in raw_sym or "^" in raw_sym or "=" in raw_sym) else [f"{raw_sym}.NS", f"{raw_sym}.BO", raw_sym]
-        df = pd.DataFrame()
-        fetch_sym = raw_sym
         for cand in candidates:
             t = yf.Ticker(cand)
             tmp = t.history(period=period)
             if tmp is not None and not tmp.empty:
-                df = tmp
-                fetch_sym = cand
-                break
-
-        if not df.empty:
-            df = df.dropna(subset=["Close"])
-            # Remove timezone for clean plotting
-            if df.index.tz is not None:
-                df.index = df.index.tz_localize(None)
-            return df, fetch_sym, None
-        return pd.DataFrame(), fetch_sym, "No price bars returned"
+                df = tmp.dropna(subset=["Close"])
+                if df.index.tz is not None:
+                    df.index = df.index.tz_localize(None)
+                return df, cand, None
     except Exception as e:
-        return pd.DataFrame(), symbol, str(e)
+        last_err = str(e)
+
+    # Tier 2: Direct Yahoo Finance v8 Chart JSON fallback
+    try:
+        import json, urllib.request
+        for cand in candidates:
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{cand}?range={period}&interval=1d"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            res = payload.get("chart", {}).get("result", [])
+            if not res:
+                continue
+            r0 = res[0]
+            ts = r0.get("timestamp", [])
+            q = r0.get("indicators", {}).get("quote", [{}])[0]
+            if ts and q.get("close"):
+                df = pd.DataFrame({
+                    "Open": q.get("open"),
+                    "High": q.get("high"),
+                    "Low": q.get("low"),
+                    "Close": q.get("close"),
+                    "Volume": q.get("volume"),
+                }, index=pd.to_datetime(ts, unit="s"))
+                df = df.dropna(subset=["Close"])
+                if not df.empty:
+                    return df, cand, None
+    except Exception as e:
+        last_err = str(e)
+
+    return pd.DataFrame(), raw_sym, last_err
 
 @st.cache_data(ttl=300)
 def fetch_live_macro():
@@ -294,7 +318,34 @@ def fetch_multi_source_news(ticker: str, company_name: str = ""):
         except Exception:
             pass
 
-    return articles[:8]
+    # Channel C: MarketAux Structured Financial News (if MARKETAUX_API_KEY is configured)
+    try:
+        import os, json
+        maux_key = os.environ.get("MARKETAUX_API_KEY", "")
+        if not maux_key:
+            try:
+                maux_key = st.secrets.get("MARKETAUX_API_KEY", "")
+            except Exception:
+                maux_key = ""
+        if maux_key:
+            m_url = f"https://api.marketaux.com/v1/news/all?symbols={sym_clean}.NS,{sym_clean}.BO&filter_entities=true&language=en&limit=5&api_token={maux_key}"
+            req = urllib.request.Request(m_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                mdata = json.loads(resp.read().decode("utf-8"))
+            for item in mdata.get("data", []):
+                title = _clean_title(item.get("title") or "")
+                if title and title not in seen_titles:
+                    seen_titles.add(title)
+                    articles.append({
+                        "title": title,
+                        "source": item.get("source") or "MarketAux",
+                        "published": (item.get("published_at") or "")[:10],
+                        "channel": "MarketAux",
+                    })
+    except Exception:
+        pass
+
+    return articles[:10]
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -486,8 +537,9 @@ live_vix, live_vix_date, live_roc5 = fetch_live_macro()
 price_df = pd.DataFrame()
 data_source_mode = "Live Market (yfinance)"
 
-# 1. Fetch live data from yfinance first
-live_df, resolved_ticker, fetch_err = fetch_online_ohlcv(active_symbol)
+# 1. Fetch live data from yfinance (with Yahoo v8 JSON fallback)
+chart_period = st.sidebar.selectbox("Chart History Range", ["6mo", "1y", "2y", "5y", "max"], index=0, key="chart_history_range")
+live_df, resolved_ticker, fetch_err = fetch_online_ohlcv(active_symbol, period=chart_period)
 if not live_df.empty and len(live_df) >= 15:
     price_df = live_df
     data_source_mode = f"Live Market ({resolved_ticker})"
