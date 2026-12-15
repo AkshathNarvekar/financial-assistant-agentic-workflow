@@ -1007,6 +1007,10 @@ elif view_mode == "Temporal Regime Evolution":
         _sector = profile_data.get("basic", {}).get("sector", "Unknown")
         _p_risk_off = round(min(1.0, max(0.0, (eff_vix - 12.0) / 20.0)), 2)
         _vix_pctile = round(min(100.0, max(0.0, (eff_vix - 10.0) / 35.0 * 100.0)), 1)
+        _macro_phase = load_index_state().get("confirmed_phase", "ACCUMULATION")
+        _band_width_pct = ((_ceil90 - _floor90) / _close * 100).round(2)
+        _pred_dir = [sig_map.get(r, 0) for r in price_df["regime"].values]
+        _comp_sig = [0 if composite_is_veto else d for d in _pred_dir]
 
         sig_df = pd.DataFrame({
             "date": price_df.index.strftime("%Y-%m-%d"),
@@ -1018,17 +1022,31 @@ elif view_mode == "Temporal Regime Evolution":
             "mkt_regime": price_df["regime"].values,
             "p_risk_off": _p_risk_off,
             "vix_pctile": _vix_pctile,
-            "predicted_direction": [sig_map.get(r, 0) for r in price_df["regime"].values],
+            "predicted_direction": _pred_dir,
             "floor_90": _floor90.values,
             "ceil_90": _ceil90.values,
             "veto_active": composite_is_veto,
             "scaler_dilation": composite_dilation,
         })
-        st.download_button(
-            label="Download Backtest Signal File (CSV)",
+        comb_df = sig_df.copy()
+        comb_df.insert(4, "macro_phase", _macro_phase)
+        comb_df["band_width_pct"] = _band_width_pct.values
+        comb_df["composite_signal"] = _comp_sig
+
+        dl1, dl2 = st.columns(2)
+        dl1.download_button(
+            label="Download Regime Signal File (CSV)",
             data=sig_df.to_csv(index=False).encode("utf-8"),
             file_name=f"{active_symbol}_regime_signals.csv",
             mime="text/csv",
+            use_container_width=True,
+        )
+        dl2.download_button(
+            label="Download Combined Multi-Module Signal File (CSV)",
+            data=comb_df.to_csv(index=False).encode("utf-8"),
+            file_name=f"{active_symbol}_combined_signals.csv",
+            mime="text/csv",
+            use_container_width=True,
         )
 
 
