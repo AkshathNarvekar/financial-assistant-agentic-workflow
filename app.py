@@ -1417,13 +1417,23 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
         res = st.session_state["news_sentiment_by_ticker"].get(active_symbol)
 
         if shown_headlines:
-            st.markdown("**Aggregated Feed Stream:**")
+            st.markdown("**Aggregated Feed Stream (Directional Impact):**")
+            _neg_cues = ["fall", "drop", "loss", "fraud", "sebi", "raid", "probe", "downgrade", "slump", "crash", "cut", "miss", "warning", "debt", "default", "penalty", "lawsuit", "resign"]
+            _pos_cues = ["surge", "jump", "gain", "profit", "beat", "upgrade", "win", "order", "rally", "growth", "record", "dividend", "expansion", "approve", "buyback"]
             for h in shown_headlines:
                 ch = h.get("channel", "Market Wire")
                 badge_color = "#238636" if ch == "Company Wire" else "#1f6feb"
+                _t_low = h["title"].lower()
+                if any(k in _t_low for k in _neg_cues):
+                    _imp_badge = "<span style='background:#da3633;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:4px;font-weight:700;'>▼ NEGATIVE RISK</span>"
+                elif any(k in _t_low for k in _pos_cues):
+                    _imp_badge = "<span style='background:#238636;color:#fff;font-size:0.65rem;padding:2px 6px;border-radius:4px;font-weight:700;'>▲ POSITIVE TAILWIND</span>"
+                else:
+                    _imp_badge = "<span style='background:#30363d;color:#c9d1d9;font-size:0.65rem;padding:2px 6px;border-radius:4px;font-weight:700;'>● NEUTRAL</span>"
                 st.markdown(
                     f"<div style='background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px 12px;margin-bottom:6px;'>"
                     f"<span style='background:{badge_color};color:#fff;font-size:0.68rem;padding:2px 6px;border-radius:4px;font-weight:700;'>{ch}</span> "
+                    f"{_imp_badge} "
                     f"<span style='font-size:0.86rem;color:#f0f6fc;font-weight:600;'>{h['title']}</span><br/>"
                     f"<small style='color:#8b949e;'>Source: {h['source']} · {h['published']}</small></div>",
                     unsafe_allow_html=True
@@ -1450,6 +1460,12 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
             sc4.markdown(f"<div class='telemetry-box'><div class='telemetry-label'>Confidence Penalty</div><div class='telemetry-val' style='color:#da3633;'>-{float(conf_pen)*100:.0f}%</div></div>", unsafe_allow_html=True)
             if reason_txt:
                 st.caption(f"**Verdict Reason:** {reason_txt}")
+            st.info(
+                f"**How News Contributes to Veto & Price Band:** News adds a **−{news_penalty*100:.0f}%** confidence penalty "
+                f"(combined with Macro **−{macro_penalty*100:.0f}%**, capped at 40%). "
+                f"When negative news triggers a veto (`Severity ≥ 7` or high-impact risk), **Scaler Dilation** widens the 90% Conformal Price Corridor "
+                f"(currently **`{composite_dilation:.2f}×`**) to absorb shock volatility; neutral/positive news keeps the band tight (`1.00×`)."
+            )
         elif not shown_headlines:
             st.info("Click the button above to trigger multi-channel news ingestion and narrative sentiment evaluation.")
 
