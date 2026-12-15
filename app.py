@@ -1580,6 +1580,7 @@ elif view_mode == "MiroFish Swarm Simulation":
 
 elif view_mode == "Forensic Screening":
     st.markdown(f"## Forensic Screening & Due Diligence — {active_symbol}")
+    st.link_button("Open Full Forensic Deep-Dive (Allen's 11-Agent Suite) ↗", "http://localhost:8504", type="primary")
     st.caption("Evidence-first screening for accounting, liquidity, and governance red flags (Microcap Forensic Agent).")
     st.divider()
 
