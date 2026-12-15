@@ -1580,7 +1580,10 @@ elif view_mode == "MiroFish Swarm Simulation":
 
 elif view_mode == "Forensic Screening":
     st.markdown(f"## Forensic Screening & Due Diligence — {active_symbol}")
-    st.link_button("Open Full Forensic Deep-Dive (Allen's 11-Agent Suite) ↗", "http://localhost:8504", type="primary")
+    import urllib.parse as _up
+    _co_for_url = _up.quote(str(profile_data.get("basic", {}).get("company", active_symbol)))
+    _sym_for_url = _up.quote(f"{active_symbol}.NS" if "." not in active_symbol else active_symbol)
+    st.link_button("Open Full Forensic Deep-Dive (Allen's 11-Agent Suite) ↗", f"http://localhost:8504/?symbol={_sym_for_url}&company={_co_for_url}", type="primary")
     st.caption("Evidence-first screening for accounting, liquidity, and governance red flags (Microcap Forensic Agent).")
     st.divider()
 
