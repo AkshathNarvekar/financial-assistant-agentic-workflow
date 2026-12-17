@@ -1232,7 +1232,7 @@ elif view_mode == "Conformal Price Corridor":
             <body>
                 <div class="badge-bar">
                     <span class="legend-item"><span class="dot" style="background:#58a6ff;"></span> In-Sample 90% Corridor</span>
-                    <span class="legend-item"><span class="dot" style="background:#f0b429;"></span> Predicted {horizon_days}D Ceiling/Floor</span>
+                    <span class="legend-item"><span class="dot" style="background:#f0b429;"></span> Predicted {len(future_dates)}D Ceiling/Floor</span>
                     <span class="legend-item" style="margin-left:auto;color:#7ee787;">Scroll to zoom · Drag to pan</span>
                 </div>
                 <div id="tv_chart"></div>
