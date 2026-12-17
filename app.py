@@ -463,6 +463,7 @@ with st.sidebar:
             "Forensic Screening",
             "Data Lineage & Provenance",
             "Verification & Kupiec Audit",
+            "System Lifecycle & Architecture",
         ],
         label_visibility="collapsed"
     )
@@ -1850,6 +1851,156 @@ elif view_mode == "Verification & Kupiec Audit":
           - XGBoost: **4.9%** (active in high-vol shocks)
         - **Kupiec LR Test ($p = 0.0002$)**: Confirms statistically valid unconditional coverage without under-coverage penalty.
         """)
+
+elif view_mode == "System Lifecycle & Architecture":
+    st.markdown(f"## System Lifecycle & Animated Architecture — {active_symbol}")
+    st.caption("Interactive end-to-end walkthrough of how live market data flows through Tier 0, Tier 1, Tier 2, MiroFish, and Allen's Forensics.")
+    st.divider()
+
+    _lc_phase = load_index_state().get("confirmed_phase", "ACCUMULATION")
+    _lc_regime = str(price_df["regime"].iloc[-1]) if (not price_df.empty and "regime" in price_df.columns) else "Sideways / Rangebound"
+    _lc_spot = f"₹{float(price_df['Close'].iloc[-1]):,.2f}" if not price_df.empty else "N/A"
+    _lc_veto = "TRIGGERED" if composite_is_veto else "NOMINAL"
+    _lc_veto_col = "#da3633" if composite_is_veto else "#238636"
+    _lc_dil = f"{composite_dilation:.2f}×"
+
+    lifecycle_html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <style>
+      * {{ box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }}
+      body {{ margin: 0; padding: 12px; background: #0d1117; color: #c9d1d9; }}
+      .toolbar {{ display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }}
+      .btn {{ background: #161b22; color: #c9d1d9; border: 1px solid #30363d; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }}
+      .btn:hover {{ border-color: #58a6ff; color: #fff; }}
+      .btn.active {{ background: #1f6feb; border-color: #1f6feb; color: #fff; }}
+      .btn.shock {{ background: #3b1219; border-color: #da3633; color: #ff7b72; }}
+      .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative; }}
+      .node {{
+        background: #161b22; border: 1.5px solid #30363d; border-radius: 10px; padding: 14px;
+        cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+      }}
+      .node.highlight {{ border-color: #58a6ff; box-shadow: 0 0 18px rgba(88,166,255,0.35); transform: translateY(-2px); }}
+      .node.shock-on {{ border-color: #da3633; box-shadow: 0 0 18px rgba(218,54,51,0.45); }}
+      .step-badge {{ display: inline-block; background: #1f6feb; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }}
+      .node-title {{ font-size: 15px; font-weight: 700; color: #f0f6fc; margin-bottom: 4px; }}
+      .node-sub {{ font-size: 12px; color: #8b949e; line-height: 1.4; }}
+      .live-pill {{ margin-top: 10px; padding: 5px 8px; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; font-size: 11.5px; color: #7ee787; font-family: monospace; }}
+      .pulse-bar {{ height: 3px; width: 100%; background: #21262d; border-radius: 2px; margin-top: 10px; overflow: hidden; }}
+      .pulse-fill {{ height: 100%; width: 35%; background: linear-gradient(90deg, transparent, #58a6ff, transparent); animation: slide 1.8s infinite linear; display: none; }}
+      .node.highlight .pulse-fill {{ display: block; }}
+      @keyframes slide {{ 0% {{ transform: translateX(-100%); }} 100% {{ transform: translateX(300%); }} }}
+      .detail-box {{ margin-top: 14px; background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 14px 18px; }}
+      .detail-title {{ font-size: 15px; font-weight: 700; color: #58a6ff; margin-bottom: 4px; }}
+      .detail-body {{ font-size: 13px; color: #c9d1d9; line-height: 1.5; }}
+    </style>
+    </head>
+    <body>
+      <div class="toolbar">
+        <button class="btn active" id="playBtn" onclick="togglePlay()">⏸ Pause Loop</button>
+        <button class="btn" onclick="prevStep()">◀ Prev</button>
+        <button class="btn" onclick="nextStep()">Next ▶</button>
+        <button class="btn shock" id="shockBtn" onclick="toggleShock()">⚡ Simulate Tier 1 Shock</button>
+        <span style="margin-left:auto;font-size:12px;color:#8b949e;">Click any stage card to inspect</span>
+      </div>
+
+      <div class="grid">
+        <div class="node highlight" id="n0" onclick="selectStep(0)">
+          <span class="step-badge">STEP 1 · INGESTION</span>
+          <div class="node-title">Multi-Source Data Layer</div>
+          <div class="node-sub">yfinance → Yahoo v8 JSON → 2024 Cache<br/>Google RSS · Moneycontrol · ET · MarketAux</div>
+          <div class="live-pill">{active_symbol} · Spot: {_lc_spot}</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+
+        <div class="node" id="n1" onclick="selectStep(1)">
+          <span class="step-badge">STEP 2 · TIER 0 (AARYA)</span>
+          <div class="node-title">Macro Climate & Cycle</div>
+          <div class="node-sub">Wyckoff 4-Phase Classification<br/>14-day Hysteresis Dwell · 2,224 NSE/BSE</div>
+          <div class="live-pill">Phase: {_lc_phase}</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+
+        <div class="node" id="n2" onclick="selectStep(2)">
+          <span class="step-badge">STEP 3 · TIER 1 VETO</span>
+          <div class="node-title">Dual Veto & Shock Override</div>
+          <div class="node-sub">Macro (VIX, FII, USD/INR) + LLM News<br/>Triggers Confidence Penalty & Band Dilation</div>
+          <div class="live-pill" id="vetoPill" style="color:{_lc_veto_col};">Veto: {_lc_veto} · Dilation: {_lc_dil}</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+
+        <div class="node" id="n3" onclick="selectStep(3)">
+          <span class="step-badge">STEP 4 · TIER 2 ENGINE</span>
+          <div class="node-title">Regime & Conformal Corridor</div>
+          <div class="node-sub">Temporal Regime + 5D/7D/10D 90% Band<br/>Exports (date, ticker) Backtest Signal CSV</div>
+          <div class="live-pill" id="regPill">Regime: {_lc_regime}</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+
+        <div class="node" id="n4" onclick="selectStep(4)">
+          <span class="step-badge">PARALLEL A · MIROFISH</span>
+          <div class="node-title">18-Agent Swarm Simulation</div>
+          <div class="node-sub">Aarya's Event-Shock Monte Carlo DAG<br/>149-Event Catalogue & Expert Consensus</div>
+          <div class="live-pill">Scenario Spread & Consensus</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+
+        <div class="node" id="n5" onclick="selectStep(5)">
+          <span class="step-badge">PARALLEL B · FORENSICS</span>
+          <div class="node-title">11-Agent Due Diligence</div>
+          <div class="node-sub">Allen's Microcap Forensic Suite<br/>Financials · Governance · RPT · Audio Stress</div>
+          <div class="live-pill">PASS / CAUTION / FLAG Audit</div>
+          <div class="pulse-bar"><div class="pulse-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title" id="dTitle"></div>
+        <div class="detail-body" id="dBody"></div>
+      </div>
+
+      <script>
+        const details = [
+          ["1. Multi-Source Data Ingestion", "Fetches live OHLCV bars via yfinance with automatic Yahoo Chart v8 JSON and 2024 cache fallbacks. Simultaneously aggregates company & market news from Google News RSS, Moneycontrol, Economic Times, and MarketAux."],
+          ["2. Tier 0: Macro Climate (Aarya)", "Classifies the broad Indian market into Wyckoff 4-Phase regimes (Accumulation, Markup, Distribution, Markdown) using a 14-day hysteresis dwell filter across Nifty 50 and 2,224 listed equities."],
+          ["3. Tier 1: Dual Veto & Shock Override", "Monitors fast macro stress (India VIX > 20, FII < -2,000 Cr, USD/INR 5D ROC > 1.5%) alongside LLM-scored news severity. When triggered, it applies up to a -40% confidence penalty, switches routing to XGBoost, and dilates the price band."],
+          ["4. Tier 2: Temporal Regime & Conformal Corridor", "Labels daily market regimes (Bull, Recovery, Sideways, Bear, Shock) and projects a calibrated 90% Conformal Price Corridor for 5D/7D/10D horizons. Generates standardized (date, ticker) signal CSVs for backtesting."],
+          ["5. Parallel Branch A: MiroFish Swarm (Aarya)", "Runs an independent 18-agent parallel DAG and Monte Carlo scenario simulation across 149 historical & macro events to stress-test tail outcomes."],
+          ["6. Parallel Branch B: Forensic Screening (Allen)", "Executes deep-dive corporate governance, related-party transaction, financial ratio, and earnings-call audio stress checks via the linked 11-agent forensic workbench."]
+        ];
+        let cur = 0, playing = true, shock = false;
+        function render() {{
+          for (let i = 0; i < 6; i++) {{
+            const el = document.getElementById("n" + i);
+            el.classList.toggle("highlight", i === cur);
+            el.classList.toggle("shock-on", shock && (i === 2 || i === 3));
+          }}
+          document.getElementById("dTitle").innerText = details[cur][0];
+          document.getElementById("dBody").innerText = details[cur][1];
+        }}
+        function selectStep(i) {{ cur = i; render(); }}
+        function nextStep() {{ cur = (cur + 1) % 6; render(); }}
+        function prevStep() {{ cur = (cur + 5) % 6; render(); }}
+        function togglePlay() {{
+          playing = !playing;
+          document.getElementById("playBtn").innerText = playing ? "⏸ Pause Loop" : "▶ Play Loop";
+          document.getElementById("playBtn").classList.toggle("active", playing);
+        }}
+        function toggleShock() {{
+          shock = !shock;
+          document.getElementById("shockBtn").innerText = shock ? "✔ Clear Simulated Shock" : "⚡ Simulate Tier 1 Shock";
+          document.getElementById("vetoPill").innerText = shock ? "Veto: TRIGGERED · Dilation: 1.35× (XGBoost)" : "Veto: {_lc_veto} · Dilation: {_lc_dil}";
+          document.getElementById("vetoPill").style.color = shock ? "#ff7b72" : "{_lc_veto_col}";
+          render();
+        }}
+        setInterval(() => {{ if (playing) nextStep(); }}, 2600);
+        render();
+      </script>
+    </body>
+    </html>
+    """
+    st.components.v1.html(lifecycle_html, height=620, scrolling=False)
 
 st.divider()
 st.markdown("<small style='color:#555;'>Financial Assistant Agentic Workflow · Guide Presentation November 2026</small>", unsafe_allow_html=True)
