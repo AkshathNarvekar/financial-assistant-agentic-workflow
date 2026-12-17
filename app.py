@@ -1196,12 +1196,18 @@ elif view_mode == "Conformal Price Corridor":
             fwd_c90_data = [{"time": dt.strftime("%Y-%m-%d"), "value": round(float(val), 2)} for dt, val in zip(future_dates, forward_c90)]
             fwd_f90_data = [{"time": dt.strftime("%Y-%m-%d"), "value": round(float(val), 2)} for dt, val in zip(future_dates, forward_f90)]
 
-            # Shock detected markers (High Volatility / Market Shock or 90% band breach)
+            # Shock detected markers (only on shock-regime onset or band breach, with cooldown)
             shock_markers = []
+            _prev_shock = False
+            _last_marker_idx = -99
             for idx_i, (dt, row) in enumerate(hist_sub.iterrows()):
                 reg_val = str(row.get("regime", "")) if "regime" in hist_sub.columns else ""
+                _is_shock_reg = "Shock" in reg_val
                 is_band_breach = float(row["High"]) > float(hist_c90[idx_i]) or float(row["Low"]) < float(hist_f90[idx_i])
-                if "Shock" in reg_val or is_band_breach:
+                _onset = _is_shock_reg and not _prev_shock
+                _prev_shock = _is_shock_reg
+                if (_onset or is_band_breach) and (idx_i - _last_marker_idx >= 3):
+                    _last_marker_idx = idx_i
                     shock_markers.append({
                         "time": dt.strftime("%Y-%m-%d"),
                         "position": "aboveBar",
@@ -1226,7 +1232,7 @@ elif view_mode == "Conformal Price Corridor":
             <body>
                 <div class="badge-bar">
                     <span class="legend-item"><span class="dot" style="background:#58a6ff;"></span> In-Sample 90% Corridor</span>
-                    <span class="legend-item"><span class="dot" style="background:#f0b429;"></span> Predicted 10D Ceiling/Floor</span>
+                    <span class="legend-item"><span class="dot" style="background:#f0b429;"></span> Predicted {horizon_days}D Ceiling/Floor</span>
                     <span class="legend-item" style="margin-left:auto;color:#7ee787;">Scroll to zoom · Drag to pan</span>
                 </div>
                 <div id="tv_chart"></div>
