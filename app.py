@@ -83,7 +83,7 @@ if _qp_sym and st.session_state.get("_last_qp_sym") != _qp_sym:
 with st.sidebar:
     st.markdown("### 🔍 Forensic Deep-Dive")
     st.caption("Allen's 11-Agent Microcap Forensic Suite · Synchronized with Master Dashboard")
-    _master_url = "http://localhost:8502"
+    _master_url = "https://financial-assistant-agentic-workflow-7pr3bflevcacudu769twd4.streamlit.app"
     try:
         _master_url = st.secrets.get("MASTER_DASHBOARD_URL", _master_url)
     except Exception:
