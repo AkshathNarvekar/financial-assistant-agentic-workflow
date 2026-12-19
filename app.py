@@ -1774,28 +1774,6 @@ elif view_mode == "Forensic Screening":
     st.dataframe(gov_df, use_container_width=True, hide_index=True)
 
     st.divider()
-    st.markdown("### 4. Management Call Audio Stress Analyzer (Allen's Communication Module)")
-    st.caption("Upload an earnings-call or management interview `.wav` clip to extract acoustic energy, pause ratio, and zero-crossing rate.")
-    audio_file = st.file_uploader("Upload Earnings Call Audio (.wav)", type=["wav"])
-    if audio_file is not None:
-        try:
-            import wave, struct
-            with wave.open(audio_file, "rb") as wf:
-                n_frames = wf.getnframes()
-                fr = wf.getframerate()
-                dur_sec = n_frames / float(fr or 1)
-                raw_bytes = wf.readframes(min(n_frames, fr * 30))
-                samples = np.frombuffer(raw_bytes, dtype=np.int16).astype(float)
-                if samples.size > 0:
-                    rms = float(np.sqrt(np.mean(samples ** 2)))
-                    pause_pct = float(np.mean(np.abs(samples) < 200.0) * 100.0)
-                    ac1, ac2, ac3 = st.columns(3)
-                    ac1.metric("Clip Duration", f"{dur_sec:.1f}s")
-                    ac2.metric("Vocal RMS Energy", f"{rms:,.0f}")
-                    ac3.metric("Silence / Pause Ratio", f"{pause_pct:.1f}%")
-        except Exception as e:
-            st.warning(f"Could not parse WAV audio: {e}")
-
 
 elif view_mode == "Data Lineage & Provenance":
     st.markdown("## Data Provenance & Indicator Lineage")
