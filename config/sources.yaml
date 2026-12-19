@@ -1,0 +1,127 @@
+# Source registry. Every piece of externally-sourced data in this system
+# must carry one of these source keys so the UI can render provenance and a
+# clickable link (see data/source_registry.py and evidence/provenance.py).
+#
+# `tier` follows the source-priority hierarchy:
+#   1 = primary (official exchange / regulator / company / rating agency)
+#   2 = secondary aggregator (used only because it is the live data access
+#       this deployment actually has; always labeled as derived, never
+#       presented as the original filing)
+#   3 = not used as evidence in this system
+#
+# `implemented` = false means the connector is not wired up yet in this
+# build; the UI must show "Data unavailable -- manual verification required"
+# with the dynamically-built official URL, never fabricated data.
+
+sources:
+
+  fmp:
+    name: "Financial Modeling Prep (FMP)"
+    type: "financial_data_aggregator"
+    tier: 2
+    priority: 1
+    implemented: true
+    api_base: "https://financialmodelingprep.com/api/v3"
+    note: >
+      The only live data API available to this deployment. Provides
+      standardized financial statements, ratios, key metrics, key
+      executives, and historical price/volume for NSE/BSE-listed tickers
+      (symbol.NS / symbol.BO). This is DERIVED/re-stated data, not the
+      original regulatory filing -- material figures should still be
+      cross-checked against the primary annual report / exchange filing
+      when the finding will drive an investigation decision.
+
+  screener:
+    name: "Screener.in"
+    type: "financial_data_aggregator"
+    tier: 2
+    priority: 2
+    implemented: true
+    note: >
+      Covers quarterly Promoters/FIIs/DIIs/Public shareholding % (rule A2)
+      -- the one data point this deployment could not get from FMP, BSE, or
+      NSE (checked all three directly: BSE's announcement feed doesn't
+      carry this filing type, NSE is blocked by anti-bot protection, and
+      BSE's own shareholding-pattern page is a client-rendered app whose
+      API wasn't identifiable without browser dev tools). Screener.in
+      serves this as plain server-rendered HTML with no anti-bot block and
+      an unrestrictive robots.txt for this path -- a legitimate scrape, not
+      an access-control bypass. It is a data aggregator, not the original
+      SEBI shareholding-pattern filing -- cross-check materially significant
+      changes against the primary filing when it matters. Does NOT surface
+      promoter pledge % (A3), which remains data_unavailable.
+
+  nse:
+    name: "NSE India"
+    type: "exchange"
+    tier: 1
+    priority: 1
+    implemented: false
+    base_urls:
+      corporate_filings: "https://www.nseindia.com/companies-listing/corporate-filings-application"
+      shareholding_pattern: "https://www.nseindia.com/companies-listing/corporate-filings-shareholding-pattern"
+    note: "Confirmed blocked by Akamai bot-protection (403) from this environment, even with a realistic browser User-Agent and a fresh session -- verified, not just untried. Not attempted further per anti-bot policy (Section 33/9). Links are built dynamically for manual verification."
+
+  bse:
+    name: "BSE India"
+    type: "exchange"
+    tier: 1
+    priority: 1
+    implemented: true
+    note: >
+      Corporate announcements feed (data/ingestion/bse_client.py) is live:
+      BSE's own public JSON API (the same one bseindia.com's site calls),
+      reachable with a normal browser header set -- no auth bypass. Covers
+      corporate announcements/events, and (via headline classification)
+      director/KMP/auditor changes and litigation-keyword candidates.
+      Quarterly shareholding-pattern XBRL (promoter %/pledge %) is a
+      separate filing type not yet wired up -- still data_unavailable.
+    base_urls:
+      corporate_announcements: "https://www.bseindia.com/corporates/ann.html"
+      shareholding_pattern: "https://www.bseindia.com/corporates/shpsecurities.aspx"
+    note: "Not scraped in this build. Links are built dynamically for manual verification."
+
+  sebi:
+    name: "SEBI"
+    type: "regulator"
+    tier: 1
+    priority: 1
+    implemented: false
+    base_urls:
+      orders: "https://www.sebi.gov.in/enforcement/orders.html"
+      lodr: "https://www.sebi.gov.in/legal/regulations.html"
+    note: "Not scraped in this build. Regulatory/enforcement flags must be manually verified against this source until implemented."
+
+  mca:
+    name: "Ministry of Corporate Affairs"
+    type: "government"
+    tier: 1
+    priority: 1
+    implemented: false
+    base_urls:
+      company_master: "https://www.mca.gov.in/mcafoportal/companyLLPMasterData.do"
+    note: "Requires authenticated MCA access for most documents; not implemented. source_status = authentication_required for anything beyond public master data."
+
+  company:
+    name: "Company Investor Relations"
+    type: "primary_company_source"
+    tier: 1
+    priority: 1
+    implemented: false
+    note: "Company IR website scraping (annual reports, presentations, concall transcripts, videos) not implemented in this build."
+
+  rating_agency:
+    name: "Credit Rating Agency (CRISIL/CARE/India Ratings/ICRA)"
+    type: "rating_agency"
+    tier: 1
+    priority: 1
+    implemented: false
+    note: "Not scraped in this build."
+
+  news:
+    name: "News (Google News RSS)"
+    type: "secondary_media"
+    tier: 2
+    priority: 2
+    implemented: true
+    note: "Live headline retrieval, labeled secondary. Never used as sole evidence for a rule trigger, only as corroborating context."

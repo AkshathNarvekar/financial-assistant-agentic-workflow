@@ -1,0 +1,52 @@
+# Application-wide, non-rule configuration. Everything here is intentionally
+# adjustable -- none of it is a forensic threshold (those live in
+# config/forensic_rules.yaml).
+
+app:
+  name: "Microcap Forensic Research Agent"
+  demo_data_banner: >
+    This system performs evidence-first forensic SCREENING. It does not
+    predict stock prices and does not accuse any company, promoter,
+    director, auditor, or executive of fraud. Signals are observations for
+    human analyst investigation, not conclusions.
+
+database:
+  path: "database/forensic.db"
+
+cache:
+  directory: "data/cache"
+  ttl_hours: 24
+
+http:
+  request_timeout_seconds: 15
+  max_retries: 3
+  backoff_factor: 2.0
+  min_request_interval_seconds: 0.3   # simple client-side throttle
+
+# Investigation Priority weights (Section 24). These are DEFAULT
+# configuration values, not fraud-probability weights, and are shown as
+# adjustable sliders in the Settings/Sources tab.
+investigation_priority_weights:
+  financial: 0.25
+  promoter_ownership: 0.15
+  related_party: 0.15
+  governance: 0.10
+  auditor: 0.15
+  market_liquidity: 0.10
+  narrative_consistency: 0.05
+  communication: 0.05
+
+severity_weight:
+  S: 1.0
+  A: 0.7
+  B: 0.45
+  C: 0.25
+
+# Market/Liquidity Agent thresholds. Not part of the Forensic.xlsx rule set
+# (that workbook has no market-microstructure rules) -- these are this
+# system's own anomaly-detection defaults, explicitly configurable rather
+# than asserted as forensic findings.
+market_thresholds:
+  liquidity_lookback_days: 60
+  volume_spike_multiple: 3.0
+  abnormal_price_gap_pct: 10.0

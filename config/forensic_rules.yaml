@@ -1,0 +1,391 @@
+# Forensic Screening Rule Specification
+#
+# Source of truth: Forensic.xlsx ("Parameter Final List" + "Source" sheets),
+# provided as the initial rule specification. All thresholds below are copied
+# verbatim from that workbook -- nothing here is an invented replacement
+# threshold. Where the workbook's own wording left a numeric boundary
+# ambiguous, that is noted explicitly in `explanation` rather than silently
+# resolved, and the surrounding numbers are exposed under `settings:` at the
+# bottom of this file so they can be tuned without touching rule logic.
+#
+# `severity` mirrors the workbook's own S/A/B/C tiering (S = Serious,
+# A = Accounting, B = Governance, C = Corporate Quality) and is used only to
+# weight investigation priority (see config/settings.yaml). It is never a
+# fraud/guilt determination -- see agents/evidence_correlator.py.
+#
+# `V1_Excluded` sheet parameters (audit opinion type, emphasis of matter,
+# tone score, management evasiveness, all 3 accounting scores, subsidiary
+# audit opinion, audit fee benchmark, shareholding concentration) were
+# deliberately left out of the V1 rule set by the workbook's authors and are
+# NOT reintroduced here as deterministic rules. Tone/evasiveness-style
+# analysis is instead handled as a separate, clearly-labeled observational
+# feature stream in agents/communication_agent.py, not as a pass/fail rule.
+
+rules:
+
+  # ---------------- TIER S -- SERIOUS ----------------
+  - id: S1
+    category: S
+    name: KMP Attrition
+    description: >
+      CFO / Company Secretary / other key managerial personnel exits.
+    metric: kmp_exit_events
+    formula: "count(kmp_exits in trailing 36 months); days_between(cfo_exit, auditor_exit); days_since(regulatory_search) at cfo_exit"
+    threshold: "2+ KMP exits in 36 months, OR CFO+Auditor both exit within 6 months, OR CFO exit within 90 days of a regulatory search"
+    lookback_period: "36 months (rolling)"
+    severity: S
+    source_types: [annual_report, news, bse_nse_announcement]
+    explanation: >
+      Clustered or fast-follow exits of financially-critical personnel are an
+      observable governance event, not proof of wrongdoing. Flag surfaces the
+      exit dates and lets an analyst check stated reasons and timing.
+
+  - id: S2
+    category: S
+    name: Cross-Check vs Filings
+    description: >
+      Sum of quarterly reported figures does not reconcile with the
+      subsequently audited annual filing.
+    metric: quarterly_vs_annual_variance
+    formula: "(sum(Q1..Q4 PAT) - Annual_Audited_PAT) / Annual_Audited_PAT; (sum(Q1..Q4 Revenue) - Annual_Audited_Revenue) / Annual_Audited_Revenue"
+    threshold: "Only evaluated when the audited annual figure is BELOW the sum of quarters. Variance > 15% in PAT OR > 3% in Revenue"
+    lookback_period: "1 fiscal year"
+    severity: S
+    source_types: [annual_report, quarterly_results, bse_nse_filing]
+    explanation: >
+      A material downward revision between unaudited quarterly disclosure and
+      the audited annual number warrants review of what changed and why.
+
+  - id: S3
+    category: S
+    name: Promoter/Director Track Record
+    description: >
+      Promoter or director history of regulatory action or conviction.
+    metric: regulatory_action_flag
+    formula: "exists(SEBI order OR conviction) against promoter/director"
+    threshold: "Any SEBI order OR jail sentence against promoter/director"
+    lookback_period: "Full available history"
+    severity: S
+    source_types: [sebi_order]
+    explanation: >
+      Sourced strictly from official SEBI orders/court records. Presence of
+      an order is reported as-is with its own text, not summarized as guilt.
+
+  # ---------------- TIER A -- ACCOUNTING ----------------
+  - id: A1
+    category: A
+    name: CFO less than PAT
+    description: >
+      Cash flow from operations persistently below reported profit.
+    metric: cfo_pat_ratio
+    formula: "count(years where CFO<0 AND PAT>0, trailing 5y); sum(CFO, trailing 5y) / sum(PAT, trailing 5y)"
+    threshold: "3+ of last 5 years with CFO<0 & PAT>0, OR 5-year cumulative CFO/PAT ratio < 0.7"
+    lookback_period: "5 fiscal years"
+    severity: A
+    source_types: [annual_report, quarterly_results]
+    explanation: >
+      Persistent divergence between accounting profit and cash generation is
+      a classic earnings-quality question; it does not by itself indicate
+      manipulation and can arise from working-capital-intensive businesses.
+
+  - id: A2
+    category: A
+    name: Promoter Holding Changes
+    description: >
+      Rapid reduction in promoter shareholding.
+    metric: promoter_holding_change_pp
+    formula: "promoter_holding_pct[t] - promoter_holding_pct[t-4Q]; promoter_holding_pct[t] - promoter_holding_pct[t-8Q]"
+    threshold: ">3pp drop in 4 quarters OR >5pp drop in 8 quarters"
+    lookback_period: "4 and 8 quarters"
+    severity: A
+    source_types: [exchange_shareholding_pattern, annual_report]
+    explanation: >
+      Promoter holding is disclosed quarterly on the exchange shareholding
+      pattern filing; the annual report gives the year-end snapshot. Both are
+      tracked so the quarterly cadence required by the threshold is honored.
+
+  - id: A3
+    category: A
+    name: Promoter Pledge Percentage
+    description: >
+      High or rapidly rising pledge of promoter shares.
+    metric: pledge_pct_of_promoter_holding
+    formula: "pledged_shares / promoter_holding_shares; pledge_pct[t] - pledge_pct[t-12M]"
+    threshold: ">50% of promoter holding pledged OR change >10pp in 12 months"
+    lookback_period: "12 months"
+    severity: A
+    source_types: [exchange_shareholding_pattern, annual_report]
+    explanation: >
+      Pledged shares can be forced-sold in a price decline, a mechanical risk
+      to minority holders independent of any fraud question.
+
+  - id: A4
+    category: A
+    name: Contingent Liabilities Trend
+    description: >
+      Large or fast-growing off-balance-sheet liabilities.
+    metric: contingent_liability_ratio
+    formula: "contingent_liabilities / net_worth; max(single_item) / net_worth; CAGR(contingent_liabilities) vs CAGR(net_worth)"
+    threshold: ">50% of net worth OR single item >25% of net worth OR contingent-liability CAGR >= 2x net-worth CAGR"
+    lookback_period: "Configurable multi-year window for CAGR (see settings.default_cagr_window_years)"
+    severity: A
+    source_types: [annual_report]
+    explanation: >
+      The workbook did not fix the exact CAGR window length; it is exposed as
+      a configurable setting rather than assumed, per the "do not invent
+      thresholds" instruction.
+
+  - id: A5
+    category: A
+    name: Debt Restructuring
+    description: >
+      Signs of financial stress in credit/lender reporting.
+    metric: sma_classification
+    formula: "exists(SMA-1 OR SMA-2 classification)"
+    threshold: "Any SMA-1 or SMA-2 classification reported by lenders/rating agency"
+    lookback_period: "Most recent reporting"
+    severity: A
+    source_types: [rating_agency]
+    explanation: >
+      SMA (Special Mention Account) classification is an RBI-defined early
+      lender-stress indicator, reported verbatim from the rating agency note.
+
+  # ---------------- TIER B -- GOVERNANCE ----------------
+  - id: B1
+    category: B
+    name: Related-Party Concentration
+    description: >
+      Business or lending concentrated with related parties.
+    metric: rpt_concentration
+    formula: "rpt_revenue / total_revenue; rpt_loans_advances / net_worth"
+    threshold: ">15% of revenue with related parties OR loans/advances to related parties >10% of net worth"
+    lookback_period: "Most recent fiscal year, compared against prior years"
+    severity: B
+    source_types: [annual_report]
+    explanation: >
+      Size alone is reported with counterparty and relationship context; a
+      large RPT is not automatically labeled improper (see agents/rpt_agent.py).
+
+  - id: B2
+    category: B
+    name: Rating Agency Non-Cooperation
+    description: >
+      Issuer stops cooperating with credit rating agency, or is downgraded.
+    metric: rating_status
+    formula: "rating_flag in {INC, downgrade_below_BBB_minus}"
+    threshold: "INC (issuer non-cooperative) tag issued OR downgrade to below BBB- (non-investment grade)"
+    lookback_period: "Most recent rating action"
+    severity: B
+    source_types: [rating_agency, bse_nse_announcement]
+    explanation: >
+      Both are official rating-agency actions, disclosed on the exchange.
+
+  - id: B3
+    category: B
+    name: Statutory Dues Default
+    description: >
+      Default on PF / ESIC / TDS / other statutory dues.
+    metric: statutory_default_flag
+    formula: "exists(disclosed default in Notes to Accounts)"
+    threshold: "Any disclosed default on statutory dues"
+    lookback_period: "Most recent fiscal year"
+    severity: B
+    source_types: [annual_report]
+    explanation: >
+      Sourced from the auditor-reviewed Notes to Accounts section.
+
+  - id: B4
+    category: B
+    name: Litigation / Regulatory Disclosures
+    description: >
+      Active regulatory or legal proceedings.
+    metric: litigation_flag
+    formula: "exists(SEBI order OR NCLT case OR material court case)"
+    threshold: "Any SEBI order, NCLT case, or material court case"
+    lookback_period: "Full available history, most recent first"
+    severity: B
+    source_types: [sebi_order, nclt_case]
+    explanation: >
+      Reported as the case record itself (status, parties, forum), not as an
+      inference of wrongdoing.
+
+  - id: B5
+    category: B
+    name: Narrative Consistency
+    description: >
+      Management story / disclosed metrics change quarter to quarter.
+    metric: narrative_drift
+    formula: "set_difference(metrics_mentioned[t], metrics_mentioned[t-1])"
+    threshold: "A previously-mentioned metric disappears from disclosure without explanation, OR narrative changes materially each quarter"
+    lookback_period: "Quarter over quarter"
+    severity: B
+    source_types: [concall_transcript, investor_presentation]
+    explanation: >
+      This is the deterministic half of narrative tracking (metric presence/
+      absence); the semantic claim-tracking half lives in agents/narrative_agent.py.
+
+  - id: B6
+    category: B
+    name: Guidance Tracker
+    description: >
+      Track record of management guidance vs actuals.
+    metric: guidance_variance
+    formula: "(actual - guided) / guided, per guided metric per period"
+    threshold: "Narrowly meeting guidance repeatedly in a cyclical/commodity business, OR 2+ years of shortfall greater than 20%"
+    lookback_period: "2+ years"
+    severity: B
+    source_types: [concall_transcript, investor_presentation]
+    explanation: >
+      "Narrowly meeting guidance" is inherently a judgment call the workbook
+      leaves qualitative; the quantitative half (>20% shortfall, 2+ years) is
+      applied deterministically and the qualitative half is surfaced for
+      analyst review rather than auto-scored.
+
+  - id: B7
+    category: B
+    name: CWIP Stagnation
+    description: >
+      Capital work-in-progress rises without corresponding capitalization.
+    metric: cwip_gross_block_trend
+    formula: "trend(CWIP, 3y) vs trend(gross_block, 3y)"
+    threshold: "CWIP rising for 3 consecutive years while gross block stays flat"
+    lookback_period: "3 fiscal years"
+    severity: B
+    source_types: [annual_report]
+    explanation: >
+      Stalled capitalization can indicate delayed/stuck projects; sourced
+      directly from the balance sheet schedule.
+
+  - id: B8
+    category: B
+    name: Other Income as % of PAT
+    description: >
+      Non-operating income propping up reported profit.
+    metric: other_income_pat_ratio
+    formula: "other_income / PAT"
+    threshold: ">25% of PAT for more than 1 year, OR other income converts an operating loss into a reported profit"
+    lookback_period: "Multi-year, trigger persists 1+ year"
+    severity: B
+    source_types: [annual_report, quarterly_results]
+    explanation: >
+      Flags reliance on non-recurring/non-operating income for the reported
+      bottom line.
+
+  # ---------------- TIER C -- CORPORATE QUALITY ----------------
+  - id: C1
+    category: C
+    name: Capex Commentary
+    description: >
+      Conflicting or missing capex guidance.
+    metric: capex_commentary_consistency
+    formula: "qualitative comparison of stated capex plans across periods"
+    threshold: "Conflicting capex statements across periods, or missing previously-promised targets"
+    lookback_period: "Across available concall/presentation history"
+    severity: C
+    source_types: [concall_transcript, investor_presentation]
+    explanation: >
+      The workbook leaves this qualitative; handled by the claim tracker
+      (agents/narrative_agent.py) rather than a numeric rule.
+
+  - id: C2
+    category: C
+    name: Cash Conversion Cycle & Working Capital
+    description: >
+      Deteriorating working-capital efficiency.
+    metric: ccc_and_working_capital_trend
+    formula: "CCC[t] vs mean(CCC[t-3..t-1]); receivables_growth / revenue_growth; trend(payables, 2y)"
+    threshold: "CCC worse than 3-year average, OR receivables growth >1.5x revenue growth, OR payables trending adversely for 2+ years"
+    lookback_period: "3 years (CCC baseline), 2 years (payables trend)"
+    severity: C
+    source_types: [annual_report]
+    explanation: >
+      Combines the receivables/revenue divergence check with the workbook's
+      separate CCC and payables-trend checks under one working-capital rule.
+
+  - id: C3
+    category: C
+    name: Auditor Rotation
+    description: >
+      Unusual or forced auditor changes.
+    metric: auditor_change_flag
+    formula: "exists(mid-term auditor resignation)"
+    threshold: "Any mid-term auditor resignation"
+    lookback_period: "Ongoing"
+    severity: C
+    source_types: [annual_report, bse_nse_announcement]
+    explanation: >
+      Reported with the stated reason for resignation alongside the event.
+
+  - id: C4
+    category: C
+    name: Key Audit Matters (KAM) Log
+    description: >
+      Same audit issue repeated without resolution.
+    metric: kam_recurrence
+    formula: "count(consecutive years the same KAM item appears)"
+    threshold: "Same KAM item repeated for 3+ consecutive years"
+    lookback_period: "3+ consecutive years"
+    severity: C
+    source_types: [annual_report]
+    explanation: >
+      KAM text is preserved verbatim (see agents/auditor_agent.py); this rule
+      only flags recurrence, not the auditor's judgment.
+
+  - id: C5
+    category: C
+    name: Board Independence
+    description: >
+      Turnover among independent directors.
+    metric: id_resignation_count
+    formula: "count(independent director resignations, trailing 24 months)"
+    threshold: "2+ independent director resignations within 2 years"
+    lookback_period: "24 months"
+    severity: C
+    source_types: [annual_report, bse_nse_announcement]
+    explanation: >
+      Resignation letters/stated reasons are surfaced alongside the count.
+
+  - id: C6
+    category: C
+    name: Preferential Issue to Insiders
+    description: >
+      Share issuance to promoters/insiders on favorable terms.
+    metric: preferential_issue_terms
+    formula: "issue_price vs market_price at announcement; dilution_pct over trailing 12 months"
+    threshold: "Any issue to insiders priced at a discount to market price, OR >10% dilution in 1 year"
+    lookback_period: "12 months"
+    severity: C
+    source_types: [annual_report, bse_nse_announcement, insider_trading_disclosure]
+    explanation: >
+      Reported with issue price, reference market price, and allottee identity.
+
+  - id: C7
+    category: C
+    name: Employee Cost Anomaly
+    description: >
+      Employee costs growing out of line with the business.
+    metric: employee_cost_anomaly
+    formula: "employee_cost_growth vs revenue_growth; employee_cost/headcount trend at >=30% revenue growth; remuneration / PAT"
+    threshold: "Employee cost or per-head cost stagnant despite 30%+ revenue growth, OR employee cost growth exceeds revenue growth, OR KMP remuneration >11% of PAT"
+    lookback_period: "Year over year"
+    severity: C
+    source_types: [annual_report, investor_presentation]
+    explanation: >
+      Three related sub-checks from the workbook's "Employee cost as % of
+      revenue & divergence" row, preserved as separate conditions rather than
+      collapsed into one number.
+
+# Configurable parameters the workbook left ambiguous or numeric-but-tunable.
+# Nothing here overrides a threshold stated explicitly above; these only fill
+# gaps the workbook itself did not pin down.
+settings:
+  default_cagr_window_years: 3   # used by A4 when comparing CL CAGR to net-worth CAGR
+  kmp_lookback_months: 36
+  promoter_change_lookback_quarters: [4, 8]
+  pledge_change_lookback_months: 12
+  cfo_pat_lookback_years: 5
+  ccc_baseline_years: 3
+  payables_trend_years: 2
+  id_resignation_lookback_months: 24
+  kam_recurrence_years: 3
+  cwip_stagnation_years: 3

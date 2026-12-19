@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+data/cache/
+database/*.db
+*.db
+.streamlit/secrets.toml
