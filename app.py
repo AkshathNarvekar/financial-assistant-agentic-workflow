@@ -83,7 +83,12 @@ if _qp_sym and st.session_state.get("_last_qp_sym") != _qp_sym:
 with st.sidebar:
     st.markdown("### 🔍 Forensic Deep-Dive")
     st.caption("Allen's 11-Agent Microcap Forensic Suite · Synchronized with Master Dashboard")
-    st.markdown("[← Back to Master Dashboard](http://localhost:8502)")
+    _master_url = "http://localhost:8502"
+    try:
+        _master_url = st.secrets.get("MASTER_DASHBOARD_URL", _master_url)
+    except Exception:
+        pass
+    st.markdown(f"[← Back to Master Dashboard]({_master_url})")
     st.divider()
     st.header("Company Selection")
     company_name = st.text_input("Company name", value=st.session_state.get("company_name", ""))
