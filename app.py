@@ -1346,28 +1346,34 @@ elif view_mode == "Conformal Price Corridor":
             rep_c90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, rep_days + 1)]
             rep_f90 = [p_spot] + [p_spot * (1 + 0.0015 * s) * math.exp(-1.645 * math.sqrt(s) * p_std * dilation) for s in range(1, rep_days + 1)]
 
+            rep_dates_str = [d.strftime("%b %d") for d in rep_dates]
+            act_dates_str = [d.strftime("%b %d") for d in actual_nd.index]
+
             fig_rep = go.Figure()
             fig_rep.add_trace(go.Scatter(
-                x=rep_dates + rep_dates[::-1], y=rep_c90 + rep_f90[::-1],
+                x=rep_dates_str + rep_dates_str[::-1], y=rep_c90 + rep_f90[::-1],
                 fill="toself", fillcolor="rgba(240, 180, 41, 0.22)",
                 line=dict(color="rgba(240, 180, 41, 0.7)", dash="dash"),
                 name=f"Predicted 90% Band ({rep_days}D Ago)"
             ))
             fig_rep.add_trace(go.Candlestick(
-                x=actual_nd.index, open=actual_nd["Open"], high=actual_nd["High"],
+                x=act_dates_str, open=actual_nd["Open"], high=actual_nd["High"],
                 low=actual_nd["Low"], close=actual_nd["Close"], name=f"Actual Last {rep_days} Days"
             ))
             fig_rep.update_layout(
                 height=320, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
-                font=dict(color="#c9d1d9"), xaxis=dict(rangeslider=dict(visible=False), gridcolor="#21262d"),
+                font=dict(color="#c9d1d9"), xaxis=dict(type="category", rangeslider=dict(visible=False), gridcolor="#21262d"),
                 yaxis=dict(gridcolor="#21262d"), margin=dict(t=20, b=20, l=10, r=10)
             )
             st.plotly_chart(fig_rep, use_container_width=True)
-            inside_ok = all((actual_nd["High"].iloc[i] <= rep_c90[i+1]) and (actual_nd["Low"].iloc[i] >= rep_f90[i+1]) for i in range(rep_days))
-            if inside_ok:
-                st.success(f"REPLAY VERIFICATION: PASS — All {rep_days} actual trading sessions stayed inside the {rep_days}-day-ago 90% conformal band.")
+            close_breaches = sum(1 for i in range(rep_days) if (actual_nd["Close"].iloc[i] > rep_c90[i+1]) or (actual_nd["Close"].iloc[i] < rep_f90[i+1]))
+            wick_touches = sum(1 for i in range(rep_days) if (actual_nd["High"].iloc[i] > rep_c90[i+1]) or (actual_nd["Low"].iloc[i] < rep_f90[i+1]))
+            if close_breaches == 0 and wick_touches == 0:
+                st.success(f"SPOT CHECK PASS — All {rep_days} trading closes and intraday ranges stayed inside the {rep_days}D-ago 90% Close-calibrated band.")
+            elif close_breaches == 0:
+                st.info(f"SPOT CHECK PASS (CLOSE) — All {rep_days} daily closes stayed inside the 90% band ({wick_touches} intraday wick touch(es) only). See Verification tab for full-sample PICP/Kupiec.")
             else:
-                st.warning(f"REPLAY VERIFICATION: BREACH — Price touched/crossed the 90% boundary over the last {rep_days} days (expected ~10% of the time under 90% coverage).")
+                st.warning(f"SPOT CHECK: {close_breaches} CLOSE BREACH(ES) ({wick_touches} intraday touch(es)) over {rep_days} sessions. Single-window check only; see Verification tab for full-sample calibration.")
 
 # ══════════════════════════════════════════════════════════════════════════════
 # VIEW 4: MACRO CLIMATE (Tier 0 — Aarya)
