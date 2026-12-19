@@ -949,10 +949,10 @@ elif view_mode == "Temporal Regime Evolution":
                 ), row=2, col=1)
 
         fig.update_layout(
-            height=580, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
+            height=600, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
             font=dict(color="#c9d1d9"),
             xaxis=dict(
-                rangeslider=dict(visible=True, thickness=0.06),
+                rangeslider=dict(visible=False),
                 rangeselector=dict(
                     bgcolor="#161b22", activecolor="#1f6feb", font=dict(color="#c9d1d9"),
                     buttons=[
@@ -965,7 +965,8 @@ elif view_mode == "Temporal Regime Evolution":
                 ),
                 gridcolor="#21262d",
             ),
-            xaxis2=dict(gridcolor="#21262d"), yaxis=dict(gridcolor="#21262d"), yaxis2=dict(showticklabels=False, showgrid=False)
+            xaxis2=dict(rangeslider=dict(visible=True, thickness=0.06), gridcolor="#21262d"),
+            yaxis=dict(gridcolor="#21262d"), yaxis2=dict(showticklabels=False, showgrid=False)
         )
         st.plotly_chart(fig, use_container_width=True)
 
