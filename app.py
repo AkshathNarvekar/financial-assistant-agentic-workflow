@@ -1520,116 +1520,16 @@ elif view_mode == "Dual Veto & Risk (Tier 1)":
 # VIEW 6: INDICATOR INGESTION & DATA LINEAGE
 # ══════════════════════════════════════════════════════════════════════════════
 elif view_mode == "MiroFish Swarm Simulation":
-    st.markdown("## MiroFish Swarm Simulation (18-Agent Parallel DAG)")
-    st.caption("Parallel 8-wave expert swarm simulation running independently of the sequential Tier 0-1-2 pipeline.")
-    st.divider()
-
-    events_yaml_path = ROOT_DIR / "data" / "events.yaml"
-    if events_yaml_path.exists():
-        try:
-            import yaml
-            _raw_ev = yaml.safe_load(events_yaml_path.read_text(encoding="utf-8"))
-            _all_presets = _raw_ev.get("events", _raw_ev) if isinstance(_raw_ev, dict) else _raw_ev
-            if isinstance(_all_presets, list) and _all_presets:
-                with st.expander(f"MiroFish Event Shock Catalogue ({len(_all_presets)} Historical & Macro Events)", expanded=True):
-                    _preset_labels = [f"{p.get('event_date', '')} | {p.get('title', p.get('id'))}" for p in _all_presets]
-                    _sel_idx = st.selectbox("Select Market Event Shock", range(len(_all_presets)), format_func=lambda i: _preset_labels[i])
-                    _ev = _all_presets[_sel_idx]
-                    ec1, ec2, ec3 = st.columns(3)
-                    ec1.metric("Event Type", str(_ev.get("event_type", "OTHER")).replace("_", " ").title())
-                    ec2.metric("Event Date", str(_ev.get("event_date", "N/A")))
-                    ec3.metric("Expected Direction", str(_ev.get("direction") or "Not specified"))
-                    if _ev.get("description"):
-                        st.caption(_ev.get("description"))
-        except Exception:
-            pass
-
-    mf_data = load_mirofish_run()
-    outputs = mf_data.get("outputs", {})
-    if not outputs:
-        st.warning("MiroFish run artifact not found at data/mirofish_run.json.")
-    else:
-        consensus = outputs.get("swarm_consensus", {})
-        scenario_data = outputs.get("mirofish_scenario", {})
-        decision = outputs.get("decision_intelligence", {})
-
-        # Top Swarm Summary Metrics
-        m1, m2, m3, m4, m5 = st.columns(5)
-        m1.metric("Swarm Direction", str(consensus.get("direction", "N/A")))
-        cal_conf = float(consensus.get("calibrated_confidence") or consensus.get("raw_confidence") or 0.0) * 100
-        m2.metric("Calibrated Confidence", f"{cal_conf:.1f}%")
-        disagree_obj = consensus.get("disagreement")
-        if isinstance(disagree_obj, dict):
-            disagree = float(disagree_obj.get("entropy") or 0.0) * 100
-        else:
-            disagree = float(disagree_obj or 0.0) * 100
-        m3.metric("Swarm Entropy (Disagreement)", f"{disagree:.1f}%")
-        m4.metric("Decision Stance", str(decision.get("market_stance") or "N/A"))
-        exp_pct = float(decision.get("suggested_exposure_pct") or 0.0)
-        m5.metric("Suggested Exposure", f"{exp_pct:.0f}%")
-
-        st.write("")
-        col_sc, col_vt = st.columns([1.2, 1])
-
-        with col_sc:
-            st.markdown("### Simulated Forward Scenarios")
-            scenarios = scenario_data.get("scenarios", [])
-            if scenarios:
-                sc_df = pd.DataFrame([
-                    {
-                        "Scenario": s.get("name", "Scenario"),
-                        "Probability (%)": round(float(s.get("probability") or 0.0) * 100, 1),
-                        "Expected Move (%)": float(s.get("expected_move_pct") or 0.0),
-                        "Horizon (Days)": int(s.get("horizon_days") or 21),
-                        "Direction": s.get("market_direction", "NEUTRAL"),
-                    }
-                    for s in scenarios
-                ])
-                fig_sc = px.bar(
-                    sc_df, x="Scenario", y="Probability (%)", color="Direction",
-                    text_auto=True,
-                    color_discrete_map={"BULLISH": "#238636", "NEUTRAL": "#58a6ff", "BEARISH": "#da3633"}
-                )
-                fig_sc.update_layout(
-                    height=280, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
-                    font=dict(color="#c9d1d9"), margin=dict(t=10, b=10, l=10, r=10)
-                )
-                st.plotly_chart(fig_sc, use_container_width=True)
-
-                for s in scenarios:
-                    with st.expander(f"{s.get('name')} — {float(s.get('probability') or 0)*100:.0f}% prob | Move: {s.get('expected_move_pct')}% ({s.get('horizon_days')}D)"):
-                        st.markdown(s.get("narrative", ""))
-                        st.caption(f"Triggers: {', '.join(s.get('triggers', []))} | Winning Sectors: {', '.join(s.get('winning_sectors', []))}")
-
-        with col_vt:
-            st.markdown("### Expert Swarm Votes")
-            votes = consensus.get("votes", [])
-            if votes:
-                v_df = pd.DataFrame([
-                    {
-                        "Agent": v.get("author", ""),
-                        "Direction": v.get("direction", ""),
-                        "Conviction": round(float(v.get("conviction") or 0.0), 2),
-                        "Weight": round(float(v.get("weight") or 1.0), 2),
-                        "Contribution": round(float(v.get("contribution") or 0.0), 3),
-                    }
-                    for v in votes
-                ])
-                st.dataframe(v_df, use_container_width=True, hide_index=True)
-
-            st.markdown("### Synthesis & Rationale")
-            if consensus.get("synthesis"):
-                st.info(consensus.get("synthesis"))
-            if consensus.get("confidence_rationale"):
-                st.caption(consensus.get("confidence_rationale"))
-
+    st.markdown("## MiroFish Swarm Simulation (Full Aarya Workbench)")
+    st.caption("Full 18-agent parallel DAG, coverage & horizon selector, scenario levels, past-event replay, and expert consensus.")
+    st.components.v1.iframe("https://financial-assistant-agentic-workflow-wrdqygljrxcsd274xsnwjc.streamlit.app/?embed=true", height=950, scrolling=True)
 
 elif view_mode == "Forensic Screening":
     st.markdown(f"## Forensic Screening & Due Diligence — {active_symbol}")
     import urllib.parse as _up
     _co_for_url = _up.quote(str(profile_data.get("basic", {}).get("company", active_symbol)))
     _sym_for_url = _up.quote(f"{active_symbol}.NS" if "." not in active_symbol else active_symbol)
-    st.link_button("Open Full Forensic Deep-Dive (Allen's 11-Agent Suite) ↗", f"http://localhost:8504/?symbol={_sym_for_url}&company={_co_for_url}", type="primary")
+    st.link_button("Open Full Forensic Deep-Dive (Allen's 11-Agent Suite) ↗", f"https://financial-assistant-agentic-workflow-tqnugvkh6kughkeb579dgv.streamlit.app/?symbol={_sym_for_url}&company={_co_for_url}", type="primary")
     st.caption("Evidence-first screening for accounting, liquidity, and governance red flags (Microcap Forensic Agent).")
     st.divider()
 
