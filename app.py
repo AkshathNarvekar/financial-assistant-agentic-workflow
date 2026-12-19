@@ -539,7 +539,7 @@ price_df = pd.DataFrame()
 data_source_mode = "Live Market (yfinance)"
 
 # 1. Fetch live data from yfinance (with Yahoo v8 JSON fallback)
-chart_period = st.sidebar.selectbox("Chart History Range", ["6mo", "1y", "2y", "5y", "max"], index=0, key="chart_history_range")
+chart_period = st.sidebar.selectbox("Regime & Price History Range", ["6mo", "1y", "2y", "5y"], index=0, key="chart_history_range")
 live_df, resolved_ticker, fetch_err = fetch_online_ohlcv(active_symbol, period=chart_period)
 if not live_df.empty and len(live_df) >= 15:
     price_df = live_df
@@ -949,8 +949,22 @@ elif view_mode == "Temporal Regime Evolution":
                 ), row=2, col=1)
 
         fig.update_layout(
-            height=560, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
-            font=dict(color="#c9d1d9"), xaxis=dict(rangeslider=dict(visible=False), gridcolor="#21262d"),
+            height=580, paper_bgcolor="#0d1117", plot_bgcolor="#161b22",
+            font=dict(color="#c9d1d9"),
+            xaxis=dict(
+                rangeslider=dict(visible=True, thickness=0.06),
+                rangeselector=dict(
+                    bgcolor="#161b22", activecolor="#1f6feb", font=dict(color="#c9d1d9"),
+                    buttons=[
+                        dict(count=1, label="1M", step="month", stepmode="backward"),
+                        dict(count=3, label="3M", step="month", stepmode="backward"),
+                        dict(count=6, label="6M", step="month", stepmode="backward"),
+                        dict(count=1, label="1Y", step="year", stepmode="backward"),
+                        dict(step="all", label="ALL"),
+                    ],
+                ),
+                gridcolor="#21262d",
+            ),
             xaxis2=dict(gridcolor="#21262d"), yaxis=dict(gridcolor="#21262d"), yaxis2=dict(showticklabels=False, showgrid=False)
         )
         st.plotly_chart(fig, use_container_width=True)
