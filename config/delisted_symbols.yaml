@@ -1,0 +1,26 @@
+# Archive stocks that Yahoo no longer has under this name (renamed, merged, demerged or delisted).
+# scripts/refresh_prices.py skips them, so a daily refresh does not ask for them again; their archive rows
+# (to 2024-02-23) are kept as they are. Run `python scripts/refresh_prices.py --recheck-delisted` now and then:
+# a symbol that returns data again is reported so it can be taken off this list.
+# Filled from the refresh's own failure list (data/.../_manifest.json "failures"), 2026-12-04.
+symbols:
+  AEGISCHEM.NS: no Yahoo data since 2024
+  CENTURYTEX.NS: no Yahoo data since 2024
+  GLS.NS: no Yahoo data since 2024
+  GMRINFRA.NS: no Yahoo data since 2024
+  GUJGASLTD.NS: no Yahoo data since 2024
+  IBULHSGFIN.NS: no Yahoo data since 2024
+  IDFC.NS: no Yahoo data since 2024
+  INFIBEAM.NS: no Yahoo data since 2024
+  ISEC.NS: no Yahoo data since 2024
+  L&TFH.NS: no Yahoo data since 2024
+  LAXMIMACH.NS: no Yahoo data since 2024
+  LTIM.NS: no Yahoo data since 2024
+  MCDOWELL-N.NS: no Yahoo data since 2024
+  PEL.NS: no Yahoo data since 2024
+  SUVENPHAR.NS: no Yahoo data since 2024
+  SWANENERGY.NS: no Yahoo data since 2024
+  TATAMOTORS.NS: demerged; the new listing (TMPV) is fetched under its own name
+  TATAMTRDVR.NS: no Yahoo data since 2024
+  TV18BRDCST.NS: no Yahoo data since 2024
+  ZOMATO.NS: renamed; the new listing (ETERNAL) is fetched under its own name

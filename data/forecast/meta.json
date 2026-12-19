@@ -1,0 +1,986 @@
+{
+  "as_of": "2026-12-04",
+  "built_at": "2026-12-04T10:31:23Z",
+  "horizon": 63,
+  "sector_max_session": 21,
+  "ordinary_day_factor": 0.8854643313713525,
+  "overnight_shift": 0.0,
+  "params": {
+    "n_paths": 1000,
+    "ewma_lambda": 0.94,
+    "phi": 0.97,
+    "lr_window": 1000,
+    "drift_shrink": 0.5,
+    "min_history": 250,
+    "beta_window": 252,
+    "beta_shrink": 0.67,
+    "resid_window": 500,
+    "index_block": 1,
+    "resid_block": 1,
+    "stoch_vol": false
+  },
+  "n_subjects": 262,
+  "n_events": 14,
+  "replay_hit_rates": {
+    "index": {
+      "5": {
+        "n": 14,
+        "inside_50": 0.429,
+        "inside_90": 0.929,
+        "events": 14
+      },
+      "21": {
+        "n": 14,
+        "inside_50": 0.714,
+        "inside_90": 0.929,
+        "events": 14
+      },
+      "63": {
+        "n": 13,
+        "inside_50": 0.538,
+        "inside_90": 1.0,
+        "events": 13
+      }
+    },
+    "sector": {
+      "5": {
+        "n": 154,
+        "inside_50": 0.526,
+        "inside_90": 0.955,
+        "events": 14
+      },
+      "21": {
+        "n": 154,
+        "inside_50": 0.526,
+        "inside_90": 0.903,
+        "events": 14
+      },
+      "63": {
+        "n": 143,
+        "inside_50": 0.413,
+        "inside_90": 0.839,
+        "events": 13
+      }
+    },
+    "stock": {
+      "5": {
+        "n": 693,
+        "inside_50": 0.511,
+        "inside_90": 0.905,
+        "events": 14
+      },
+      "21": {
+        "n": 693,
+        "inside_50": 0.528,
+        "inside_90": 0.937,
+        "events": 14
+      },
+      "63": {
+        "n": 643,
+        "inside_50": 0.557,
+        "inside_90": 0.939,
+        "events": 13
+      }
+    }
+  },
+  "validation": {
+    "event_effect": {
+      "verdict": {
+        "per_period": {
+          "2019-2022": false,
+          "2023-now": false
+        },
+        "supported": false,
+        "text": "No evidence of event-specific skill: the pre-registered rule is not met in every period."
+      },
+      "5": {
+        "2019-2022": {
+          "situations": 922,
+          "non_overlapping": 235,
+          "ic_event": 0.017,
+          "ic_base": 0.0182,
+          "ic_momentum": 0.0275,
+          "d_ic_mean": 0.0002,
+          "d_ic_t_naive": 0.05,
+          "d_ic_t_non_overlapping": 0.05,
+          "p_non_overlapping": 0.9571,
+          "d_spread_mean_pct": 0.016,
+          "spread_event_pct": 0.086
+        },
+        "2023-now": {
+          "situations": 719,
+          "non_overlapping": 180,
+          "ic_event": 0.0086,
+          "ic_base": 0.0036,
+          "ic_momentum": 0.0393,
+          "d_ic_mean": 0.0049,
+          "d_ic_t_naive": 1.55,
+          "d_ic_t_non_overlapping": 1.3,
+          "p_non_overlapping": 0.1945,
+          "d_spread_mean_pct": -0.141,
+          "spread_event_pct": 0.169
+        },
+        "all": {
+          "situations": 1641,
+          "non_overlapping": 414,
+          "ic_event": 0.0133,
+          "ic_base": 0.0118,
+          "ic_momentum": 0.0327,
+          "d_ic_mean": 0.0023,
+          "d_ic_t_naive": 0.93,
+          "d_ic_t_non_overlapping": 0.81,
+          "p_non_overlapping": 0.4192,
+          "d_spread_mean_pct": -0.054,
+          "spread_event_pct": 0.122
+        }
+      },
+      "21": {
+        "2019-2022": {
+          "situations": 922,
+          "non_overlapping": 58,
+          "ic_event": 0.0359,
+          "ic_base": 0.0358,
+          "ic_momentum": 0.0475,
+          "d_ic_mean": -0.0033,
+          "d_ic_t_naive": -1.18,
+          "d_ic_t_non_overlapping": -0.56,
+          "p_non_overlapping": 0.5737,
+          "d_spread_mean_pct": -0.213,
+          "spread_event_pct": 0.432
+        },
+        "2023-now": {
+          "situations": 704,
+          "non_overlapping": 44,
+          "ic_event": 0.0222,
+          "ic_base": 0.0147,
+          "ic_momentum": 0.0689,
+          "d_ic_mean": 0.0075,
+          "d_ic_t_naive": 2.55,
+          "d_ic_t_non_overlapping": 1.49,
+          "p_non_overlapping": 0.1351,
+          "d_spread_mean_pct": -0.283,
+          "spread_event_pct": 1.016
+        },
+        "all": {
+          "situations": 1626,
+          "non_overlapping": 101,
+          "ic_event": 0.03,
+          "ic_base": 0.0265,
+          "ic_momentum": 0.0568,
+          "d_ic_mean": 0.0015,
+          "d_ic_t_naive": 0.72,
+          "d_ic_t_non_overlapping": -0.2,
+          "p_non_overlapping": 0.8415,
+          "d_spread_mean_pct": -0.244,
+          "spread_event_pct": 0.685
+        }
+      },
+      "63": {
+        "2019-2022": {
+          "situations": 913,
+          "non_overlapping": 20,
+          "ic_event": 0.0379,
+          "ic_base": 0.0295,
+          "ic_momentum": 0.0678,
+          "d_ic_mean": 0.0028,
+          "d_ic_t_naive": 1.54,
+          "d_ic_t_non_overlapping": -0.3,
+          "p_non_overlapping": 0.7674,
+          "d_spread_mean_pct": -0.357,
+          "spread_event_pct": -0.247
+        },
+        "2023-now": {
+          "situations": 673,
+          "non_overlapping": 15,
+          "ic_event": 0.0351,
+          "ic_base": 0.0194,
+          "ic_momentum": 0.1011,
+          "d_ic_mean": 0.0157,
+          "d_ic_t_naive": 5.29,
+          "d_ic_t_non_overlapping": 1.32,
+          "p_non_overlapping": 0.187,
+          "d_spread_mean_pct": 0.82,
+          "spread_event_pct": 3.562
+        },
+        "all": {
+          "situations": 1586,
+          "non_overlapping": 34,
+          "ic_event": 0.0367,
+          "ic_base": 0.0251,
+          "ic_momentum": 0.0819,
+          "d_ic_mean": 0.0085,
+          "d_ic_t_naive": 5.1,
+          "d_ic_t_non_overlapping": -0.08,
+          "p_non_overlapping": 0.9369,
+          "d_spread_mean_pct": 0.16,
+          "spread_event_pct": 1.369
+        }
+      },
+      "families_21": {
+        "tested": 39,
+        "significant_uncorrected": 1,
+        "significant_holm": 0
+      }
+    },
+    "calibration": {
+      "1": {
+        "stock": {
+          "n": 4280,
+          "coverage_50": 0.47,
+          "coverage_90": 0.843,
+          "below_p05": 0.092,
+          "above_p95": 0.065,
+          "pit_ks": 0.044,
+          "pinball": 0.6429,
+          "skill_vs_normal": 0.0004,
+          "skill_vs_history": 0.0075,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 891,
+          "coverage_50": 0.536,
+          "coverage_90": 0.829,
+          "below_p05": 0.102,
+          "above_p95": 0.068,
+          "pit_ks": 0.055,
+          "pinball": 0.3737,
+          "skill_vs_normal": 0.0028,
+          "skill_vs_history": 0.0239,
+          "coverage_50_ok": true,
+          "coverage_90_ok": false,
+          "skill_ok": true,
+          "pass": false
+        }
+      },
+      "5": {
+        "stock": {
+          "n": 4280,
+          "coverage_50": 0.507,
+          "coverage_90": 0.874,
+          "below_p05": 0.06,
+          "above_p95": 0.066,
+          "pit_ks": 0.018,
+          "pinball": 1.3877,
+          "skill_vs_normal": 0.0004,
+          "skill_vs_history": 0.0059,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 891,
+          "coverage_50": 0.498,
+          "coverage_90": 0.852,
+          "below_p05": 0.084,
+          "above_p95": 0.064,
+          "pit_ks": 0.049,
+          "pinball": 0.8378,
+          "skill_vs_normal": 0.0116,
+          "skill_vs_history": 0.018,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        }
+      },
+      "21": {
+        "stock": {
+          "n": 4218,
+          "coverage_50": 0.516,
+          "coverage_90": 0.89,
+          "below_p05": 0.05,
+          "above_p95": 0.06,
+          "pit_ks": 0.033,
+          "pinball": 2.9944,
+          "skill_vs_normal": 0.0027,
+          "skill_vs_history": 0.0113,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 880,
+          "coverage_50": 0.426,
+          "coverage_90": 0.816,
+          "below_p05": 0.077,
+          "above_p95": 0.107,
+          "pit_ks": 0.119,
+          "pinball": 2.0509,
+          "skill_vs_normal": 0.0272,
+          "skill_vs_history": -0.0044,
+          "coverage_50_ok": false,
+          "coverage_90_ok": false,
+          "skill_ok": false,
+          "pass": false
+        }
+      },
+      "63": {
+        "stock": {
+          "n": 4092,
+          "coverage_50": 0.496,
+          "coverage_90": 0.873,
+          "below_p05": 0.053,
+          "above_p95": 0.074,
+          "pit_ks": 0.054,
+          "pinball": 6.0529,
+          "skill_vs_normal": 0.001,
+          "skill_vs_history": 0.0306,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 858,
+          "coverage_50": 0.366,
+          "coverage_90": 0.767,
+          "below_p05": 0.071,
+          "above_p95": 0.162,
+          "pit_ks": 0.195,
+          "pinball": 4.4425,
+          "skill_vs_normal": 0.0546,
+          "skill_vs_history": -0.0157,
+          "coverage_50_ok": false,
+          "coverage_90_ok": false,
+          "skill_ok": false,
+          "pass": false
+        }
+      }
+    },
+    "calibration_meta": {
+      "n_dates": 81,
+      "n_stocks": 66,
+      "n_sectors": 11
+    },
+    "index_calibration": {
+      "1": {
+        "n": 389,
+        "coverage_50": 0.509,
+        "coverage_90": 0.892,
+        "below_p05": 0.059,
+        "above_p95": 0.049,
+        "median_above": 0.473,
+        "sign_hit": 0.602,
+        "always_up_hit": 0.553,
+        "pit_ks": 0.046,
+        "pit_mean": 0.482,
+        "pinball": 0.2259,
+        "skill_vs_normal": 0.056,
+        "skill_vs_history": 0.0655,
+        "event_widening_gain": 0.0013
+      },
+      "5": {
+        "n": 388,
+        "coverage_50": 0.513,
+        "coverage_90": 0.881,
+        "below_p05": 0.062,
+        "above_p95": 0.057,
+        "median_above": 0.5,
+        "sign_hit": 0.541,
+        "always_up_hit": 0.549,
+        "pit_ks": 0.019,
+        "pit_mean": 0.5,
+        "pinball": 0.5429,
+        "skill_vs_normal": 0.0331,
+        "skill_vs_history": 0.038,
+        "event_widening_gain": 0.0024
+      },
+      "21": {
+        "n": 385,
+        "coverage_50": 0.54,
+        "coverage_90": 0.909,
+        "below_p05": 0.044,
+        "above_p95": 0.047,
+        "median_above": 0.543,
+        "sign_hit": 0.59,
+        "always_up_hit": 0.6,
+        "pit_ks": 0.067,
+        "pit_mean": 0.523,
+        "pinball": 1.1345,
+        "skill_vs_normal": 0.0394,
+        "skill_vs_history": 0.0263,
+        "event_widening_gain": 0.0023
+      },
+      "63": {
+        "n": 376,
+        "coverage_50": 0.489,
+        "coverage_90": 0.91,
+        "below_p05": 0.056,
+        "above_p95": 0.035,
+        "median_above": 0.574,
+        "sign_hit": 0.652,
+        "always_up_hit": 0.652,
+        "pit_ks": 0.102,
+        "pit_mean": 0.535,
+        "pinball": 2.1838,
+        "skill_vs_normal": 0.0523,
+        "skill_vs_history": 0.0704,
+        "event_widening_gain": -0.0005
+      }
+    },
+    "index_by_period": {
+      "all dates": {
+        "1": {
+          "coverage_50": 0.509,
+          "coverage_90": 0.892
+        },
+        "5": {
+          "coverage_50": 0.513,
+          "coverage_90": 0.881
+        },
+        "21": {
+          "coverage_50": 0.54,
+          "coverage_90": 0.909
+        },
+        "63": {
+          "coverage_50": 0.489,
+          "coverage_90": 0.91
+        }
+      },
+      "2019-2022": {
+        "1": {
+          "coverage_50": 0.545,
+          "coverage_90": 0.914
+        },
+        "5": {
+          "coverage_50": 0.505,
+          "coverage_90": 0.874
+        },
+        "21": {
+          "coverage_50": 0.475,
+          "coverage_90": 0.919
+        },
+        "63": {
+          "coverage_50": 0.424,
+          "coverage_90": 0.864
+        }
+      },
+      "2023-now": {
+        "1": {
+          "coverage_50": 0.471,
+          "coverage_90": 0.869
+        },
+        "5": {
+          "coverage_50": 0.521,
+          "coverage_90": 0.889
+        },
+        "21": {
+          "coverage_50": 0.61,
+          "coverage_90": 0.898
+        },
+        "63": {
+          "coverage_50": 0.562,
+          "coverage_90": 0.961
+        }
+      }
+    },
+    "index_n_dates": 389,
+    "baselines": {
+      "periods": {
+        "all": {
+          "1": {
+            "ewma_normal": {
+              "skill": 0.0359,
+              "dm_stat": 1.724,
+              "dm_p_fan_better": 0.0424
+            },
+            "garch": {
+              "skill": 0.0316,
+              "dm_stat": 1.486,
+              "dm_p_fan_better": 0.0686
+            },
+            "har": {
+              "skill": 0.0411,
+              "dm_stat": 1.895,
+              "dm_p_fan_better": 0.0291
+            },
+            "india_vix": {
+              "skill": 0.0327,
+              "dm_stat": 1.584,
+              "dm_p_fan_better": 0.0566
+            },
+            "normal63": {
+              "skill": 0.0504,
+              "dm_stat": 2.504,
+              "dm_p_fan_better": 0.0061
+            },
+            "drift_rw": {
+              "skill": 0.0506,
+              "dm_stat": 2.548,
+              "dm_p_fan_better": 0.0054
+            },
+            "history1000": {
+              "skill": 0.0517,
+              "dm_stat": 2.247,
+              "dm_p_fan_better": 0.0123
+            }
+          },
+          "5": {
+            "ewma_normal": {
+              "skill": 0.0163,
+              "dm_stat": 1.745,
+              "dm_p_fan_better": 0.0405
+            },
+            "garch": {
+              "skill": 0.0089,
+              "dm_stat": 0.894,
+              "dm_p_fan_better": 0.1857
+            },
+            "har": {
+              "skill": 0.0223,
+              "dm_stat": 2.006,
+              "dm_p_fan_better": 0.0224
+            },
+            "india_vix": {
+              "skill": 0.0087,
+              "dm_stat": 0.809,
+              "dm_p_fan_better": 0.2093
+            },
+            "normal63": {
+              "skill": 0.0291,
+              "dm_stat": 2.647,
+              "dm_p_fan_better": 0.0041
+            },
+            "drift_rw": {
+              "skill": 0.0273,
+              "dm_stat": 2.62,
+              "dm_p_fan_better": 0.0044
+            },
+            "history1000": {
+              "skill": 0.0286,
+              "dm_stat": 1.975,
+              "dm_p_fan_better": 0.0241
+            }
+          },
+          "21": {
+            "ewma_normal": {
+              "skill": 0.0271,
+              "dm_stat": 1.942,
+              "dm_p_fan_better": 0.0261
+            },
+            "garch": {
+              "skill": 0.0229,
+              "dm_stat": 1.809,
+              "dm_p_fan_better": 0.0352
+            },
+            "har": {
+              "skill": 0.0318,
+              "dm_stat": 2.441,
+              "dm_p_fan_better": 0.0073
+            },
+            "india_vix": {
+              "skill": 0.0204,
+              "dm_stat": 1.678,
+              "dm_p_fan_better": 0.0467
+            },
+            "normal63": {
+              "skill": 0.0365,
+              "dm_stat": 2.511,
+              "dm_p_fan_better": 0.006
+            },
+            "drift_rw": {
+              "skill": 0.0249,
+              "dm_stat": 2.188,
+              "dm_p_fan_better": 0.0143
+            },
+            "history1000": {
+              "skill": 0.0212,
+              "dm_stat": 1.03,
+              "dm_p_fan_better": 0.1516
+            }
+          },
+          "63": {
+            "ewma_normal": {
+              "skill": 0.0518,
+              "dm_stat": 1.441,
+              "dm_p_fan_better": 0.0748
+            },
+            "garch": {
+              "skill": 0.0442,
+              "dm_stat": 1.398,
+              "dm_p_fan_better": 0.0811
+            },
+            "har": {
+              "skill": 0.0478,
+              "dm_stat": 1.6,
+              "dm_p_fan_better": 0.0548
+            },
+            "india_vix": {
+              "skill": 0.0399,
+              "dm_stat": 1.241,
+              "dm_p_fan_better": 0.1073
+            },
+            "normal63": {
+              "skill": 0.0519,
+              "dm_stat": 1.463,
+              "dm_p_fan_better": 0.0717
+            },
+            "drift_rw": {
+              "skill": 0.0231,
+              "dm_stat": 0.824,
+              "dm_p_fan_better": 0.2049
+            },
+            "history1000": {
+              "skill": 0.0435,
+              "dm_stat": 1.198,
+              "dm_p_fan_better": 0.1155
+            }
+          }
+        },
+        "before_2023": {
+          "1": {
+            "ewma_normal": {
+              "skill": 0.058,
+              "dm_stat": 1.911,
+              "dm_p_fan_better": 0.028
+            },
+            "garch": {
+              "skill": 0.0513,
+              "dm_stat": 1.633,
+              "dm_p_fan_better": 0.0512
+            },
+            "har": {
+              "skill": 0.0599,
+              "dm_stat": 1.859,
+              "dm_p_fan_better": 0.0315
+            },
+            "india_vix": {
+              "skill": 0.055,
+              "dm_stat": 1.835,
+              "dm_p_fan_better": 0.0333
+            },
+            "normal63": {
+              "skill": 0.0777,
+              "dm_stat": 2.699,
+              "dm_p_fan_better": 0.0035
+            },
+            "drift_rw": {
+              "skill": 0.0753,
+              "dm_stat": 2.632,
+              "dm_p_fan_better": 0.0042
+            },
+            "history1000": {
+              "skill": 0.0695,
+              "dm_stat": 1.999,
+              "dm_p_fan_better": 0.0228
+            }
+          },
+          "5": {
+            "ewma_normal": {
+              "skill": 0.0197,
+              "dm_stat": 1.504,
+              "dm_p_fan_better": 0.0662
+            },
+            "garch": {
+              "skill": 0.0105,
+              "dm_stat": 0.743,
+              "dm_p_fan_better": 0.2288
+            },
+            "har": {
+              "skill": 0.0298,
+              "dm_stat": 1.894,
+              "dm_p_fan_better": 0.0291
+            },
+            "india_vix": {
+              "skill": 0.0109,
+              "dm_stat": 0.705,
+              "dm_p_fan_better": 0.2405
+            },
+            "normal63": {
+              "skill": 0.0372,
+              "dm_stat": 2.311,
+              "dm_p_fan_better": 0.0104
+            },
+            "drift_rw": {
+              "skill": 0.0334,
+              "dm_stat": 2.117,
+              "dm_p_fan_better": 0.0171
+            },
+            "history1000": {
+              "skill": 0.0321,
+              "dm_stat": 1.448,
+              "dm_p_fan_better": 0.0738
+            }
+          },
+          "21": {
+            "ewma_normal": {
+              "skill": 0.0278,
+              "dm_stat": 1.87,
+              "dm_p_fan_better": 0.0308
+            },
+            "garch": {
+              "skill": 0.0196,
+              "dm_stat": 1.422,
+              "dm_p_fan_better": 0.0775
+            },
+            "har": {
+              "skill": 0.0254,
+              "dm_stat": 1.677,
+              "dm_p_fan_better": 0.0468
+            },
+            "india_vix": {
+              "skill": 0.0169,
+              "dm_stat": 1.331,
+              "dm_p_fan_better": 0.0916
+            },
+            "normal63": {
+              "skill": 0.0357,
+              "dm_stat": 2.324,
+              "dm_p_fan_better": 0.0101
+            },
+            "drift_rw": {
+              "skill": 0.0172,
+              "dm_stat": 1.169,
+              "dm_p_fan_better": 0.1213
+            },
+            "history1000": {
+              "skill": 0.0103,
+              "dm_stat": 0.345,
+              "dm_p_fan_better": 0.3651
+            }
+          },
+          "63": {
+            "ewma_normal": {
+              "skill": 0.0312,
+              "dm_stat": 0.934,
+              "dm_p_fan_better": 0.1751
+            },
+            "garch": {
+              "skill": 0.0326,
+              "dm_stat": 1.065,
+              "dm_p_fan_better": 0.1434
+            },
+            "har": {
+              "skill": 0.0359,
+              "dm_stat": 1.245,
+              "dm_p_fan_better": 0.1065
+            },
+            "india_vix": {
+              "skill": 0.0235,
+              "dm_stat": 0.809,
+              "dm_p_fan_better": 0.2092
+            },
+            "normal63": {
+              "skill": 0.0278,
+              "dm_stat": 0.833,
+              "dm_p_fan_better": 0.2024
+            },
+            "drift_rw": {
+              "skill": 0.0174,
+              "dm_stat": 0.606,
+              "dm_p_fan_better": 0.2723
+            },
+            "history1000": {
+              "skill": 0.0477,
+              "dm_stat": 1.061,
+              "dm_p_fan_better": 0.1443
+            }
+          }
+        },
+        "2023_onward": {
+          "1": {
+            "ewma_normal": {
+              "skill": 0.0022,
+              "dm_stat": 0.091,
+              "dm_p_fan_better": 0.4636
+            },
+            "garch": {
+              "skill": 0.002,
+              "dm_stat": 0.082,
+              "dm_p_fan_better": 0.4674
+            },
+            "har": {
+              "skill": 0.0129,
+              "dm_stat": 0.53,
+              "dm_p_fan_better": 0.298
+            },
+            "india_vix": {
+              "skill": -0.0012,
+              "dm_stat": -0.046,
+              "dm_p_fan_better": 0.5185
+            },
+            "normal63": {
+              "skill": 0.0082,
+              "dm_stat": 0.333,
+              "dm_p_fan_better": 0.3697
+            },
+            "drift_rw": {
+              "skill": 0.0128,
+              "dm_stat": 0.531,
+              "dm_p_fan_better": 0.2976
+            },
+            "history1000": {
+              "skill": 0.0249,
+              "dm_stat": 1.045,
+              "dm_p_fan_better": 0.148
+            }
+          },
+          "5": {
+            "ewma_normal": {
+              "skill": 0.0111,
+              "dm_stat": 0.888,
+              "dm_p_fan_better": 0.1873
+            },
+            "garch": {
+              "skill": 0.0066,
+              "dm_stat": 0.498,
+              "dm_p_fan_better": 0.3092
+            },
+            "har": {
+              "skill": 0.0109,
+              "dm_stat": 0.751,
+              "dm_p_fan_better": 0.2263
+            },
+            "india_vix": {
+              "skill": 0.0053,
+              "dm_stat": 0.397,
+              "dm_p_fan_better": 0.3455
+            },
+            "normal63": {
+              "skill": 0.0167,
+              "dm_stat": 1.308,
+              "dm_p_fan_better": 0.0954
+            },
+            "drift_rw": {
+              "skill": 0.0179,
+              "dm_stat": 1.713,
+              "dm_p_fan_better": 0.0434
+            },
+            "history1000": {
+              "skill": 0.0234,
+              "dm_stat": 1.642,
+              "dm_p_fan_better": 0.0503
+            }
+          },
+          "21": {
+            "ewma_normal": {
+              "skill": 0.0259,
+              "dm_stat": 0.95,
+              "dm_p_fan_better": 0.171
+            },
+            "garch": {
+              "skill": 0.0282,
+              "dm_stat": 1.158,
+              "dm_p_fan_better": 0.1235
+            },
+            "har": {
+              "skill": 0.0419,
+              "dm_stat": 1.781,
+              "dm_p_fan_better": 0.0375
+            },
+            "india_vix": {
+              "skill": 0.026,
+              "dm_stat": 1.076,
+              "dm_p_fan_better": 0.141
+            },
+            "normal63": {
+              "skill": 0.0379,
+              "dm_stat": 1.324,
+              "dm_p_fan_better": 0.0928
+            },
+            "drift_rw": {
+              "skill": 0.0371,
+              "dm_stat": 2.086,
+              "dm_p_fan_better": 0.0185
+            },
+            "history1000": {
+              "skill": 0.0384,
+              "dm_stat": 1.606,
+              "dm_p_fan_better": 0.0542
+            }
+          },
+          "63": {
+            "ewma_normal": {
+              "skill": 0.0909,
+              "dm_stat": 1.117,
+              "dm_p_fan_better": 0.132
+            },
+            "garch": {
+              "skill": 0.0666,
+              "dm_stat": 0.94,
+              "dm_p_fan_better": 0.1737
+            },
+            "har": {
+              "skill": 0.0708,
+              "dm_stat": 1.051,
+              "dm_p_fan_better": 0.1466
+            },
+            "india_vix": {
+              "skill": 0.0715,
+              "dm_stat": 0.956,
+              "dm_p_fan_better": 0.1695
+            },
+            "normal63": {
+              "skill": 0.0972,
+              "dm_stat": 1.232,
+              "dm_p_fan_better": 0.109
+            },
+            "drift_rw": {
+              "skill": 0.0343,
+              "dm_stat": 0.558,
+              "dm_p_fan_better": 0.2883
+            },
+            "history1000": {
+              "skill": 0.0348,
+              "dm_stat": 0.586,
+              "dm_p_fan_better": 0.279
+            }
+          }
+        }
+      },
+      "verdict": {
+        "1": {
+          "ewma_normal": "does not beat",
+          "garch": "does not beat",
+          "har": "does not beat",
+          "india_vix": "does not beat",
+          "normal63": "does not beat",
+          "drift_rw": "does not beat",
+          "history1000": "does not beat"
+        },
+        "5": {
+          "ewma_normal": "does not beat",
+          "garch": "does not beat",
+          "har": "does not beat",
+          "india_vix": "does not beat",
+          "normal63": "does not beat",
+          "drift_rw": "beats",
+          "history1000": "does not beat"
+        },
+        "21": {
+          "ewma_normal": "does not beat",
+          "garch": "does not beat",
+          "har": "beats",
+          "india_vix": "does not beat",
+          "normal63": "does not beat",
+          "drift_rw": "does not beat",
+          "history1000": "does not beat"
+        },
+        "63": {
+          "ewma_normal": "does not beat",
+          "garch": "does not beat",
+          "har": "does not beat",
+          "india_vix": "does not beat",
+          "normal63": "does not beat",
+          "drift_rw": "does not beat",
+          "history1000": "does not beat"
+        }
+      }
+    },
+    "event_day_ratio": 1.136,
+    "sweep": {
+      "index_adopt": false,
+      "members_adopt": false
+    }
+  },
+  "sources": [
+    "FMP economic calendar (event times, forecasts, previous values)",
+    "NSE price history (local archive, to the as-of date)",
+    "Hand-kept list of upcoming events (investing.com, 13 Nov 2026)"
+  ]
+}

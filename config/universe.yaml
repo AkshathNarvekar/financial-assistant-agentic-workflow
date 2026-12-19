@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Trading universe and sector map.
+# Symbols are bare NSE symbols; providers append their own suffix
+# (FMP uses ".NS", NSE uses none).
+# ---------------------------------------------------------------------------
+
+benchmark: "^NSEI"          # NIFTY 50
+volatility_index: "^INDIAVIX"
+
+index_symbols:
+  NIFTY_50: "^NSEI"
+  NIFTY_BANK: "^NSEBANK"
+  NIFTY_IT: "^CNXIT"
+  NIFTY_AUTO: "^CNXAUTO"
+  NIFTY_PHARMA: "^CNXPHARMA"
+  NIFTY_FMCG: "^CNXFMCG"
+  NIFTY_METAL: "^CNXMETAL"
+  NIFTY_REALTY: "^CNXREALTY"
+  NIFTY_ENERGY: "^CNXENERGY"
+
+sectors:
+  BANKING:
+    index: NIFTY_BANK
+    constituents: [HDFCBANK, ICICIBANK, SBIN, KOTAKBANK, AXISBANK, INDUSINDBK, BANKBARODA, PNB]
+  IT:
+    index: NIFTY_IT
+    constituents: [TCS, INFY, HCLTECH, WIPRO, TECHM, LTIM, PERSISTENT]
+  AUTO:
+    index: NIFTY_AUTO
+    constituents: [MARUTI, M&M, TATAMOTORS, BAJAJ-AUTO, EICHERMOT, HEROMOTOCO, TVSMOTOR]
+  PHARMA:
+    index: NIFTY_PHARMA
+    constituents: [SUNPHARMA, DRREDDY, CIPLA, DIVISLAB, LUPIN, AUROPHARMA]
+  FMCG:
+    index: NIFTY_FMCG
+    constituents: [HINDUNILVR, ITC, NESTLEIND, BRITANNIA, DABUR, GODREJCP]
+  METAL:
+    index: NIFTY_METAL
+    constituents: [TATASTEEL, JSWSTEEL, HINDALCO, VEDL, JINDALSTEL, SAIL]
+  ENERGY:
+    index: NIFTY_ENERGY
+    constituents: [RELIANCE, ONGC, NTPC, POWERGRID, BPCL, IOC, COALINDIA]
+  CAPITAL_GOODS:
+    index: NIFTY_50
+    constituents: [LT, SIEMENS, ABB, BHEL, CUMMINSIND, THERMAX]
+  REALTY:
+    index: NIFTY_REALTY
+    constituents: [DLF, GODREJPROP, OBEROIRLTY, PRESTIGE, PHOENIXLTD]
+  FINANCIAL_SERVICES:
+    index: NIFTY_50
+    constituents: [BAJFINANCE, BAJAJFINSV, HDFCLIFE, SBILIFE, ICICIGI, CHOLAFIN]
+
+macro_series:
+  repo_rate:   { source: rbi,   series_id: RBI_POLICY_REPO,  unit: percent, freq: irregular }
+  cpi_yoy:     { source: mospi, series_id: CPI_COMBINED_YOY, unit: percent, freq: monthly }
+  gdp_yoy:     { source: mospi, series_id: GDP_CONST_YOY,    unit: percent, freq: quarterly }
+  usdinr:      { source: fmp,   series_id: USDINR,           unit: rate,    freq: daily }
+  gsec_10y:    { source: rbi,   series_id: GSEC_10Y_YIELD,   unit: percent, freq: daily }
+  crude_brent: { source: fmp,   series_id: BZUSD,            unit: usd,     freq: daily }

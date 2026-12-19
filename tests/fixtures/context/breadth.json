@@ -1,0 +1,32 @@
+{
+ "schema_version": "1.0",
+ "slice": "breadth",
+ "status": "SAMPLE",
+ "source": {
+  "kind": "fixture",
+  "name": "sample_breadth",
+  "version": "0.1"
+ },
+ "quality": "SYNTHETIC",
+ "as_of": "2026-10-09",
+ "fetched_at": "2026-10-09T10:00:00Z",
+ "summary": "Sample breadth reading: about half of Nifty 50 stocks above their 200-day average.",
+ "tags": [
+  "breadth"
+ ],
+ "scores": {
+  "share_above_200dma": 0.52,
+  "advance_decline_ratio": 1.05
+ },
+ "payload": {
+  "note": "invented"
+ },
+ "warnings": [
+  "Sample values for layout testing; not real readings."
+ ],
+ "limitations": [
+  "Fixture data. Descriptive context only."
+ ],
+ "max_age_days": 7,
+ "_fixture": true
+}

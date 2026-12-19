@@ -1,0 +1,172 @@
+# ---------------------------------------------------------------------------
+# Per-agent runtime configuration.
+#
+# kind: deterministic | reasoning
+#   deterministic -> pure computation, no LLM call, byte-reproducible
+#   reasoning     -> Gemini-backed, returns schema-validated structured output
+#
+# weight: influence in the Swarm Consensus Agent's weighted vote (Layer 3).
+#         Weights are *priors*; backtest/calibration.py re-fits them from
+#         realised outcomes. See docs/validation.md.
+# ---------------------------------------------------------------------------
+
+defaults:
+  timeout_seconds: 60
+  max_retries: 1
+  retry_backoff_seconds: 2.0
+  temperature: 0.2
+  fail_policy: degrade        # degrade | fail_run
+
+agents:
+  market_data:
+    kind: deterministic
+    timeout_seconds: 120
+    fail_policy: fail_run     # no prices, no run
+    params:
+      lookback_days: 750
+      indices: [NIFTY 50, NIFTY BANK, NIFTY IT, NIFTY AUTO, NIFTY PHARMA, NIFTY FMCG, NIFTY METAL, NIFTY REALTY, NIFTY ENERGY, INDIA VIX]
+
+  corporate_events:
+    kind: deterministic
+    timeout_seconds: 25
+    max_retries: 0
+    params:
+      forward_window_days: 45
+      backward_window_days: 90
+      event_types: [earnings, dividend, split, buyback]
+
+  macro_data:
+    kind: deterministic
+    timeout_seconds: 25
+    max_retries: 0
+    params:
+      series: [repo_rate, cpi_yoy, gdp_yoy, usdinr, gsec_10y, crude_brent]
+      lookback_months: 60
+
+  news_sentiment:
+    kind: reasoning            # sentiment scoring genuinely needs a model
+    temperature: 0.1
+    params:
+      max_articles: 60
+      lookback_hours: 72
+      batch_size: 10
+
+  technical_analysis:
+    kind: deterministic
+    params:
+      rsi_period: 14
+      ema_fast: 12
+      ema_slow: 26
+      ema_trend: 200
+      macd_signal: 9
+      adx_period: 14
+      atr_period: 14
+
+  market_breadth:
+    kind: deterministic
+    params:
+      new_high_low_window: 52   # weeks
+      ad_smoothing: 10
+
+  sector_rotation:
+    kind: deterministic
+    params:
+      rs_lookbacks: [21, 63, 126]
+      leadership_top_n: 3
+
+  feature_engineering:
+    kind: deterministic
+    params:
+      winsorize_pct: 0.01
+      zscore_window: 252
+      emit_parquet: true
+
+  market_regime:
+    kind: reasoning
+    temperature: 0.15
+    params:
+      regimes: [BULL_TRENDING, BEAR_TRENDING, SIDEWAYS, HIGH_VOLATILITY, RECOVERY, DISTRIBUTION]
+      # deterministic rule-based regime is computed first and passed as a prior
+      use_rule_prior: true
+
+  risk_assessment:
+    kind: deterministic         # VaR/vol/drawdown are math, not opinion
+    params:
+      var_confidence: [0.95, 0.99]
+      var_method: historical
+      drawdown_window_days: 252
+      liquidity_adv_days: 20
+
+  market_cycle:
+    kind: deterministic
+    fail_policy: degrade
+    timeout_seconds: 20
+    max_retries: 0
+
+  event_analogue:
+    kind: deterministic
+    fail_policy: degrade
+    params: {horizons: [1, 5, 21, 63], min_analogues: 3}
+
+  event_impact:
+    kind: deterministic
+    fail_policy: degrade
+    timeout_seconds: 180
+    max_retries: 0
+    params: {horizons: [1, 5, 21]}
+
+  mirofish_scenario:
+    kind: reasoning
+    temperature: 0.55           # deliberately higher - we want divergence
+    params:
+      num_scenarios: 4
+      horizon_days: [5, 21, 63]
+      require_probability_sum_to_one: true
+
+  swarm_consensus:
+    kind: reasoning
+    temperature: 0.1
+    params:
+      aggregation: weighted_vote      # weighted_vote | bayesian | borda
+      disagreement_metric: entropy
+      min_experts_required: 3
+      expert_weights:
+        economist: 1.0
+        quant_trader: 1.2
+        fundamental_analyst: 0.9
+        institutional_behavior: 1.1
+
+  economist:
+    kind: reasoning
+    temperature: 0.3
+    params: { persona: economist, horizon: medium }
+
+  quant_trader:
+    kind: reasoning
+    temperature: 0.25
+    params: { persona: quant_trader, horizon: short }
+
+  fundamental_analyst:
+    kind: reasoning
+    temperature: 0.3
+    params: { persona: fundamental_analyst, horizon: long }
+
+  institutional_behavior:
+    kind: reasoning
+    temperature: 0.35
+    params: { persona: institutional_behavior, horizon: medium }
+
+  decision_intelligence:
+    kind: reasoning
+    temperature: 0.2
+    params:
+      max_overweight_sectors: 3
+      max_underweight_sectors: 3
+      min_confidence_to_act: 0.55
+
+  explanation:
+    kind: reasoning
+    temperature: 0.25
+    params:
+      cite_evidence: true
+      max_evidence_items: 12

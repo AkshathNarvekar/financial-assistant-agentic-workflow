@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.env
+# Service account keys and any other credentials - NEVER commit these.
+secrets/
+*service-account*.json
+*-key*.json
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+data/raw/*
+data/processed/*
+data/features/*
+# Events dataset: the parquet and the audit ship with the app; the raw API cache and the CSV copy are rebuilt locally.
+data/events/raw/
+data/events/events.csv
+data/cache/*
+data/runs/*
+data/ledger/*
+!data/**/.gitkeep
+*.duckdb
+*.duckdb.wal
+.DS_Store
+.ipynb_checkpoints/
+!data/ledger/forecast_ledger.jsonl
+!data/ledger/forecast_summary.json

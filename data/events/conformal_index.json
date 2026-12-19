@@ -1,0 +1,204 @@
+{
+  "window": 60,
+  "min_n": 30,
+  "periods": {
+    "all": {
+      "1": {
+        "n": 359,
+        "raw": {
+          "coverage_50": 0.507,
+          "coverage_90": 0.889,
+          "median_above": 0.474,
+          "pinball": 0.2299
+        },
+        "adjusted": {
+          "coverage_50": 0.471,
+          "coverage_90": 0.886,
+          "median_above": 0.485,
+          "pinball": 0.2333
+        },
+        "pinball_change_pct": 1.48
+      },
+      "5": {
+        "n": 358,
+        "raw": {
+          "coverage_50": 0.511,
+          "coverage_90": 0.891,
+          "median_above": 0.503,
+          "pinball": 0.5407
+        },
+        "adjusted": {
+          "coverage_50": 0.506,
+          "coverage_90": 0.899,
+          "median_above": 0.483,
+          "pinball": 0.5501
+        },
+        "pinball_change_pct": 1.74
+      },
+      "21": {
+        "n": 351,
+        "raw": {
+          "coverage_50": 0.541,
+          "coverage_90": 0.917,
+          "median_above": 0.553,
+          "pinball": 1.1471
+        },
+        "adjusted": {
+          "coverage_50": 0.484,
+          "coverage_90": 0.863,
+          "median_above": 0.507,
+          "pinball": 1.2104
+        },
+        "pinball_change_pct": 5.52
+      },
+      "63": {
+        "n": 334,
+        "raw": {
+          "coverage_50": 0.503,
+          "coverage_90": 0.904,
+          "median_above": 0.575,
+          "pinball": 2.2531
+        },
+        "adjusted": {
+          "coverage_50": 0.482,
+          "coverage_90": 0.754,
+          "median_above": 0.461,
+          "pinball": 2.5726
+        },
+        "pinball_change_pct": 14.18
+      }
+    },
+    "before_2023": {
+      "1": {
+        "n": 168,
+        "raw": {
+          "coverage_50": 0.548,
+          "coverage_90": 0.911,
+          "median_above": 0.518,
+          "pinball": 0.2766
+        },
+        "adjusted": {
+          "coverage_50": 0.5,
+          "coverage_90": 0.887,
+          "median_above": 0.476,
+          "pinball": 0.2815
+        },
+        "pinball_change_pct": 1.77
+      },
+      "5": {
+        "n": 168,
+        "raw": {
+          "coverage_50": 0.5,
+          "coverage_90": 0.893,
+          "median_above": 0.548,
+          "pinball": 0.6514
+        },
+        "adjusted": {
+          "coverage_50": 0.518,
+          "coverage_90": 0.905,
+          "median_above": 0.482,
+          "pinball": 0.6628
+        },
+        "pinball_change_pct": 1.75
+      },
+      "21": {
+        "n": 164,
+        "raw": {
+          "coverage_50": 0.463,
+          "coverage_90": 0.939,
+          "median_above": 0.604,
+          "pinball": 1.444
+        },
+        "adjusted": {
+          "coverage_50": 0.451,
+          "coverage_90": 0.848,
+          "median_above": 0.506,
+          "pinball": 1.5353
+        },
+        "pinball_change_pct": 6.32
+      },
+      "63": {
+        "n": 156,
+        "raw": {
+          "coverage_50": 0.436,
+          "coverage_90": 0.84,
+          "median_above": 0.622,
+          "pinball": 3.0961
+        },
+        "adjusted": {
+          "coverage_50": 0.436,
+          "coverage_90": 0.718,
+          "median_above": 0.442,
+          "pinball": 3.6125
+        },
+        "pinball_change_pct": 16.68
+      }
+    },
+    "2023_onward": {
+      "1": {
+        "n": 191,
+        "raw": {
+          "coverage_50": 0.471,
+          "coverage_90": 0.869,
+          "median_above": 0.435,
+          "pinball": 0.1889
+        },
+        "adjusted": {
+          "coverage_50": 0.445,
+          "coverage_90": 0.885,
+          "median_above": 0.492,
+          "pinball": 0.191
+        },
+        "pinball_change_pct": 1.11
+      },
+      "5": {
+        "n": 190,
+        "raw": {
+          "coverage_50": 0.521,
+          "coverage_90": 0.889,
+          "median_above": 0.463,
+          "pinball": 0.4428
+        },
+        "adjusted": {
+          "coverage_50": 0.495,
+          "coverage_90": 0.895,
+          "median_above": 0.484,
+          "pinball": 0.4505
+        },
+        "pinball_change_pct": 1.74
+      },
+      "21": {
+        "n": 187,
+        "raw": {
+          "coverage_50": 0.61,
+          "coverage_90": 0.898,
+          "median_above": 0.508,
+          "pinball": 0.8867
+        },
+        "adjusted": {
+          "coverage_50": 0.513,
+          "coverage_90": 0.877,
+          "median_above": 0.508,
+          "pinball": 0.9254
+        },
+        "pinball_change_pct": 4.36
+      },
+      "63": {
+        "n": 178,
+        "raw": {
+          "coverage_50": 0.562,
+          "coverage_90": 0.961,
+          "median_above": 0.534,
+          "pinball": 1.5143
+        },
+        "adjusted": {
+          "coverage_50": 0.522,
+          "coverage_90": 0.787,
+          "median_above": 0.478,
+          "pinball": 1.6613
+        },
+        "pinball_change_pct": 9.71
+      }
+    }
+  }
+}

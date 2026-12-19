@@ -1,0 +1,36 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  plain:
+    format: "%(asctime)s | %(levelname)-7s | %(name)-38s | %(message)s"
+    datefmt: "%H:%M:%S"
+  json:
+    format: '{"ts":"%(asctime)s","level":"%(levelname)s","logger":"%(name)s","msg":"%(message)s"}'
+
+handlers:
+  console:
+    class: rich.logging.RichHandler
+    formatter: plain
+    rich_tracebacks: true
+    show_path: false
+  file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: json
+    filename: ./data/runs/mirofish.log
+    maxBytes: 10485760
+    backupCount: 5
+
+loggers:
+  mirofish:
+    level: INFO
+    handlers: [console, file]
+    propagate: false
+  httpx:
+    level: WARNING
+    handlers: [console]
+    propagate: false
+
+root:
+  level: WARNING
+  handlers: [console]

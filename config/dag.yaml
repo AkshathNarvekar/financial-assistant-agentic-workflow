@@ -1,0 +1,154 @@
+# ---------------------------------------------------------------------------
+# MiroFish agent dependency graph.
+#
+# The orchestrator topologically sorts this file at runtime and executes each
+# "wave" of independent agents concurrently. Nothing about execution order is
+# hardcoded in Python - changing this file changes the pipeline.
+#
+# `barrier: true` forces the agent to wait for ALL of its dependencies to
+# fully materialise (not just start) before it is scheduled.
+# ---------------------------------------------------------------------------
+
+agents:
+
+  # ---- Layer 1: Data Collection -------------------------------------------
+  market_data:
+    id: 1
+    layer: 1
+    depends_on: []
+
+  corporate_events:
+    id: 2
+    layer: 1
+    depends_on: []
+
+  macro_data:
+    id: 3
+    layer: 1
+    depends_on: []
+
+  news_sentiment:
+    id: 4
+    layer: 1
+    depends_on: []
+
+  # ---- Layer 2: Analytics --------------------------------------------------
+  technical_analysis:
+    id: 5
+    layer: 2
+    depends_on: [market_data]
+
+  market_breadth:
+    id: 6
+    layer: 2
+    depends_on: [market_data]
+
+  sector_rotation:
+    id: 7
+    layer: 2
+    depends_on: [market_data]
+
+  # Market Cycle Agent snapshot (parent project), descriptive context only.
+  market_cycle:
+    id: 20
+    layer: 2
+    depends_on: [market_data]
+
+  feature_engineering:
+    id: 8
+    layer: 2
+    barrier: true
+    depends_on:
+      - market_data
+      - corporate_events
+      - macro_data
+      - news_sentiment
+      - technical_analysis
+      - market_breadth
+      - sector_rotation
+      - market_cycle
+
+  # ---- Layer 3: Intelligence ----------------------------------------------
+  market_regime:
+    id: 9
+    layer: 3
+    depends_on: [feature_engineering]
+
+  risk_assessment:
+    id: 10
+    layer: 3
+    depends_on: [feature_engineering, market_data]
+
+  # Event study on past analogues (needs an EventShock; otherwise a no-op).
+  event_analogue:
+    id: 19
+    layer: 3
+    depends_on: [market_data]
+
+  # Relative reaction of every sector and stock to similar past events
+  # (needs an EventShock; otherwise MISSING).
+  event_impact:
+    id: 21
+    layer: 3
+    depends_on: [market_data, event_analogue]
+
+  # Layer 4 experts are dependencies of the scenario agent: MiroFish fans out
+  # to them, then folds their opinions into its scenario tree.
+  mirofish_scenario:
+    id: 11
+    layer: 3
+    barrier: true
+    depends_on:
+      - feature_engineering
+      - market_regime
+      - event_analogue
+      - economist
+      - quant_trader
+      - fundamental_analyst
+      - institutional_behavior
+
+  swarm_consensus:
+    id: 12
+    layer: 3
+    barrier: true
+    depends_on:
+      - market_regime
+      - risk_assessment
+      - mirofish_scenario
+      - economist
+      - quant_trader
+      - fundamental_analyst
+      - institutional_behavior
+
+  # ---- Layer 4: Expert Swarm ----------------------------------------------
+  economist:
+    id: 13
+    layer: 4
+    depends_on: [feature_engineering, macro_data]
+
+  quant_trader:
+    id: 14
+    layer: 4
+    depends_on: [feature_engineering, technical_analysis]
+
+  fundamental_analyst:
+    id: 15
+    layer: 4
+    depends_on: [feature_engineering, corporate_events]
+
+  institutional_behavior:
+    id: 16
+    layer: 4
+    depends_on: [feature_engineering, market_breadth, sector_rotation]
+
+  # ---- Layer 5: Decision ---------------------------------------------------
+  decision_intelligence:
+    id: 17
+    layer: 5
+    depends_on: [swarm_consensus, risk_assessment, market_regime]
+
+  explanation:
+    id: 18
+    layer: 5
+    barrier: true
+    depends_on: [decision_intelligence, swarm_consensus, mirofish_scenario, event_impact]

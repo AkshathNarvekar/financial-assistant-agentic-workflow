@@ -1,0 +1,38 @@
+# Upcoming three-star events from investing.com (US and India), copied at the 13 Nov 2026 demo meeting.
+# Times are IST as shown on the site (GMT+5:30); a blank time means all day or unknown.
+# Where the site showed one number it is entered as "previous" (the build cross-checks this against FMP).
+# Values: percent stays in percent (0.4% -> 0.4), K and M suffixes are expanded.
+date_ist,time_ist,country,event,forecast,previous
+2026-11-13,19:00,US,PPI (MoM) (Oct),0.4%,1.3%
+2026-11-16,22:30,US,Fed Chair Warsh Speaks,,
+2026-11-17,19:00,US,Retail Sales (MoM) (Oct),,0.8%
+2026-11-17,19:00,US,Core Retail Sales (MoM) (Oct),,0.9%
+2026-11-18,21:00,US,Crude Oil Inventories,,4.657M
+2026-11-19,00:30,US,FOMC Meeting Minutes,,
+2026-11-19,19:00,US,Philadelphia Fed Manufacturing Index (Nov),,20.9
+2026-11-19,19:00,US,Initial Jobless Claims,,200K
+2026-11-23,20:15,US,S&P Global Services PMI (Nov),,56.1
+2026-11-23,20:15,US,S&P Global Manufacturing PMI (Nov),,54.9
+2026-11-24,,IN,India - Guru Nanak Jayanti Holiday,,
+2026-11-24,20:30,US,CB Consumer Confidence (Nov),,91.7
+2026-11-25,19:00,US,Core PCE Price Index (MoM) (Oct),,0.3%
+2026-11-25,19:00,US,Core PCE Price Index (YoY) (Oct),,3.1%
+2026-11-25,19:00,US,GDP (QoQ) (Q3),,3.4%
+2026-11-25,19:00,US,Durable Goods Orders (MoM) (Oct),,1.9%
+2026-11-25,20:30,US,New Home Sales (Oct),,676K
+2026-11-26,,US,United States - Thanksgiving Day Holiday,,
+2026-11-27,,US,United States - Thanksgiving Day - Early close at 13:00 Holiday,,
+2026-11-30,20:15,US,Chicago PMI (Nov),,55.3
+2026-12-01,20:15,US,S&P Global Manufacturing PMI (Nov),,54.9
+2026-12-01,20:30,US,ISM Manufacturing PMI (Nov),,55.5
+2026-12-01,20:30,US,ISM Manufacturing Prices (Nov),,75.2
+2026-12-01,20:30,US,JOLTS Job Openings (Oct),,7.523M
+2026-12-02,18:45,US,ADP Nonfarm Employment Change (Nov),,86K
+2026-12-03,20:15,US,S&P Global Services PMI (Nov),,56.1
+2026-12-03,20:30,US,ISM Non-Manufacturing Prices (Nov),,73.0
+2026-12-03,20:30,US,ISM Non-Manufacturing PMI (Nov),,54.5
+2026-12-10,00:30,US,Fed Interest Rate Decision,,4.00%
+2026-12-24,,US,United States - Christmas - Early close at 13:00 Holiday,,
+2026-12-25,,IN,India - Christmas Holiday,,
+2026-12-25,,US,United States - Christmas Holiday,,
+2027-01-27,23:30,US,Fed Interest Rate Decision,,

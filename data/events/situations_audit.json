@@ -1,0 +1,355 @@
+{
+  "situations": 1725,
+  "past": 1696,
+  "future": 29,
+  "date_from": "2017-01-02",
+  "date_to": "2027-03-18",
+  "median_families_per_situation": 2.0,
+  "share_with_two_or_more_families": 0.708,
+  "share_major_weight_ge_6": 0.119,
+  "with_catalogue_shock": 107,
+  "regime_missing": 5,
+  "with_ret_21": 1677,
+  "with_ret_63": 1645,
+  "diagnostic": {
+    "event_day_effect": {
+      "all": {
+        "n_event_days": 1693,
+        "n_other_days": 698,
+        "mean_abs_event_pct": 0.753,
+        "mean_abs_other_pct": 0.543,
+        "weekday_adjusted": true,
+        "ratio": 1.136,
+        "welch_t": 3.39
+      },
+      "by_family": {
+        "ism_mfg": {
+          "n": 93,
+          "ratio": 1.56,
+          "welch_t": 3.3
+        },
+        "pmi_mfg": {
+          "n": 95,
+          "ratio": 1.48,
+          "welch_t": 2.9
+        },
+        "durable_goods": {
+          "n": 107,
+          "ratio": 1.28,
+          "welch_t": 2.5
+        },
+        "pce": {
+          "n": 102,
+          "ratio": 1.26,
+          "welch_t": 2.5
+        },
+        "personal_income": {
+          "n": 102,
+          "ratio": 1.26,
+          "welch_t": 2.5
+        },
+        "personal_spending": {
+          "n": 102,
+          "ratio": 1.26,
+          "welch_t": 2.5
+        },
+        "in_pmi_mfg": {
+          "n": 76,
+          "ratio": 1.28,
+          "welch_t": 2.3
+        },
+        "gdp": {
+          "n": 36,
+          "ratio": 1.35,
+          "welch_t": 2.2
+        },
+        "jobless_initial": {
+          "n": 453,
+          "ratio": 1.12,
+          "welch_t": 2.2
+        },
+        "ism_services_prices": {
+          "n": 38,
+          "ratio": 1.41,
+          "welch_t": 2.1
+        },
+        "chicago_pmi": {
+          "n": 106,
+          "ratio": 1.21,
+          "welch_t": 2.0
+        },
+        "new_home_sales": {
+          "n": 103,
+          "ratio": 1.16,
+          "welch_t": 2.0
+        },
+        "fed_rate": {
+          "n": 72,
+          "ratio": 1.25,
+          "welch_t": 1.9
+        },
+        "fomc_statement": {
+          "n": 55,
+          "ratio": 1.3,
+          "welch_t": 1.9
+        },
+        "ism_mfg_prices": {
+          "n": 33,
+          "ratio": 1.45,
+          "welch_t": 1.9
+        },
+        "ism_services": {
+          "n": 107,
+          "ratio": 1.19,
+          "welch_t": 1.9
+        },
+        "philly_fed": {
+          "n": 106,
+          "ratio": 1.2,
+          "welch_t": 1.9
+        },
+        "fed_speech": {
+          "n": 102,
+          "ratio": 1.2,
+          "welch_t": 1.8
+        },
+        "michigan": {
+          "n": 106,
+          "ratio": 1.16,
+          "welch_t": 1.7
+        },
+        "core_pce": {
+          "n": 47,
+          "ratio": 1.24,
+          "welch_t": 1.6
+        },
+        "housing": {
+          "n": 62,
+          "ratio": 1.15,
+          "welch_t": 1.5
+        },
+        "crude_inventories": {
+          "n": 456,
+          "ratio": 1.08,
+          "welch_t": 1.4
+        },
+        "in_gdp": {
+          "n": 35,
+          "ratio": 1.24,
+          "welch_t": 1.2
+        },
+        "rbi_press": {
+          "n": 49,
+          "ratio": 1.16,
+          "welch_t": 1.0
+        },
+        "rbi_rate": {
+          "n": 53,
+          "ratio": 1.16,
+          "welch_t": 1.0
+        },
+        "adp": {
+          "n": 102,
+          "ratio": 1.1,
+          "welch_t": 0.9
+        },
+        "pmi_services": {
+          "n": 61,
+          "ratio": 1.12,
+          "welch_t": 0.9
+        },
+        "core_cpi": {
+          "n": 107,
+          "ratio": 1.1,
+          "welch_t": 0.8
+        },
+        "cpi": {
+          "n": 107,
+          "ratio": 1.1,
+          "welch_t": 0.8
+        },
+        "fomc_minutes": {
+          "n": 70,
+          "ratio": 1.08,
+          "welch_t": 0.8
+        },
+        "unemployment": {
+          "n": 107,
+          "ratio": 1.08,
+          "welch_t": 0.8
+        },
+        "core_retail": {
+          "n": 106,
+          "ratio": 1.06,
+          "welch_t": 0.7
+        },
+        "jolts": {
+          "n": 104,
+          "ratio": 1.07,
+          "welch_t": 0.7
+        },
+        "nfp": {
+          "n": 107,
+          "ratio": 1.07,
+          "welch_t": 0.7
+        },
+        "retail": {
+          "n": 106,
+          "ratio": 1.06,
+          "welch_t": 0.7
+        },
+        "trade_balance": {
+          "n": 68,
+          "ratio": 1.08,
+          "welch_t": 0.7
+        },
+        "in_trade": {
+          "n": 106,
+          "ratio": 1.06,
+          "welch_t": 0.6
+        },
+        "ppi": {
+          "n": 105,
+          "ratio": 1.05,
+          "welch_t": 0.5
+        },
+        "in_cpi": {
+          "n": 106,
+          "ratio": 1.02,
+          "welch_t": 0.3
+        },
+        "core_ppi": {
+          "n": 67,
+          "ratio": 1.02,
+          "welch_t": 0.2
+        },
+        "consumer_confidence": {
+          "n": 106,
+          "ratio": 1.01,
+          "welch_t": 0.1
+        },
+        "in_iip": {
+          "n": 104,
+          "ratio": 0.97,
+          "welch_t": -0.3
+        }
+      }
+    },
+    "walk_forward": {
+      "1": {
+        "horizon": 1,
+        "n": 1324,
+        "first": "2020-01-01",
+        "size": {
+          "mae_neighbors_pct": 0.52,
+          "mae_unconditional_pct": 0.56,
+          "mae_vol_scaled_pct": 0.537,
+          "mae_vol_x_event_ratio_pct": 0.529,
+          "rank_corr_neighbors": 0.16,
+          "rank_corr_vol_scaled": 0.203,
+          "rank_corr_vol_x_event_ratio": 0.24
+        },
+        "direction": {
+          "neighbors": {
+            "hit_rate": 0.523,
+            "ci95": [
+              0.496,
+              0.549
+            ]
+          },
+          "always_up": {
+            "hit_rate": 0.53,
+            "ci95": [
+              0.503,
+              0.557
+            ]
+          },
+          "momentum_12m": {
+            "hit_rate": 0.517,
+            "ci95": [
+              0.49,
+              0.543
+            ]
+          }
+        },
+        "caveat": "Consecutive situations have overlapping outcome windows, so the effective sample is smaller than n and the intervals are too narrow."
+      },
+      "5": {
+        "horizon": 5,
+        "n": 1321,
+        "first": "2020-01-01",
+        "size": {
+          "mae_neighbors_pct": 1.178,
+          "mae_unconditional_pct": 1.205,
+          "mae_vol_scaled_pct": 1.181,
+          "mae_vol_x_event_ratio_pct": 1.269,
+          "rank_corr_neighbors": 0.057,
+          "rank_corr_vol_scaled": 0.188,
+          "rank_corr_vol_x_event_ratio": 0.181
+        },
+        "direction": {
+          "neighbors": {
+            "hit_rate": 0.539,
+            "ci95": [
+              0.512,
+              0.566
+            ]
+          },
+          "always_up": {
+            "hit_rate": 0.548,
+            "ci95": [
+              0.521,
+              0.575
+            ]
+          },
+          "momentum_12m": {
+            "hit_rate": 0.509,
+            "ci95": [
+              0.483,
+              0.536
+            ]
+          }
+        },
+        "caveat": "Consecutive situations have overlapping outcome windows, so the effective sample is smaller than n and the intervals are too narrow."
+      },
+      "21": {
+        "horizon": 21,
+        "n": 1306,
+        "first": "2020-01-01",
+        "size": {
+          "mae_neighbors_pct": 2.541,
+          "mae_unconditional_pct": 2.511,
+          "mae_vol_scaled_pct": 2.433,
+          "mae_vol_x_event_ratio_pct": 2.879,
+          "rank_corr_neighbors": 0.075,
+          "rank_corr_vol_scaled": 0.172,
+          "rank_corr_vol_x_event_ratio": 0.178
+        },
+        "direction": {
+          "neighbors": {
+            "hit_rate": 0.542,
+            "ci95": [
+              0.515,
+              0.569
+            ]
+          },
+          "always_up": {
+            "hit_rate": 0.608,
+            "ci95": [
+              0.581,
+              0.634
+            ]
+          },
+          "momentum_12m": {
+            "hit_rate": 0.502,
+            "ci95": [
+              0.475,
+              0.529
+            ]
+          }
+        },
+        "caveat": "Consecutive situations have overlapping outcome windows, so the effective sample is smaller than n and the intervals are too narrow."
+      }
+    }
+  }
+}

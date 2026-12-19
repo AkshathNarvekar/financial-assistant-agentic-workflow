@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiroFish — {{ as_of }}</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #171d26; --panel2: #1e2632; --line: #2a3441;
+    --text: #e6edf3; --muted: #8b98a5; --accent: #4c9aff;
+    --bull: #3fb950; --bear: #f85149; --warn: #d29922; --neutral: #8b98a5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.3px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 20px 0 8px; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 13px; }
+  .banner {
+    padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;
+    border-left: 3px solid var(--warn); background: rgba(210,153,34,0.10); font-size: 14px;
+  }
+  .banner.err { border-left-color: var(--bear); background: rgba(248,81,73,0.10); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .card .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .bull { color: var(--bull); } .bear { color: var(--bear); }
+  .neutral { color: var(--neutral); } .warn { color: var(--warn); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tbody tr:hover { background: var(--panel2); }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; background: var(--panel2);
+  }
+  .pill.ok { color: var(--bull); } .pill.degraded { color: var(--warn); } .pill.failed { color: var(--bear); }
+  .sector { display: flex; justify-content: space-between; align-items: baseline;
+            padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .sector .why { color: var(--muted); font-size: 12px; max-width: 620px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; margin-top: 6px; }
+  .bar > div { height: 100%; background: var(--accent); }
+  .evidence { font-size: 13px; }
+  .evidence .agent { color: var(--accent); font-family: ui-monospace, monospace; font-size: 11px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .disclaimer {
+    margin-top: 40px; padding: 14px 16px; border: 1px solid var(--line);
+    border-radius: 6px; color: var(--muted); font-size: 12px; line-height: 1.5;
+  }
+  pre { background: var(--panel2); padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>MiroFish Market Intelligence</h1>
+  <div class="sub">
+    As of {{ as_of }} &nbsp;·&nbsp; run <code>{{ run_id }}</code>
+    &nbsp;·&nbsp; {{ agents_ok }}/{{ agents_total }} agents completed
+    &nbsp;·&nbsp; {{ duration }}s
+    &nbsp;·&nbsp; {{ llm_calls }} LLM calls (${{ cost }})
+  </div>
+</header>
+
+{% if market_data_synthetic %}
+<div class="banner err">
+  <strong>SYNTHETIC MARKET DATA.</strong>
+  Prices in this run were generated, not observed - no local archive or live
+  provider was available. This report demonstrates the pipeline end to end
+  and says nothing about the real market.
+</div>
+{% elif synthetic_agents %}
+<div class="banner">
+  <strong>Some agents used a rule-based fallback, not an LLM:</strong>
+  {{ synthetic_agents | join(", ") }}. Market data itself is real
+  ({{ "offline mode - Vertex/OpenAI were not called" if offline else "LLM unavailable for these agents" }});
+  only these agents' reasoning is a deterministic stand-in rather than a
+  model judgement.
+</div>
+{% endif %}
+<div class="banner">
+  <strong>Descriptive research output, not advice.</strong>
+  Nothing here is a recommendation to buy, sell or hold. The directional reads
+  have not been shown to beat a plain 12-month momentum baseline; see
+  <code>mirofish backtest</code>.
+</div>
+{% if not calibrated %}
+<div class="banner">
+  <strong>Confidence is uncalibrated.</strong>
+  Figures below are the swarm's self-assessment. No mapping from stated confidence
+  to realised accuracy has been fitted yet — run <code>mirofish backtest</code> to
+  fit one. Until then these are not probabilities.
+</div>
+{% endif %}
+{% if failed %}
+<div class="banner err">
+  <strong>Agents failed:</strong> {{ failed | join(", ") }}. Their inputs are missing from the analysis.
+</div>
+{% endif %}
+
+<h2>Decision</h2>
+{% if decision %}
+<div class="grid">
+  <div class="card">
+    <div class="label">Market stance</div>
+    <div class="value {{ stance_class }}">{{ decision.market_stance }}</div>
+    <div class="note">{{ "%.0f"|format(decision.conviction * 100) }}% conviction</div>
+  </div>
+  <div class="card">
+    <div class="label">Confidence used</div>
+    <div class="value">{{ "%.0f"|format(decision.confidence_used * 100) }}%</div>
+    <div class="note">{{ decision.confidence_source }}{% if not calibrated %} — uncalibrated{% endif %}</div>
+  </div>
+  <div class="card">
+    <div class="label">Regime</div>
+    <div class="value" style="font-size:18px">{{ regime or "—" }}</div>
+    <div class="note">{{ regime_confidence }}</div>
+  </div>
+  <div class="card">
+    <div class="label">Risk level</div>
+    <div class="value" style="font-size:18px">{{ risk_level or "—" }}</div>
+    <div class="note">scales conviction down, never up</div>
+  </div>
+</div>
+
+{% if not decision.acted %}
+<div class="banner" style="margin-top:16px">
+  <strong>No directional view stated.</strong> {{ decision.stand_aside_reason }}
+</div>
+{% if decision.watch_items %}
+<h3>What to monitor</h3>
+<ul>{% for a in decision.watch_items %}<li>{{ a }}</li>{% endfor %}</ul>
+{% endif %}
+{% else %}
+<p style="margin-top:16px" class="sub">
+  Descriptive read of the swarm's evidence, not a recommendation.
+  {% if decision.risk_overlay_note %}{{ decision.risk_overlay_note }}{% endif %}
+</p>
+
+{% set stronger = decision.sector_views | selectattr("lean.value", "equalto", "STRONGER") | list %}
+{% set weaker = decision.sector_views | selectattr("lean.value", "equalto", "WEAKER") | list %}
+{% if stronger %}
+<h3>Sectors showing stronger relative strength than the market</h3>
+{% for a in stronger %}
+<div class="sector">
+  <div><strong class="bull">{{ a.sector }}</strong><div class="why">{{ a.rationale }}</div></div>
+  <div class="sub">{{ "%.0f"|format(a.conviction * 100) }}%</div>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if weaker %}
+<h3>Sectors showing weaker relative strength than the market</h3>
+{% for a in weaker %}
+<div class="sector">
+  <div><strong class="bear">{{ a.sector }}</strong><div class="why">{{ a.rationale }}</div></div>
+  <div class="sub">{{ "%.0f"|format(a.conviction * 100) }}%</div>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if decision.watch_items %}
+<h3>What to monitor</h3>
+<ul>{% for a in decision.watch_items %}<li>{{ a }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if decision.what_would_change_my_mind %}
+<h3>What would change this view</h3>
+<ul>{% for a in decision.what_would_change_my_mind %}<li>{{ a }}</li>{% endfor %}</ul>
+{% endif %}
+{% endif %}
+{% else %}
+<p class="sub">No decision was produced this run.</p>
+{% endif %}
+
+{% if explanation %}
+<h2>Explanation</h2>
+<h3>{{ explanation.headline }}</h3>
+<p>{{ explanation.executive_summary }}</p>
+{% for s in explanation.sections %}
+<h3>{{ s.heading }}</h3>
+<div class="evidence" style="white-space: pre-wrap">{{ s.body }}</div>
+{% endfor %}
+<h3>On confidence</h3>
+<p class="sub">{{ explanation.confidence_statement }}</p>
+{% if explanation.caveats %}
+<h3>Caveats</h3>
+<ul>{% for c in explanation.caveats %}<li>{{ c }}</li>{% endfor %}</ul>
+{% endif %}
+{% endif %}
+
+{% if scenarios %}
+<h2>Scenarios</h2>
+<table>
+  <thead><tr><th>Scenario</th><th>Probability</th><th>Direction</th><th>Expected move</th><th>Triggers</th></tr></thead>
+  <tbody>
+  {% for s in scenarios %}
+    <tr>
+      <td><strong>{{ s.name }}</strong>{% if s.name == base_case %} <span class="pill">base case</span>{% endif %}
+          <div class="bar"><div style="width: {{ (s.probability * 100) | round }}%"></div></div></td>
+      <td>{{ "%.0f"|format(s.probability * 100) }}%</td>
+      <td>{{ s.market_direction }}</td>
+      <td>{{ "%+.1f"|format(s.expected_move_pct) }}%</td>
+      <td class="sub">{{ s.triggers | join("; ") }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="sub">
+  Probability-weighted expected move: <strong>{{ expected_move }}</strong> ·
+  dispersion: <strong>{{ dispersion }}</strong> (higher = more uncertain)
+</p>
+{% endif %}
+
+{% if votes %}
+<h2>Swarm</h2>
+<table>
+  <thead><tr><th>Participant</th><th>View</th><th>Conviction</th><th>Weight</th><th>Contribution</th></tr></thead>
+  <tbody>
+  {% for v in votes %}
+    <tr>
+      <td><code>{{ v.author }}</code></td>
+      <td>{{ v.direction }}</td>
+      <td>{{ "%.0f"|format(v.conviction * 100) }}%</td>
+      <td>{{ v.weight }}</td>
+      <td class="{{ 'bull' if v.contribution > 0 else ('bear' if v.contribution < 0 else 'neutral') }}">
+        {{ "%+.3f"|format(v.contribution) }}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="sub">
+  Deterministic weighted vote: <strong>{{ numeric_score }}</strong> ·
+  disagreement entropy: <strong>{{ entropy }}</strong>{% if contested %} — <span class="warn">contested</span>{% endif %}
+</p>
+{% endif %}
+
+{% if evidence %}
+<h2>Evidence chain</h2>
+<table>
+  <thead><tr><th>Agent</th><th>Claim</th><th>Value</th><th>Source</th></tr></thead>
+  <tbody>
+  {% for e in evidence %}
+    <tr>
+      <td><span class="agent">{{ e.source_agent }}</span></td>
+      <td>{{ e.claim }}</td>
+      <td>{{ e.value if e.value is not none else "" }}</td>
+      <td class="sub">{{ e.provenance }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>Agent execution</h2>
+<table>
+  <thead><tr><th>#</th><th>Agent</th><th>Layer</th><th>Kind</th><th>Status</th><th>Duration</th><th>LLM</th><th>Cost</th></tr></thead>
+  <tbody>
+  {% for t in telemetry %}
+    <tr>
+      <td class="sub">{{ t.agent_id }}</td>
+      <td><code>{{ t.agent_name }}</code></td>
+      <td class="sub">L{{ t.layer }}</td>
+      <td class="sub">{{ t.kind }}</td>
+      <td><span class="pill {{ t.status }}">{{ t.status }}</span></td>
+      <td class="sub">{{ "%.0f"|format(t.duration_ms) }} ms</td>
+      <td class="sub">{{ t.llm_calls or "" }}</td>
+      <td class="sub">{{ "$%.4f"|format(t.estimated_cost_usd) if t.estimated_cost_usd else "" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<div class="disclaimer">
+  {{ disclaimer }}
+  <br><br>
+  Generated by MiroFish v{{ version }} · run {{ run_id }} · {{ generated_at }}
+</div>
+
+</div>
+</body>
+</html>

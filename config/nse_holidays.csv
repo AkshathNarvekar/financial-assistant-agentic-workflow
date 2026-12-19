@@ -1,0 +1,5 @@
+# NSE trading holidays after the end of the price archive. Used only to place future session offsets (sessions beyond the archive are business days minus these).
+# Source: the 13 Nov 2026 calendar copy and the FMP holiday rows. Add the exchange's official list when published; weekends need no entry.
+date,name
+2026-11-24,Guru Nanak Jayanti
+2026-12-25,Christmas

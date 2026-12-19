@@ -1,0 +1,98 @@
+{
+  "rows": 37799,
+  "star3_rows": 5054,
+  "date_from": "2018-01-01",
+  "date_to": "2027-03-17",
+  "by_country": {
+    "US": 34191,
+    "IN": 3608
+  },
+  "star3_by_country": {
+    "US": 4499,
+    "IN": 555
+  },
+  "star3_basis": {
+    "manual_list": 2606,
+    "fmp_high": 1915,
+    "curated_india": 533
+  },
+  "star3_past": 4952,
+  "star3_past_with_actual_pct": 92.5,
+  "star3_released_with_forecast_pct": 99.2,
+  "star3_released_with_surprise_z_pct": 93.2,
+  "other_family_share_star3_pct": 0.1,
+  "star3_families": {
+    "crude_inventories": 464,
+    "jobless_initial": 461,
+    "cpi": 292,
+    "core_cpi": 216,
+    "new_home_sales": 210,
+    "pce": 208,
+    "retail": 113,
+    "durable_goods": 112,
+    "core_retail": 111,
+    "nfp": 110,
+    "fed_speech": 109,
+    "unemployment": 108,
+    "ism_services": 108,
+    "in_cpi": 108,
+    "philly_fed": 108,
+    "chicago_pmi": 108,
+    "ppi": 107,
+    "in_trade": 107,
+    "consumer_confidence": 107,
+    "michigan": 107,
+    "jolts": 105,
+    "in_iip": 105,
+    "personal_spending": 104,
+    "adp": 103,
+    "personal_income": 103,
+    "pmi_mfg": 98,
+    "ism_mfg": 94,
+    "core_ppi": 78,
+    "housing": 78,
+    "in_pmi_mfg": 77,
+    "fed_rate": 75,
+    "fomc_minutes": 73,
+    "trade_balance": 69,
+    "pmi_services": 64,
+    "fomc_statement": 56,
+    "rbi_rate": 54,
+    "core_pce": 52,
+    "rbi_press": 50,
+    "ism_services_prices": 39,
+    "gdp": 37
+  },
+  "reaction_calendar": {
+    "nse": 37216,
+    "weekday_approx": 583
+  },
+  "manual": {
+    "manual_rows": 33,
+    "matched": 25,
+    "added": 8,
+    "forecast_agree": 1,
+    "forecast_compared": 1,
+    "previous_agree": 20,
+    "previous_compared": 21,
+    "conflicts": [
+      "2026-11-13 PPI (MoM) (Oct)"
+    ],
+    "unmatched": [
+      "2026-11-16 US Fed Chair Warsh Speaks",
+      "2026-11-24 IN India - Guru Nanak Jayanti Holiday",
+      "2026-11-25 US GDP (QoQ) (Q3)",
+      "2026-12-01 US S&P Global Manufacturing PMI (Nov)",
+      "2026-12-03 US S&P Global Services PMI (Nov)",
+      "2026-12-24 US United States - Christmas - Early close at 13:00 Holiday",
+      "2026-12-25 IN India - Christmas Holiday",
+      "2026-12-25 US United States - Christmas Holiday"
+    ]
+  },
+  "caveats": [
+    "FMP keeps the latest value of 'actual'; a revised print may replace the first release.",
+    "India has few releases rated High by FMP; India three-star rows are a curated list (basis curated_india).",
+    "Rate-decision forecasts usually equal the previous rate, so their surprise is mostly zero; use rate_move/direction.",
+    "A forecast of 'previous' in the manual list was assumed when only one number was given."
+  ]
+}

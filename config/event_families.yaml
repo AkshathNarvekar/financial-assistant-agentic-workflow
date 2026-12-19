@@ -1,0 +1,418 @@
+# Event families as the app presents them: which group, where the event comes from, what it is, and why it matters for Indian stocks.
+# Written for the Indian market: Indian events lead, US releases are listed because they spill over to India.
+# The "why" lines describe channels that are commonly cited; they are descriptive, not claims that any release moves a given stock (see the Trust page:
+# no evidence was found that events predict direction or which stocks beat the Nifty 50). Edit here; the app reads this file.
+#
+# group:  india_policy | india_data | india_political | us_spillover | global_shock
+# origin: IN | US | GLOBAL
+
+groups:
+  india_policy: "India: policy"
+  india_data: "India: data releases"
+  india_political: "India: Budget and elections"
+  us_spillover: "Global spillover: US"
+  global_shock: "Global and unscheduled shocks"
+
+families:
+  # ---- India ---------------------------------------------------------------------------------------------------------------------
+  rbi_rate:
+    label: RBI rate decision
+    group: india_policy
+    origin: IN
+    what: The Reserve Bank of India's monetary policy committee announces the repo rate and its stance.
+    why: It sets the cost of borrowing, so banks, finance companies, real estate and autos are usually watched most; the rupee and bond yields often move with it.
+    channels: [Financial Services, Real Estate, Consumer Cyclical]
+  rbi_press:
+    label: RBI governor's press conference
+    group: india_policy
+    origin: IN
+    what: The governor explains the decision and gives the central bank's view on growth and inflation.
+    why: The tone on future rate moves and liquidity can matter as much as the decision itself for rate-sensitive sectors.
+    channels: [Financial Services, Real Estate]
+  in_cpi:
+    label: India CPI inflation
+    group: india_data
+    origin: IN
+    what: Monthly consumer price inflation for India.
+    why: Inflation that stays high limits room for rate cuts, which matters for rate-sensitive sectors and bond yields.
+    channels: [Financial Services, Consumer Defensive]
+  in_wpi:
+    label: India WPI inflation
+    group: india_data
+    origin: IN
+    what: Wholesale price inflation, a read on input costs.
+    why: Rising input costs can squeeze margins in manufacturing and materials.
+    channels: [Basic Materials, Industrials]
+  in_gdp:
+    label: India GDP
+    group: india_data
+    origin: IN
+    what: Quarterly growth of the Indian economy.
+    why: It shows whether the earnings backdrop is on track; the effect is broad, strongest for domestic cyclicals and banks.
+    channels: [Financial Services, Industrials, Consumer Cyclical]
+  in_iip:
+    label: India industrial production
+    group: india_data
+    origin: IN
+    what: Monthly index of factory, mining and power output.
+    why: A read on industrial demand, relevant to capital goods, metals and power.
+    channels: [Industrials, Basic Materials, Utilities]
+  in_pmi_mfg:
+    label: India manufacturing PMI
+    group: india_data
+    origin: IN
+    what: A survey of purchasing managers in manufacturing.
+    why: An early read on factory demand and orders.
+    channels: [Industrials, Basic Materials]
+  in_pmi_services:
+    label: India services PMI
+    group: india_data
+    origin: IN
+    what: A survey of purchasing managers in services.
+    why: An early read on services demand, including IT and financial services.
+    channels: [Technology, Financial Services]
+  in_trade:
+    label: India trade balance
+    group: india_data
+    origin: IN
+    what: Monthly exports minus imports.
+    why: A wider deficit (often from oil) can weigh on the rupee, which matters for importers and exporters.
+    channels: [Energy, Technology]
+  in_fx_reserves:
+    label: India foreign exchange reserves
+    group: india_data
+    origin: IN
+    what: Weekly level of the central bank's reserves.
+    why: A cushion for the rupee; changes can signal currency intervention.
+    channels: []
+  in_budget:
+    label: India Union Budget
+    group: india_political
+    origin: IN
+    what: The government's annual tax, spending and borrowing plan.
+    why: It can change taxes on markets and sectors and the spending priorities (infrastructure, defence, consumption), so some sectors are watched closely on the day.
+    channels: [Industrials, Consumer Defensive, Financial Services]
+  in_election:
+    label: India general or state election
+    group: india_political
+    origin: IN
+    what: Voting or results of a national or large state election.
+    why: Policy continuity or change is repriced, and volatility has often been higher around result day, especially in state-owned, infrastructure and bank stocks.
+    channels: [Industrials, Financial Services, Utilities]
+  shock_budget:
+    label: Budget day
+    group: india_political
+    origin: IN
+    what: A Union Budget day in the verified event list.
+    why: See India Union Budget.
+    channels: [Industrials, Consumer Defensive, Financial Services]
+  shock_election:
+    label: Election result
+    group: india_political
+    origin: IN
+    what: An election result in the verified event list.
+    why: See India general or state election.
+    channels: [Industrials, Financial Services, Utilities]
+  # ---- US releases that reach India ------------------------------------------------------------------------------------------------
+  fed_rate:
+    label: Fed rate decision
+    group: us_spillover
+    origin: US
+    what: The US Federal Reserve announces its policy rate.
+    why: Higher US rates tend to pull money toward the dollar, so foreign investors may hold fewer Indian stocks and the rupee can weaken; it is among the most watched global releases for India.
+    channels: [Technology, Financial Services]
+  fomc_statement:
+    label: FOMC statement
+    group: us_spillover
+    origin: US
+    what: The written statement that comes with the Fed decision.
+    why: Its wording on the future path of rates is read together with the decision.
+    channels: [Financial Services]
+  fomc_minutes:
+    label: FOMC minutes
+    group: us_spillover
+    origin: US
+    what: A record of the Fed's last meeting, published weeks later.
+    why: It adds detail on how close the Fed was to moving, which can shift global risk mood.
+    channels: []
+  fomc_projections:
+    label: Fed projections
+    group: us_spillover
+    origin: US
+    what: The Fed's forecasts for rates, growth and inflation.
+    why: The expected rate path matters for foreign flows into emerging markets such as India.
+    channels: []
+  fed_speech:
+    label: Fed chair or governor speech
+    group: us_spillover
+    origin: US
+    what: A public statement by the Fed chair or another policymaker.
+    why: Hints about the rate path can move global risk mood within hours, which reaches the next Indian session.
+    channels: []
+  cpi:
+    label: US CPI inflation
+    group: us_spillover
+    origin: US
+    what: Monthly US consumer price inflation.
+    why: Hotter inflation suggests higher US rates for longer, which has often meant weaker foreign flows into Indian stocks.
+    channels: [Technology]
+  core_cpi:
+    label: US core CPI inflation
+    group: us_spillover
+    origin: US
+    what: US inflation without food and energy.
+    why: Seen as the cleaner signal for the Fed's rate path.
+    channels: [Technology]
+  ppi:
+    label: US producer prices
+    group: us_spillover
+    origin: US
+    what: Wholesale price inflation in the US.
+    why: An early read on inflation that feeds the Fed's thinking.
+    channels: []
+  core_ppi:
+    label: US core producer prices
+    group: us_spillover
+    origin: US
+    what: US wholesale inflation without food and energy.
+    why: An early read on inflation that feeds the Fed's thinking.
+    channels: []
+  pce:
+    label: US PCE inflation
+    group: us_spillover
+    origin: US
+    what: The inflation measure the Fed watches most closely.
+    why: It is the Fed's preferred gauge, so it shapes expectations for US rates.
+    channels: []
+  core_pce:
+    label: US core PCE inflation
+    group: us_spillover
+    origin: US
+    what: The Fed's preferred inflation measure without food and energy.
+    why: It shapes expectations for US rates, which matter for flows into India.
+    channels: []
+  nfp:
+    label: US jobs report
+    group: us_spillover
+    origin: US
+    what: Monthly US non-farm payrolls.
+    why: Strong jobs can mean rates stay high longer; weak jobs raise worries about US demand, which matters for Indian IT services and exporters.
+    channels: [Technology, Healthcare]
+  unemployment:
+    label: US unemployment rate
+    group: us_spillover
+    origin: US
+    what: The share of US workers without jobs.
+    why: Read with the jobs report for the same reasons.
+    channels: [Technology]
+  jobless_initial:
+    label: US weekly jobless claims
+    group: us_spillover
+    origin: US
+    what: New US unemployment claims each week.
+    why: A weekly read on the US labour market; usually a minor release.
+    channels: []
+  adp:
+    label: US ADP private jobs
+    group: us_spillover
+    origin: US
+    what: A private-sector jobs estimate published before the official report.
+    why: A preview of the jobs report.
+    channels: []
+  jolts:
+    label: US job openings
+    group: us_spillover
+    origin: US
+    what: Monthly count of open jobs in the US.
+    why: A read on how tight the US labour market is, which feeds rate expectations.
+    channels: []
+  retail:
+    label: US retail sales
+    group: us_spillover
+    origin: US
+    what: Monthly US retail spending.
+    why: A read on US consumer demand, relevant to Indian exporters of textiles and consumer goods.
+    channels: [Consumer Cyclical]
+  core_retail:
+    label: US retail sales without autos
+    group: us_spillover
+    origin: US
+    what: US retail spending without cars.
+    why: The same read on US consumer demand, less noisy.
+    channels: [Consumer Cyclical]
+  gdp:
+    label: US GDP
+    group: us_spillover
+    origin: US
+    what: Quarterly growth of the US economy.
+    why: US growth drives demand for Indian IT, pharma and textile exports and sets global risk appetite.
+    channels: [Technology, Healthcare, Consumer Cyclical]
+  durable_goods:
+    label: US durable goods orders
+    group: us_spillover
+    origin: US
+    what: Orders for long-lasting US goods.
+    why: A read on US business investment and global manufacturing demand.
+    channels: [Industrials]
+  ism_mfg:
+    label: US ISM manufacturing
+    group: us_spillover
+    origin: US
+    what: A survey of US factory activity.
+    why: A lead on global industrial demand, which can nudge metals and capital-goods stocks.
+    channels: [Basic Materials, Industrials]
+  ism_services:
+    label: US ISM services
+    group: us_spillover
+    origin: US
+    what: A survey of US services activity.
+    why: A read on the largest part of the US economy, relevant to Indian IT services demand.
+    channels: [Technology]
+  pmi_mfg:
+    label: US manufacturing PMI
+    group: us_spillover
+    origin: US
+    what: A survey of US manufacturers (S&P Global).
+    why: An early read on factory demand.
+    channels: [Industrials]
+  pmi_services:
+    label: US services PMI
+    group: us_spillover
+    origin: US
+    what: A survey of US service firms (S&P Global).
+    why: An early read on services demand.
+    channels: [Technology]
+  consumer_confidence:
+    label: US consumer confidence
+    group: us_spillover
+    origin: US
+    what: A survey of how confident US households feel.
+    why: A read on US spending, which feeds export demand.
+    channels: []
+  michigan:
+    label: US consumer sentiment
+    group: us_spillover
+    origin: US
+    what: A survey of US households, with inflation expectations.
+    why: Inflation expectations feed the Fed's thinking.
+    channels: []
+  crude_inventories:
+    label: US crude oil inventories
+    group: us_spillover
+    origin: US
+    what: Weekly change in US crude stocks.
+    why: Larger stocks tend to mean lower oil prices, which helps a net oil importer like India; oil producers are on the other side.
+    channels: [Energy]
+  ism_mfg_prices:
+    label: US ISM manufacturing prices
+    group: us_spillover
+    origin: US
+    what: The prices-paid part of the US factory survey.
+    why: An early read on input-cost inflation that feeds the Fed's thinking.
+    channels: []
+  ism_services_prices:
+    label: US ISM services prices
+    group: us_spillover
+    origin: US
+    what: The prices-paid part of the US services survey.
+    why: An early read on services inflation that feeds the Fed's thinking.
+    channels: []
+  chicago_pmi:
+    label: Chicago PMI
+    group: us_spillover
+    origin: US
+    what: A regional survey of business activity around Chicago.
+    why: A minor early read on US factory demand.
+    channels: []
+  philly_fed:
+    label: Philadelphia Fed manufacturing index
+    group: us_spillover
+    origin: US
+    what: A regional survey of factory activity.
+    why: A minor early read on US factory demand.
+    channels: []
+  new_home_sales:
+    label: US new home sales
+    group: us_spillover
+    origin: US
+    what: Monthly count of newly sold US homes.
+    why: A read on how US interest rates are affecting housing; a minor release for India.
+    channels: []
+  personal_income:
+    label: US personal income
+    group: us_spillover
+    origin: US
+    what: Monthly US household income.
+    why: Released with the PCE inflation data; a minor release for India.
+    channels: []
+  personal_spending:
+    label: US personal spending
+    group: us_spillover
+    origin: US
+    what: Monthly US household spending.
+    why: A read on US consumer demand, released with the PCE inflation data.
+    channels: [Consumer Cyclical]
+  jackson_hole:
+    label: Jackson Hole symposium
+    group: us_spillover
+    origin: US
+    what: The annual central-bank gathering where the Fed chair often signals policy direction.
+    why: A signal on the rate path that reaches global markets.
+    channels: []
+  us_politics:
+    label: US political event
+    group: us_spillover
+    origin: US
+    what: A US election, trade announcement or similar political event.
+    why: Trade and tariff news can affect Indian exporters and foreign flows.
+    channels: [Technology, Healthcare, Consumer Cyclical]
+  # ---- shocks (unscheduled; known only after they happen) ---------------------------------------------------------------------------
+  shock_global_shock:
+    label: Global market shock
+    group: global_shock
+    origin: GLOBAL
+    what: A sudden global sell-off or crisis.
+    why: Risk-off moves tend to hit foreign flows and the rupee together; Indian stocks have usually fallen with the world.
+    channels: []
+  shock_geopolitical:
+    label: Geopolitical event
+    group: global_shock
+    origin: GLOBAL
+    what: A conflict, border event or similar.
+    why: Oil prices and risk appetite are the usual channels.
+    channels: [Energy]
+  shock_regulatory:
+    label: Regulatory change
+    group: global_shock
+    origin: IN
+    what: A market or sector rule change.
+    why: It affects the sectors the new rule covers.
+    channels: []
+  shock_corporate_governance:
+    label: Governance event
+    group: global_shock
+    origin: IN
+    what: A governance scandal or similar company event.
+    why: It can spill over to related group companies and to confidence in the sector.
+    channels: []
+  shock_short_seller_report:
+    label: Short-seller report
+    group: global_shock
+    origin: IN
+    what: A published allegation about a listed group.
+    why: It has moved the targeted group and, at times, the wider market.
+    channels: []
+  shock_earnings_shock:
+    label: Earnings shock
+    group: global_shock
+    origin: IN
+    what: A large surprise in a major company's results.
+    why: It can move the company, its sector and index weights.
+    channels: []
+  shock_other:
+    label: Market event
+    group: global_shock
+    origin: GLOBAL
+    what: Another market-moving event in the verified list.
+    why: Descriptive only.
+    channels: []

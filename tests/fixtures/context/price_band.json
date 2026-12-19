@@ -1,0 +1,33 @@
+{
+ "schema_version": "1.0",
+ "slice": "price_band",
+ "status": "SAMPLE",
+ "source": {
+  "kind": "fixture",
+  "name": "sample_price_band",
+  "version": "0.1"
+ },
+ "quality": "SYNTHETIC",
+ "as_of": "2026-10-09",
+ "fetched_at": "2026-10-09T10:00:00Z",
+ "summary": "Sample price band: a fictional one-month range of about minus 3 to plus 3 percent.",
+ "tags": [
+  "price_band"
+ ],
+ "scores": {
+  "low_pct": -3.1,
+  "high_pct": 3.0
+ },
+ "payload": {
+  "horizon_days": 21,
+  "note": "fictional values"
+ },
+ "warnings": [
+  "Sample values for layout testing; not real readings."
+ ],
+ "limitations": [
+  "Fixture data. Descriptive context only."
+ ],
+ "max_age_days": 7,
+ "_fixture": true
+}

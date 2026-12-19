@@ -1,0 +1,8386 @@
+{
+ "summary": {
+  "run_id": "run_fixture_offline",
+  "as_of": "2026-10-21",
+  "offline": true,
+  "started_at": "2026-10-20T19:40:43.017690+00:00",
+  "finished_at": "2026-10-20T19:40:46.049342+00:00",
+  "duration_seconds": 3.03,
+  "agents_succeeded": [
+   "corporate_events",
+   "decision_intelligence",
+   "economist",
+   "explanation",
+   "feature_engineering",
+   "fundamental_analyst",
+   "institutional_behavior",
+   "macro_data",
+   "market_breadth",
+   "market_data",
+   "market_regime",
+   "mirofish_scenario",
+   "news_sentiment",
+   "quant_trader",
+   "risk_assessment",
+   "sector_rotation",
+   "swarm_consensus",
+   "technical_analysis"
+  ],
+  "agents_failed": {},
+  "agents_skipped": {},
+  "llm_calls": 0,
+  "llm_cost_usd": 0.0,
+  "budget_exhausted": false,
+  "notes": [
+   "market_data ran in synthetic mode"
+  ]
+ },
+ "telemetry": [
+  {
+   "agent_name": "corporate_events",
+   "agent_id": 2,
+   "layer": 1,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.053331Z",
+   "finished_at": "2026-10-20T19:40:43.053331Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "macro_data",
+   "agent_id": 3,
+   "layer": 1,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.053331Z",
+   "finished_at": "2026-10-20T19:40:43.056864Z",
+   "duration_ms": 3.533,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "news_sentiment",
+   "agent_id": 4,
+   "layer": 1,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.058103Z",
+   "finished_at": "2026-10-20T19:40:43.059440Z",
+   "duration_ms": 1.3370000000000002,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "market_data",
+   "agent_id": 1,
+   "layer": 1,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.056864Z",
+   "finished_at": "2026-10-20T19:40:43.633355Z",
+   "duration_ms": 576.491,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "market_breadth",
+   "agent_id": 6,
+   "layer": 2,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.634304Z",
+   "finished_at": "2026-10-20T19:40:43.658029Z",
+   "duration_ms": 23.724999999999998,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "sector_rotation",
+   "agent_id": 7,
+   "layer": 2,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.658029Z",
+   "finished_at": "2026-10-20T19:40:43.659026Z",
+   "duration_ms": 0.9970000000000001,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "technical_analysis",
+   "agent_id": 5,
+   "layer": 2,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:43.659026Z",
+   "finished_at": "2026-10-20T19:40:44.012697Z",
+   "duration_ms": 353.671,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "feature_engineering",
+   "agent_id": 8,
+   "layer": 2,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:44.015331Z",
+   "finished_at": "2026-10-20T19:40:45.128814Z",
+   "duration_ms": 1113.483,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "economist",
+   "agent_id": 13,
+   "layer": 4,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.131305Z",
+   "finished_at": "2026-10-20T19:40:45.131817Z",
+   "duration_ms": 0.512,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "fundamental_analyst",
+   "agent_id": 15,
+   "layer": 4,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.131817Z",
+   "finished_at": "2026-10-20T19:40:45.131817Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "institutional_behavior",
+   "agent_id": 16,
+   "layer": 4,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.131817Z",
+   "finished_at": "2026-10-20T19:40:45.131817Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "market_regime",
+   "agent_id": 9,
+   "layer": 3,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.131817Z",
+   "finished_at": "2026-10-20T19:40:45.132358Z",
+   "duration_ms": 0.541,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "quant_trader",
+   "agent_id": 14,
+   "layer": 4,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.132358Z",
+   "finished_at": "2026-10-20T19:40:45.132358Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "risk_assessment",
+   "agent_id": 10,
+   "layer": 3,
+   "kind": "deterministic",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:45.132358Z",
+   "finished_at": "2026-10-20T19:40:46.034301Z",
+   "duration_ms": 901.9430000000001,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "mirofish_scenario",
+   "agent_id": 11,
+   "layer": 3,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:46.035303Z",
+   "finished_at": "2026-10-20T19:40:46.035303Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "swarm_consensus",
+   "agent_id": 12,
+   "layer": 3,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:46.036310Z",
+   "finished_at": "2026-10-20T19:40:46.046822Z",
+   "duration_ms": 10.512,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "decision_intelligence",
+   "agent_id": 17,
+   "layer": 5,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:46.047935Z",
+   "finished_at": "2026-10-20T19:40:46.047935Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  },
+  {
+   "agent_name": "explanation",
+   "agent_id": 18,
+   "layer": 5,
+   "kind": "reasoning",
+   "status": "ok",
+   "started_at": "2026-10-20T19:40:46.049342Z",
+   "finished_at": "2026-10-20T19:40:46.049342Z",
+   "duration_ms": 0.0,
+   "attempts": 1,
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": 0.0,
+   "error": null,
+   "meta": {
+    "quality": "SYNTHETIC"
+   }
+  }
+ ],
+ "outputs": {
+  "corporate_events": {
+   "agent_name": "corporate_events",
+   "agent_id": 2,
+   "produced_at": "2026-10-20T19:40:43.053331Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "SYNTHETIC corporate events - offline mode"
+   ],
+   "evidence": [
+    {
+     "source_agent": "corporate_events",
+     "claim": "Corporate events in window",
+     "value": 24.0,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "corporate_events",
+     "claim": "Mean EPS surprise across 6 reports",
+     "value": "+2.66%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "events": [
+    {
+     "symbol": "ABB",
+     "event_type": "earnings",
+     "event_date": "2026-11-01",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 42328317046.0,
+     "headline": "ABB earnings (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "event_type": "earnings",
+     "event_date": "2026-08-03",
+     "is_upcoming": false,
+     "eps_actual": 30.78,
+     "eps_estimate": 29.95,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "AUROPHARMA earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "AXISBANK",
+     "event_type": "earnings",
+     "event_date": "2026-08-26",
+     "is_upcoming": false,
+     "eps_actual": 25.95,
+     "eps_estimate": 24.5,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "AXISBANK earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "BAJAJ-AUTO",
+     "event_type": "earnings",
+     "event_date": "2026-10-08",
+     "is_upcoming": false,
+     "eps_actual": 26.2,
+     "eps_estimate": 25.33,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "BAJAJ-AUTO earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "BAJAJFINSV",
+     "event_type": "earnings",
+     "event_date": "2026-11-05",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 46231145649.0,
+     "headline": "BAJAJFINSV earnings (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "BAJFINANCE",
+     "event_type": "buyback",
+     "event_date": "2026-09-23",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 2447358879.0,
+     "headline": "BAJFINANCE buyback (reported)",
+     "url": null
+    },
+    {
+     "symbol": "BANKBARODA",
+     "event_type": "buyback",
+     "event_date": "2026-08-13",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 76324054555.0,
+     "headline": "BANKBARODA buyback (reported)",
+     "url": null
+    },
+    {
+     "symbol": "BHEL",
+     "event_type": "buyback",
+     "event_date": "2026-11-11",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 66281776319.0,
+     "headline": "BHEL buyback (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "BPCL",
+     "event_type": "earnings",
+     "event_date": "2026-09-19",
+     "is_upcoming": false,
+     "eps_actual": 27.48,
+     "eps_estimate": 28.87,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "BPCL earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "BRITANNIA",
+     "event_type": "dividend",
+     "event_date": "2026-11-13",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 15.48,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "BRITANNIA dividend (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "CHOLAFIN",
+     "event_type": "earnings",
+     "event_date": "2026-08-22",
+     "is_upcoming": false,
+     "eps_actual": 37.17,
+     "eps_estimate": 37.8,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "CHOLAFIN earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "CIPLA",
+     "event_type": "dividend",
+     "event_date": "2026-08-17",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 10.18,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "CIPLA dividend (reported)",
+     "url": null
+    },
+    {
+     "symbol": "COALINDIA",
+     "event_type": "buyback",
+     "event_date": "2026-11-11",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 65029174946.0,
+     "headline": "COALINDIA buyback (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "CUMMINSIND",
+     "event_type": "earnings",
+     "event_date": "2026-10-24",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 57744705700.0,
+     "headline": "CUMMINSIND earnings (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "DABUR",
+     "event_type": "dividend",
+     "event_date": "2026-10-21",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 14.15,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "DABUR dividend (reported)",
+     "url": null
+    },
+    {
+     "symbol": "DIVISLAB",
+     "event_type": "earnings",
+     "event_date": "2026-10-03",
+     "is_upcoming": false,
+     "eps_actual": 30.97,
+     "eps_estimate": 28.07,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "DIVISLAB earnings (reported)",
+     "url": null
+    },
+    {
+     "symbol": "DLF",
+     "event_type": "dividend",
+     "event_date": "2026-11-24",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 3.62,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "DLF dividend (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "DRREDDY",
+     "event_type": "earnings",
+     "event_date": "2026-11-03",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 11112791268.0,
+     "headline": "DRREDDY earnings (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "EICHERMOT",
+     "event_type": "dividend",
+     "event_date": "2026-10-01",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 14.05,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "EICHERMOT dividend (reported)",
+     "url": null
+    },
+    {
+     "symbol": "GODREJCP",
+     "event_type": "dividend",
+     "event_date": "2026-11-28",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 19.23,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "GODREJCP dividend (scheduled)",
+     "url": null
+    },
+    {
+     "symbol": "GODREJPROP",
+     "event_type": "buyback",
+     "event_date": "2026-08-26",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 9837546244.0,
+     "headline": "GODREJPROP buyback (reported)",
+     "url": null
+    },
+    {
+     "symbol": "HCLTECH",
+     "event_type": "dividend",
+     "event_date": "2026-10-13",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 20.55,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "HCLTECH dividend (reported)",
+     "url": null
+    },
+    {
+     "symbol": "HDFCBANK",
+     "event_type": "dividend",
+     "event_date": "2026-09-09",
+     "is_upcoming": false,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": 6.31,
+     "split_ratio": null,
+     "buyback_value": null,
+     "headline": "HDFCBANK dividend (reported)",
+     "url": null
+    },
+    {
+     "symbol": "HDFCLIFE",
+     "event_type": "earnings",
+     "event_date": "2026-10-30",
+     "is_upcoming": true,
+     "eps_actual": null,
+     "eps_estimate": null,
+     "revenue_actual": null,
+     "revenue_estimate": null,
+     "dividend_amount": null,
+     "split_ratio": null,
+     "buyback_value": 30081841876.0,
+     "headline": "HDFCLIFE earnings (scheduled)",
+     "url": null
+    }
+   ],
+   "upcoming_earnings_count": 10,
+   "recent_beats": 4,
+   "recent_misses": 2,
+   "aggregate_surprise_pct": 2.662,
+   "buyback_activity_score": 0.5
+  },
+  "macro_data": {
+   "agent_name": "macro_data",
+   "agent_id": 3,
+   "produced_at": "2026-10-20T19:40:43.053331Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "SYNTHETIC macro data - offline mode"
+   ],
+   "evidence": [
+    {
+     "source_agent": "macro_data",
+     "claim": "RBI policy repo rate",
+     "value": "6.38%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "CPI inflation YoY",
+     "value": "5.25%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "GDP growth YoY",
+     "value": "7.16%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "USD/INR",
+     "value": "83.97",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "10Y G-sec yield",
+     "value": "7.10%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "series": {
+    "repo_rate": {
+     "series_id": "repo_rate",
+     "name": "Repo Rate",
+     "unit": "percent",
+     "freq": "irregular",
+     "points": [
+      {
+       "d": "2021-12-16",
+       "value": 6.486
+      },
+      {
+       "d": "2022-01-15",
+       "value": 6.502
+      },
+      {
+       "d": "2022-02-14",
+       "value": 6.501
+      },
+      {
+       "d": "2022-03-16",
+       "value": 6.516
+      },
+      {
+       "d": "2022-04-15",
+       "value": 6.523
+      },
+      {
+       "d": "2022-05-15",
+       "value": 6.534
+      },
+      {
+       "d": "2022-06-14",
+       "value": 6.551
+      },
+      {
+       "d": "2022-07-14",
+       "value": 6.591
+      },
+      {
+       "d": "2022-08-13",
+       "value": 6.593
+      },
+      {
+       "d": "2022-09-12",
+       "value": 6.598
+      },
+      {
+       "d": "2022-10-12",
+       "value": 6.606
+      },
+      {
+       "d": "2022-11-11",
+       "value": 6.604
+      },
+      {
+       "d": "2022-12-11",
+       "value": 6.606
+      },
+      {
+       "d": "2023-01-10",
+       "value": 6.639
+      },
+      {
+       "d": "2023-02-09",
+       "value": 6.662
+      },
+      {
+       "d": "2023-03-11",
+       "value": 6.667
+      },
+      {
+       "d": "2023-04-10",
+       "value": 6.69
+      },
+      {
+       "d": "2023-05-10",
+       "value": 6.676
+      },
+      {
+       "d": "2023-06-09",
+       "value": 6.633
+      },
+      {
+       "d": "2023-07-09",
+       "value": 6.638
+      },
+      {
+       "d": "2023-08-08",
+       "value": 6.613
+      },
+      {
+       "d": "2023-09-07",
+       "value": 6.621
+      },
+      {
+       "d": "2023-10-07",
+       "value": 6.669
+      },
+      {
+       "d": "2023-11-06",
+       "value": 6.678
+      },
+      {
+       "d": "2023-12-06",
+       "value": 6.658
+      },
+      {
+       "d": "2024-01-05",
+       "value": 6.653
+      },
+      {
+       "d": "2024-02-04",
+       "value": 6.638
+      },
+      {
+       "d": "2024-03-05",
+       "value": 6.629
+      },
+      {
+       "d": "2024-04-04",
+       "value": 6.602
+      },
+      {
+       "d": "2024-05-04",
+       "value": 6.588
+      },
+      {
+       "d": "2024-06-03",
+       "value": 6.581
+      },
+      {
+       "d": "2024-07-03",
+       "value": 6.605
+      },
+      {
+       "d": "2024-08-02",
+       "value": 6.586
+      },
+      {
+       "d": "2024-09-01",
+       "value": 6.524
+      },
+      {
+       "d": "2024-10-01",
+       "value": 6.511
+      },
+      {
+       "d": "2024-10-31",
+       "value": 6.463
+      },
+      {
+       "d": "2024-11-30",
+       "value": 6.477
+      },
+      {
+       "d": "2024-12-30",
+       "value": 6.493
+      },
+      {
+       "d": "2025-01-29",
+       "value": 6.512
+      },
+      {
+       "d": "2025-02-28",
+       "value": 6.5
+      },
+      {
+       "d": "2025-03-30",
+       "value": 6.461
+      },
+      {
+       "d": "2025-04-29",
+       "value": 6.422
+      },
+      {
+       "d": "2025-05-29",
+       "value": 6.377
+      },
+      {
+       "d": "2025-06-28",
+       "value": 6.414
+      },
+      {
+       "d": "2025-07-28",
+       "value": 6.4
+      },
+      {
+       "d": "2025-08-27",
+       "value": 6.385
+      },
+      {
+       "d": "2025-09-26",
+       "value": 6.408
+      },
+      {
+       "d": "2025-10-26",
+       "value": 6.405
+      },
+      {
+       "d": "2025-11-25",
+       "value": 6.4
+      },
+      {
+       "d": "2025-12-25",
+       "value": 6.386
+      },
+      {
+       "d": "2026-01-24",
+       "value": 6.403
+      },
+      {
+       "d": "2026-02-23",
+       "value": 6.45
+      },
+      {
+       "d": "2026-03-25",
+       "value": 6.445
+      },
+      {
+       "d": "2026-04-24",
+       "value": 6.444
+      },
+      {
+       "d": "2026-05-24",
+       "value": 6.409
+      },
+      {
+       "d": "2026-06-23",
+       "value": 6.377
+      },
+      {
+       "d": "2026-07-23",
+       "value": 6.38
+      },
+      {
+       "d": "2026-08-22",
+       "value": 6.386
+      },
+      {
+       "d": "2026-09-21",
+       "value": 6.373
+      },
+      {
+       "d": "2026-10-21",
+       "value": 6.378
+      }
+     ],
+     "source": "synthetic"
+    },
+    "cpi_yoy": {
+     "series_id": "cpi_yoy",
+     "name": "Cpi Yoy",
+     "unit": "percent",
+     "freq": "monthly",
+     "points": [
+      {
+       "d": "2021-12-16",
+       "value": 5.253
+      },
+      {
+       "d": "2022-01-15",
+       "value": 5.21
+      },
+      {
+       "d": "2022-02-14",
+       "value": 5.055
+      },
+      {
+       "d": "2022-03-16",
+       "value": 4.963
+      },
+      {
+       "d": "2022-04-15",
+       "value": 4.799
+      },
+      {
+       "d": "2022-05-15",
+       "value": 4.96
+      },
+      {
+       "d": "2022-06-14",
+       "value": 4.928
+      },
+      {
+       "d": "2022-07-14",
+       "value": 4.99
+      },
+      {
+       "d": "2022-08-13",
+       "value": 5.05
+      },
+      {
+       "d": "2022-09-12",
+       "value": 4.862
+      },
+      {
+       "d": "2022-10-12",
+       "value": 4.88
+      },
+      {
+       "d": "2022-11-11",
+       "value": 4.657
+      },
+      {
+       "d": "2022-12-11",
+       "value": 4.509
+      },
+      {
+       "d": "2023-01-10",
+       "value": 4.541
+      },
+      {
+       "d": "2023-02-09",
+       "value": 4.706
+      },
+      {
+       "d": "2023-03-11",
+       "value": 4.701
+      },
+      {
+       "d": "2023-04-10",
+       "value": 4.655
+      },
+      {
+       "d": "2023-05-10",
+       "value": 4.639
+      },
+      {
+       "d": "2023-06-09",
+       "value": 4.668
+      },
+      {
+       "d": "2023-07-09",
+       "value": 4.622
+      },
+      {
+       "d": "2023-08-08",
+       "value": 4.729
+      },
+      {
+       "d": "2023-09-07",
+       "value": 4.749
+      },
+      {
+       "d": "2023-10-07",
+       "value": 4.866
+      },
+      {
+       "d": "2023-11-06",
+       "value": 4.944
+      },
+      {
+       "d": "2023-12-06",
+       "value": 4.995
+      },
+      {
+       "d": "2024-01-05",
+       "value": 5.067
+      },
+      {
+       "d": "2024-02-04",
+       "value": 5.101
+      },
+      {
+       "d": "2024-03-05",
+       "value": 5.208
+      },
+      {
+       "d": "2024-04-04",
+       "value": 5.19
+      },
+      {
+       "d": "2024-05-04",
+       "value": 5.275
+      },
+      {
+       "d": "2024-06-03",
+       "value": 5.426
+      },
+      {
+       "d": "2024-07-03",
+       "value": 5.23
+      },
+      {
+       "d": "2024-08-02",
+       "value": 5.232
+      },
+      {
+       "d": "2024-09-01",
+       "value": 5.307
+      },
+      {
+       "d": "2024-10-01",
+       "value": 5.377
+      },
+      {
+       "d": "2024-10-31",
+       "value": 5.254
+      },
+      {
+       "d": "2024-11-30",
+       "value": 5.104
+      },
+      {
+       "d": "2024-12-30",
+       "value": 5.164
+      },
+      {
+       "d": "2025-01-29",
+       "value": 5.124
+      },
+      {
+       "d": "2025-02-28",
+       "value": 5.288
+      },
+      {
+       "d": "2025-03-30",
+       "value": 5.269
+      },
+      {
+       "d": "2025-04-29",
+       "value": 5.041
+      },
+      {
+       "d": "2025-05-29",
+       "value": 5.063
+      },
+      {
+       "d": "2025-06-28",
+       "value": 5.058
+      },
+      {
+       "d": "2025-07-28",
+       "value": 5.084
+      },
+      {
+       "d": "2025-08-27",
+       "value": 5.172
+      },
+      {
+       "d": "2025-09-26",
+       "value": 5.008
+      },
+      {
+       "d": "2025-10-26",
+       "value": 5.216
+      },
+      {
+       "d": "2025-11-25",
+       "value": 5.188
+      },
+      {
+       "d": "2025-12-25",
+       "value": 4.985
+      },
+      {
+       "d": "2026-01-24",
+       "value": 4.971
+      },
+      {
+       "d": "2026-02-23",
+       "value": 4.973
+      },
+      {
+       "d": "2026-03-25",
+       "value": 5.015
+      },
+      {
+       "d": "2026-04-24",
+       "value": 5.178
+      },
+      {
+       "d": "2026-05-24",
+       "value": 5.181
+      },
+      {
+       "d": "2026-06-23",
+       "value": 5.289
+      },
+      {
+       "d": "2026-07-23",
+       "value": 5.388
+      },
+      {
+       "d": "2026-08-22",
+       "value": 5.234
+      },
+      {
+       "d": "2026-09-21",
+       "value": 5.279
+      },
+      {
+       "d": "2026-10-21",
+       "value": 5.252
+      }
+     ],
+     "source": "synthetic"
+    },
+    "gdp_yoy": {
+     "series_id": "gdp_yoy",
+     "name": "Gdp Yoy",
+     "unit": "percent",
+     "freq": "quarterly",
+     "points": [
+      {
+       "d": "2022-01-26",
+       "value": 6.874
+      },
+      {
+       "d": "2022-04-27",
+       "value": 6.861
+      },
+      {
+       "d": "2022-07-27",
+       "value": 7.186
+      },
+      {
+       "d": "2022-10-26",
+       "value": 7.489
+      },
+      {
+       "d": "2023-01-25",
+       "value": 7.626
+      },
+      {
+       "d": "2023-04-26",
+       "value": 7.652
+      },
+      {
+       "d": "2023-07-26",
+       "value": 7.502
+      },
+      {
+       "d": "2023-10-25",
+       "value": 7.514
+      },
+      {
+       "d": "2024-01-24",
+       "value": 7.541
+      },
+      {
+       "d": "2024-04-24",
+       "value": 7.452
+      },
+      {
+       "d": "2024-07-24",
+       "value": 7.53
+      },
+      {
+       "d": "2024-10-23",
+       "value": 7.537
+      },
+      {
+       "d": "2025-01-22",
+       "value": 7.374
+      },
+      {
+       "d": "2025-04-23",
+       "value": 7.49
+      },
+      {
+       "d": "2025-07-23",
+       "value": 7.302
+      },
+      {
+       "d": "2025-10-22",
+       "value": 7.376
+      },
+      {
+       "d": "2026-01-21",
+       "value": 7.152
+      },
+      {
+       "d": "2026-04-22",
+       "value": 7.019
+      },
+      {
+       "d": "2026-07-22",
+       "value": 7.163
+      },
+      {
+       "d": "2026-10-21",
+       "value": 7.155
+      }
+     ],
+     "source": "synthetic"
+    },
+    "usdinr": {
+     "series_id": "usdinr",
+     "name": "Usdinr",
+     "unit": "rate",
+     "freq": "daily",
+     "points": [
+      {
+       "d": "2026-02-04",
+       "value": 83.555
+      },
+      {
+       "d": "2026-02-05",
+       "value": 83.614
+      },
+      {
+       "d": "2026-02-06",
+       "value": 83.665
+      },
+      {
+       "d": "2026-02-07",
+       "value": 83.773
+      },
+      {
+       "d": "2026-02-08",
+       "value": 83.827
+      },
+      {
+       "d": "2026-02-09",
+       "value": 83.774
+      },
+      {
+       "d": "2026-02-10",
+       "value": 83.76
+      },
+      {
+       "d": "2026-02-11",
+       "value": 83.609
+      },
+      {
+       "d": "2026-02-12",
+       "value": 83.43
+      },
+      {
+       "d": "2026-02-13",
+       "value": 83.416
+      },
+      {
+       "d": "2026-02-14",
+       "value": 83.462
+      },
+      {
+       "d": "2026-02-15",
+       "value": 83.474
+      },
+      {
+       "d": "2026-02-16",
+       "value": 83.332
+      },
+      {
+       "d": "2026-02-17",
+       "value": 83.524
+      },
+      {
+       "d": "2026-02-18",
+       "value": 83.492
+      },
+      {
+       "d": "2026-02-19",
+       "value": 83.434
+      },
+      {
+       "d": "2026-02-20",
+       "value": 83.448
+      },
+      {
+       "d": "2026-02-21",
+       "value": 83.419
+      },
+      {
+       "d": "2026-02-22",
+       "value": 83.53
+      },
+      {
+       "d": "2026-02-23",
+       "value": 83.495
+      },
+      {
+       "d": "2026-02-24",
+       "value": 83.389
+      },
+      {
+       "d": "2026-02-25",
+       "value": 83.337
+      },
+      {
+       "d": "2026-02-26",
+       "value": 83.404
+      },
+      {
+       "d": "2026-02-27",
+       "value": 83.377
+      },
+      {
+       "d": "2026-02-28",
+       "value": 83.348
+      },
+      {
+       "d": "2026-03-01",
+       "value": 83.438
+      },
+      {
+       "d": "2026-03-02",
+       "value": 83.346
+      },
+      {
+       "d": "2026-03-03",
+       "value": 83.335
+      },
+      {
+       "d": "2026-03-04",
+       "value": 83.274
+      },
+      {
+       "d": "2026-03-05",
+       "value": 83.352
+      },
+      {
+       "d": "2026-03-06",
+       "value": 83.307
+      },
+      {
+       "d": "2026-03-07",
+       "value": 83.198
+      },
+      {
+       "d": "2026-03-08",
+       "value": 83.26
+      },
+      {
+       "d": "2026-03-09",
+       "value": 83.254
+      },
+      {
+       "d": "2026-03-10",
+       "value": 83.316
+      },
+      {
+       "d": "2026-03-11",
+       "value": 83.405
+      },
+      {
+       "d": "2026-03-12",
+       "value": 83.324
+      },
+      {
+       "d": "2026-03-13",
+       "value": 83.244
+      },
+      {
+       "d": "2026-03-14",
+       "value": 83.19
+      },
+      {
+       "d": "2026-03-15",
+       "value": 83.206
+      },
+      {
+       "d": "2026-03-16",
+       "value": 83.183
+      },
+      {
+       "d": "2026-03-17",
+       "value": 83.134
+      },
+      {
+       "d": "2026-03-18",
+       "value": 83.186
+      },
+      {
+       "d": "2026-03-19",
+       "value": 83.31
+      },
+      {
+       "d": "2026-03-20",
+       "value": 83.332
+      },
+      {
+       "d": "2026-03-21",
+       "value": 83.288
+      },
+      {
+       "d": "2026-03-22",
+       "value": 83.465
+      },
+      {
+       "d": "2026-03-23",
+       "value": 83.501
+      },
+      {
+       "d": "2026-03-24",
+       "value": 83.556
+      },
+      {
+       "d": "2026-03-25",
+       "value": 83.613
+      },
+      {
+       "d": "2026-03-26",
+       "value": 83.561
+      },
+      {
+       "d": "2026-03-27",
+       "value": 83.55
+      },
+      {
+       "d": "2026-03-28",
+       "value": 83.486
+      },
+      {
+       "d": "2026-03-29",
+       "value": 83.368
+      },
+      {
+       "d": "2026-03-30",
+       "value": 83.439
+      },
+      {
+       "d": "2026-03-31",
+       "value": 83.675
+      },
+      {
+       "d": "2026-04-01",
+       "value": 83.681
+      },
+      {
+       "d": "2026-04-02",
+       "value": 83.681
+      },
+      {
+       "d": "2026-04-03",
+       "value": 83.512
+      },
+      {
+       "d": "2026-04-04",
+       "value": 83.346
+      },
+      {
+       "d": "2026-04-05",
+       "value": 83.321
+      },
+      {
+       "d": "2026-04-06",
+       "value": 83.355
+      },
+      {
+       "d": "2026-04-07",
+       "value": 83.377
+      },
+      {
+       "d": "2026-04-08",
+       "value": 83.433
+      },
+      {
+       "d": "2026-04-09",
+       "value": 83.428
+      },
+      {
+       "d": "2026-04-10",
+       "value": 83.349
+      },
+      {
+       "d": "2026-04-11",
+       "value": 83.321
+      },
+      {
+       "d": "2026-04-12",
+       "value": 83.416
+      },
+      {
+       "d": "2026-04-13",
+       "value": 83.45
+      },
+      {
+       "d": "2026-04-14",
+       "value": 83.48
+      },
+      {
+       "d": "2026-04-15",
+       "value": 83.576
+      },
+      {
+       "d": "2026-04-16",
+       "value": 83.541
+      },
+      {
+       "d": "2026-04-17",
+       "value": 83.644
+      },
+      {
+       "d": "2026-04-18",
+       "value": 83.852
+      },
+      {
+       "d": "2026-04-19",
+       "value": 83.877
+      },
+      {
+       "d": "2026-04-20",
+       "value": 83.852
+      },
+      {
+       "d": "2026-04-21",
+       "value": 83.823
+      },
+      {
+       "d": "2026-04-22",
+       "value": 83.767
+      },
+      {
+       "d": "2026-04-23",
+       "value": 83.778
+      },
+      {
+       "d": "2026-04-24",
+       "value": 83.82
+      },
+      {
+       "d": "2026-04-25",
+       "value": 83.851
+      },
+      {
+       "d": "2026-04-26",
+       "value": 83.828
+      },
+      {
+       "d": "2026-04-27",
+       "value": 83.874
+      },
+      {
+       "d": "2026-04-28",
+       "value": 83.858
+      },
+      {
+       "d": "2026-04-29",
+       "value": 83.739
+      },
+      {
+       "d": "2026-04-30",
+       "value": 83.479
+      },
+      {
+       "d": "2026-05-01",
+       "value": 83.635
+      },
+      {
+       "d": "2026-05-02",
+       "value": 83.626
+      },
+      {
+       "d": "2026-05-03",
+       "value": 83.429
+      },
+      {
+       "d": "2026-05-04",
+       "value": 83.317
+      },
+      {
+       "d": "2026-05-05",
+       "value": 83.247
+      },
+      {
+       "d": "2026-05-06",
+       "value": 83.32
+      },
+      {
+       "d": "2026-05-07",
+       "value": 83.355
+      },
+      {
+       "d": "2026-05-08",
+       "value": 83.258
+      },
+      {
+       "d": "2026-05-09",
+       "value": 83.36
+      },
+      {
+       "d": "2026-05-10",
+       "value": 83.365
+      },
+      {
+       "d": "2026-05-11",
+       "value": 83.19
+      },
+      {
+       "d": "2026-05-12",
+       "value": 83.232
+      },
+      {
+       "d": "2026-05-13",
+       "value": 83.321
+      },
+      {
+       "d": "2026-05-14",
+       "value": 83.356
+      },
+      {
+       "d": "2026-05-15",
+       "value": 83.521
+      },
+      {
+       "d": "2026-05-16",
+       "value": 83.472
+      },
+      {
+       "d": "2026-05-17",
+       "value": 83.334
+      },
+      {
+       "d": "2026-05-18",
+       "value": 83.397
+      },
+      {
+       "d": "2026-05-19",
+       "value": 83.555
+      },
+      {
+       "d": "2026-05-20",
+       "value": 83.602
+      },
+      {
+       "d": "2026-05-21",
+       "value": 83.427
+      },
+      {
+       "d": "2026-05-22",
+       "value": 83.472
+      },
+      {
+       "d": "2026-05-23",
+       "value": 83.454
+      },
+      {
+       "d": "2026-05-24",
+       "value": 83.607
+      },
+      {
+       "d": "2026-05-25",
+       "value": 83.668
+      },
+      {
+       "d": "2026-05-26",
+       "value": 83.649
+      },
+      {
+       "d": "2026-05-27",
+       "value": 83.712
+      },
+      {
+       "d": "2026-05-28",
+       "value": 83.794
+      },
+      {
+       "d": "2026-05-29",
+       "value": 83.84
+      },
+      {
+       "d": "2026-05-30",
+       "value": 83.679
+      },
+      {
+       "d": "2026-05-31",
+       "value": 83.703
+      },
+      {
+       "d": "2026-06-01",
+       "value": 83.705
+      },
+      {
+       "d": "2026-06-02",
+       "value": 83.787
+      },
+      {
+       "d": "2026-06-03",
+       "value": 83.636
+      },
+      {
+       "d": "2026-06-04",
+       "value": 83.678
+      },
+      {
+       "d": "2026-06-05",
+       "value": 83.76
+      },
+      {
+       "d": "2026-06-06",
+       "value": 83.785
+      },
+      {
+       "d": "2026-06-07",
+       "value": 83.911
+      },
+      {
+       "d": "2026-06-08",
+       "value": 84.024
+      },
+      {
+       "d": "2026-06-09",
+       "value": 83.922
+      },
+      {
+       "d": "2026-06-10",
+       "value": 84.052
+      },
+      {
+       "d": "2026-06-11",
+       "value": 84.119
+      },
+      {
+       "d": "2026-06-12",
+       "value": 84.056
+      },
+      {
+       "d": "2026-06-13",
+       "value": 83.862
+      },
+      {
+       "d": "2026-06-14",
+       "value": 83.755
+      },
+      {
+       "d": "2026-06-15",
+       "value": 83.654
+      },
+      {
+       "d": "2026-06-16",
+       "value": 83.669
+      },
+      {
+       "d": "2026-06-17",
+       "value": 83.595
+      },
+      {
+       "d": "2026-06-18",
+       "value": 83.597
+      },
+      {
+       "d": "2026-06-19",
+       "value": 83.662
+      },
+      {
+       "d": "2026-06-20",
+       "value": 83.679
+      },
+      {
+       "d": "2026-06-21",
+       "value": 83.65
+      },
+      {
+       "d": "2026-06-22",
+       "value": 83.573
+      },
+      {
+       "d": "2026-06-23",
+       "value": 83.559
+      },
+      {
+       "d": "2026-06-24",
+       "value": 83.752
+      },
+      {
+       "d": "2026-06-25",
+       "value": 83.689
+      },
+      {
+       "d": "2026-06-26",
+       "value": 83.66
+      },
+      {
+       "d": "2026-06-27",
+       "value": 83.797
+      },
+      {
+       "d": "2026-06-28",
+       "value": 83.851
+      },
+      {
+       "d": "2026-06-29",
+       "value": 83.872
+      },
+      {
+       "d": "2026-06-30",
+       "value": 83.89
+      },
+      {
+       "d": "2026-07-01",
+       "value": 83.962
+      },
+      {
+       "d": "2026-07-02",
+       "value": 83.831
+      },
+      {
+       "d": "2026-07-03",
+       "value": 83.677
+      },
+      {
+       "d": "2026-07-04",
+       "value": 83.605
+      },
+      {
+       "d": "2026-07-05",
+       "value": 83.583
+      },
+      {
+       "d": "2026-07-06",
+       "value": 83.622
+      },
+      {
+       "d": "2026-07-07",
+       "value": 83.709
+      },
+      {
+       "d": "2026-07-08",
+       "value": 83.64
+      },
+      {
+       "d": "2026-07-09",
+       "value": 83.656
+      },
+      {
+       "d": "2026-07-10",
+       "value": 83.664
+      },
+      {
+       "d": "2026-07-11",
+       "value": 83.765
+      },
+      {
+       "d": "2026-07-12",
+       "value": 83.719
+      },
+      {
+       "d": "2026-07-13",
+       "value": 83.586
+      },
+      {
+       "d": "2026-07-14",
+       "value": 83.607
+      },
+      {
+       "d": "2026-07-15",
+       "value": 83.631
+      },
+      {
+       "d": "2026-07-16",
+       "value": 83.592
+      },
+      {
+       "d": "2026-07-17",
+       "value": 83.609
+      },
+      {
+       "d": "2026-07-18",
+       "value": 83.509
+      },
+      {
+       "d": "2026-07-19",
+       "value": 83.594
+      },
+      {
+       "d": "2026-07-20",
+       "value": 83.744
+      },
+      {
+       "d": "2026-07-21",
+       "value": 83.732
+      },
+      {
+       "d": "2026-07-22",
+       "value": 83.8
+      },
+      {
+       "d": "2026-07-23",
+       "value": 83.754
+      },
+      {
+       "d": "2026-07-24",
+       "value": 83.612
+      },
+      {
+       "d": "2026-07-25",
+       "value": 83.756
+      },
+      {
+       "d": "2026-07-26",
+       "value": 83.782
+      },
+      {
+       "d": "2026-07-27",
+       "value": 83.624
+      },
+      {
+       "d": "2026-07-28",
+       "value": 83.586
+      },
+      {
+       "d": "2026-07-29",
+       "value": 83.623
+      },
+      {
+       "d": "2026-07-30",
+       "value": 83.507
+      },
+      {
+       "d": "2026-07-31",
+       "value": 83.439
+      },
+      {
+       "d": "2026-08-01",
+       "value": 83.544
+      },
+      {
+       "d": "2026-08-02",
+       "value": 83.299
+      },
+      {
+       "d": "2026-08-03",
+       "value": 83.432
+      },
+      {
+       "d": "2026-08-04",
+       "value": 83.423
+      },
+      {
+       "d": "2026-08-05",
+       "value": 83.583
+      },
+      {
+       "d": "2026-08-06",
+       "value": 83.576
+      },
+      {
+       "d": "2026-08-07",
+       "value": 83.676
+      },
+      {
+       "d": "2026-08-08",
+       "value": 83.625
+      },
+      {
+       "d": "2026-08-09",
+       "value": 83.75
+      },
+      {
+       "d": "2026-08-10",
+       "value": 83.708
+      },
+      {
+       "d": "2026-08-11",
+       "value": 83.666
+      },
+      {
+       "d": "2026-08-12",
+       "value": 83.642
+      },
+      {
+       "d": "2026-08-13",
+       "value": 83.633
+      },
+      {
+       "d": "2026-08-14",
+       "value": 83.542
+      },
+      {
+       "d": "2026-08-15",
+       "value": 83.486
+      },
+      {
+       "d": "2026-08-16",
+       "value": 83.682
+      },
+      {
+       "d": "2026-08-17",
+       "value": 83.716
+      },
+      {
+       "d": "2026-08-18",
+       "value": 83.761
+      },
+      {
+       "d": "2026-08-19",
+       "value": 83.786
+      },
+      {
+       "d": "2026-08-20",
+       "value": 83.79
+      },
+      {
+       "d": "2026-08-21",
+       "value": 83.862
+      },
+      {
+       "d": "2026-08-22",
+       "value": 83.906
+      },
+      {
+       "d": "2026-08-23",
+       "value": 83.873
+      },
+      {
+       "d": "2026-08-24",
+       "value": 83.845
+      },
+      {
+       "d": "2026-08-25",
+       "value": 83.913
+      },
+      {
+       "d": "2026-08-26",
+       "value": 83.784
+      },
+      {
+       "d": "2026-08-27",
+       "value": 83.943
+      },
+      {
+       "d": "2026-08-28",
+       "value": 83.885
+      },
+      {
+       "d": "2026-08-29",
+       "value": 83.894
+      },
+      {
+       "d": "2026-08-30",
+       "value": 83.796
+      },
+      {
+       "d": "2026-08-31",
+       "value": 83.738
+      },
+      {
+       "d": "2026-09-01",
+       "value": 83.778
+      },
+      {
+       "d": "2026-09-02",
+       "value": 83.799
+      },
+      {
+       "d": "2026-09-03",
+       "value": 83.829
+      },
+      {
+       "d": "2026-09-04",
+       "value": 83.706
+      },
+      {
+       "d": "2026-09-05",
+       "value": 83.647
+      },
+      {
+       "d": "2026-09-06",
+       "value": 83.798
+      },
+      {
+       "d": "2026-09-07",
+       "value": 83.791
+      },
+      {
+       "d": "2026-09-08",
+       "value": 83.848
+      },
+      {
+       "d": "2026-09-09",
+       "value": 83.955
+      },
+      {
+       "d": "2026-09-10",
+       "value": 83.791
+      },
+      {
+       "d": "2026-09-11",
+       "value": 83.75
+      },
+      {
+       "d": "2026-09-12",
+       "value": 83.747
+      },
+      {
+       "d": "2026-09-13",
+       "value": 83.747
+      },
+      {
+       "d": "2026-09-14",
+       "value": 83.666
+      },
+      {
+       "d": "2026-09-15",
+       "value": 83.664
+      },
+      {
+       "d": "2026-09-16",
+       "value": 83.687
+      },
+      {
+       "d": "2026-09-17",
+       "value": 83.701
+      },
+      {
+       "d": "2026-09-18",
+       "value": 83.699
+      },
+      {
+       "d": "2026-09-19",
+       "value": 83.715
+      },
+      {
+       "d": "2026-09-20",
+       "value": 83.687
+      },
+      {
+       "d": "2026-09-21",
+       "value": 83.731
+      },
+      {
+       "d": "2026-09-22",
+       "value": 83.649
+      },
+      {
+       "d": "2026-09-23",
+       "value": 83.611
+      },
+      {
+       "d": "2026-09-24",
+       "value": 83.631
+      },
+      {
+       "d": "2026-09-25",
+       "value": 83.63
+      },
+      {
+       "d": "2026-09-26",
+       "value": 83.742
+      },
+      {
+       "d": "2026-09-27",
+       "value": 83.714
+      },
+      {
+       "d": "2026-09-28",
+       "value": 83.8
+      },
+      {
+       "d": "2026-09-29",
+       "value": 83.629
+      },
+      {
+       "d": "2026-09-30",
+       "value": 83.608
+      },
+      {
+       "d": "2026-10-01",
+       "value": 83.487
+      },
+      {
+       "d": "2026-10-02",
+       "value": 83.592
+      },
+      {
+       "d": "2026-10-03",
+       "value": 83.655
+      },
+      {
+       "d": "2026-10-04",
+       "value": 83.784
+      },
+      {
+       "d": "2026-10-05",
+       "value": 83.908
+      },
+      {
+       "d": "2026-10-06",
+       "value": 83.783
+      },
+      {
+       "d": "2026-10-07",
+       "value": 83.831
+      },
+      {
+       "d": "2026-10-08",
+       "value": 83.865
+      },
+      {
+       "d": "2026-10-09",
+       "value": 83.648
+      },
+      {
+       "d": "2026-10-10",
+       "value": 83.693
+      },
+      {
+       "d": "2026-10-11",
+       "value": 83.735
+      },
+      {
+       "d": "2026-10-12",
+       "value": 83.619
+      },
+      {
+       "d": "2026-10-13",
+       "value": 83.691
+      },
+      {
+       "d": "2026-10-14",
+       "value": 83.791
+      },
+      {
+       "d": "2026-10-15",
+       "value": 83.794
+      },
+      {
+       "d": "2026-10-16",
+       "value": 83.931
+      },
+      {
+       "d": "2026-10-17",
+       "value": 83.886
+      },
+      {
+       "d": "2026-10-18",
+       "value": 83.814
+      },
+      {
+       "d": "2026-10-19",
+       "value": 83.953
+      },
+      {
+       "d": "2026-10-20",
+       "value": 83.972
+      },
+      {
+       "d": "2026-10-21",
+       "value": 83.973
+      }
+     ],
+     "source": "synthetic"
+    },
+    "gsec_10y": {
+     "series_id": "gsec_10y",
+     "name": "Gsec 10Y",
+     "unit": "percent",
+     "freq": "daily",
+     "points": [
+      {
+       "d": "2026-02-04",
+       "value": 7.045
+      },
+      {
+       "d": "2026-02-05",
+       "value": 7.035
+      },
+      {
+       "d": "2026-02-06",
+       "value": 7.041
+      },
+      {
+       "d": "2026-02-07",
+       "value": 7.046
+      },
+      {
+       "d": "2026-02-08",
+       "value": 7.06
+      },
+      {
+       "d": "2026-02-09",
+       "value": 7.065
+      },
+      {
+       "d": "2026-02-10",
+       "value": 7.043
+      },
+      {
+       "d": "2026-02-11",
+       "value": 7.033
+      },
+      {
+       "d": "2026-02-12",
+       "value": 7.117
+      },
+      {
+       "d": "2026-02-13",
+       "value": 7.118
+      },
+      {
+       "d": "2026-02-14",
+       "value": 7.122
+      },
+      {
+       "d": "2026-02-15",
+       "value": 7.104
+      },
+      {
+       "d": "2026-02-16",
+       "value": 7.12
+      },
+      {
+       "d": "2026-02-17",
+       "value": 7.187
+      },
+      {
+       "d": "2026-02-18",
+       "value": 7.16
+      },
+      {
+       "d": "2026-02-19",
+       "value": 7.112
+      },
+      {
+       "d": "2026-02-20",
+       "value": 7.099
+      },
+      {
+       "d": "2026-02-21",
+       "value": 7.193
+      },
+      {
+       "d": "2026-02-22",
+       "value": 7.214
+      },
+      {
+       "d": "2026-02-23",
+       "value": 7.133
+      },
+      {
+       "d": "2026-02-24",
+       "value": 7.156
+      },
+      {
+       "d": "2026-02-25",
+       "value": 7.143
+      },
+      {
+       "d": "2026-02-26",
+       "value": 7.149
+      },
+      {
+       "d": "2026-02-27",
+       "value": 7.148
+      },
+      {
+       "d": "2026-02-28",
+       "value": 7.15
+      },
+      {
+       "d": "2026-03-01",
+       "value": 7.15
+      },
+      {
+       "d": "2026-03-02",
+       "value": 7.19
+      },
+      {
+       "d": "2026-03-03",
+       "value": 7.219
+      },
+      {
+       "d": "2026-03-04",
+       "value": 7.208
+      },
+      {
+       "d": "2026-03-05",
+       "value": 7.241
+      },
+      {
+       "d": "2026-03-06",
+       "value": 7.239
+      },
+      {
+       "d": "2026-03-07",
+       "value": 7.216
+      },
+      {
+       "d": "2026-03-08",
+       "value": 7.26
+      },
+      {
+       "d": "2026-03-09",
+       "value": 7.292
+      },
+      {
+       "d": "2026-03-10",
+       "value": 7.238
+      },
+      {
+       "d": "2026-03-11",
+       "value": 7.273
+      },
+      {
+       "d": "2026-03-12",
+       "value": 7.273
+      },
+      {
+       "d": "2026-03-13",
+       "value": 7.322
+      },
+      {
+       "d": "2026-03-14",
+       "value": 7.256
+      },
+      {
+       "d": "2026-03-15",
+       "value": 7.27
+      },
+      {
+       "d": "2026-03-16",
+       "value": 7.249
+      },
+      {
+       "d": "2026-03-17",
+       "value": 7.223
+      },
+      {
+       "d": "2026-03-18",
+       "value": 7.211
+      },
+      {
+       "d": "2026-03-19",
+       "value": 7.151
+      },
+      {
+       "d": "2026-03-20",
+       "value": 7.098
+      },
+      {
+       "d": "2026-03-21",
+       "value": 7.097
+      },
+      {
+       "d": "2026-03-22",
+       "value": 7.125
+      },
+      {
+       "d": "2026-03-23",
+       "value": 7.161
+      },
+      {
+       "d": "2026-03-24",
+       "value": 7.209
+      },
+      {
+       "d": "2026-03-25",
+       "value": 7.169
+      },
+      {
+       "d": "2026-03-26",
+       "value": 7.176
+      },
+      {
+       "d": "2026-03-27",
+       "value": 7.16
+      },
+      {
+       "d": "2026-03-28",
+       "value": 7.148
+      },
+      {
+       "d": "2026-03-29",
+       "value": 7.073
+      },
+      {
+       "d": "2026-03-30",
+       "value": 7.081
+      },
+      {
+       "d": "2026-03-31",
+       "value": 7.155
+      },
+      {
+       "d": "2026-04-01",
+       "value": 7.143
+      },
+      {
+       "d": "2026-04-02",
+       "value": 7.165
+      },
+      {
+       "d": "2026-04-03",
+       "value": 7.204
+      },
+      {
+       "d": "2026-04-04",
+       "value": 7.168
+      },
+      {
+       "d": "2026-04-05",
+       "value": 7.151
+      },
+      {
+       "d": "2026-04-06",
+       "value": 7.133
+      },
+      {
+       "d": "2026-04-07",
+       "value": 7.16
+      },
+      {
+       "d": "2026-04-08",
+       "value": 7.136
+      },
+      {
+       "d": "2026-04-09",
+       "value": 7.159
+      },
+      {
+       "d": "2026-04-10",
+       "value": 7.119
+      },
+      {
+       "d": "2026-04-11",
+       "value": 7.14
+      },
+      {
+       "d": "2026-04-12",
+       "value": 7.161
+      },
+      {
+       "d": "2026-04-13",
+       "value": 7.136
+      },
+      {
+       "d": "2026-04-14",
+       "value": 7.139
+      },
+      {
+       "d": "2026-04-15",
+       "value": 7.141
+      },
+      {
+       "d": "2026-04-16",
+       "value": 7.088
+      },
+      {
+       "d": "2026-04-17",
+       "value": 7.101
+      },
+      {
+       "d": "2026-04-18",
+       "value": 7.082
+      },
+      {
+       "d": "2026-04-19",
+       "value": 7.039
+      },
+      {
+       "d": "2026-04-20",
+       "value": 7.089
+      },
+      {
+       "d": "2026-04-21",
+       "value": 7.083
+      },
+      {
+       "d": "2026-04-22",
+       "value": 7.13
+      },
+      {
+       "d": "2026-04-23",
+       "value": 7.139
+      },
+      {
+       "d": "2026-04-24",
+       "value": 7.073
+      },
+      {
+       "d": "2026-04-25",
+       "value": 7.08
+      },
+      {
+       "d": "2026-04-26",
+       "value": 7.068
+      },
+      {
+       "d": "2026-04-27",
+       "value": 7.047
+      },
+      {
+       "d": "2026-04-28",
+       "value": 7.022
+      },
+      {
+       "d": "2026-04-29",
+       "value": 6.998
+      },
+      {
+       "d": "2026-04-30",
+       "value": 6.962
+      },
+      {
+       "d": "2026-05-01",
+       "value": 6.989
+      },
+      {
+       "d": "2026-05-02",
+       "value": 7.015
+      },
+      {
+       "d": "2026-05-03",
+       "value": 7.036
+      },
+      {
+       "d": "2026-05-04",
+       "value": 7.034
+      },
+      {
+       "d": "2026-05-05",
+       "value": 7.028
+      },
+      {
+       "d": "2026-05-06",
+       "value": 7.01
+      },
+      {
+       "d": "2026-05-07",
+       "value": 7.021
+      },
+      {
+       "d": "2026-05-08",
+       "value": 7.061
+      },
+      {
+       "d": "2026-05-09",
+       "value": 7.041
+      },
+      {
+       "d": "2026-05-10",
+       "value": 7.027
+      },
+      {
+       "d": "2026-05-11",
+       "value": 7.049
+      },
+      {
+       "d": "2026-05-12",
+       "value": 6.981
+      },
+      {
+       "d": "2026-05-13",
+       "value": 6.949
+      },
+      {
+       "d": "2026-05-14",
+       "value": 6.951
+      },
+      {
+       "d": "2026-05-15",
+       "value": 7.006
+      },
+      {
+       "d": "2026-05-16",
+       "value": 7.036
+      },
+      {
+       "d": "2026-05-17",
+       "value": 7.016
+      },
+      {
+       "d": "2026-05-18",
+       "value": 7.044
+      },
+      {
+       "d": "2026-05-19",
+       "value": 7.033
+      },
+      {
+       "d": "2026-05-20",
+       "value": 7.012
+      },
+      {
+       "d": "2026-05-21",
+       "value": 7.035
+      },
+      {
+       "d": "2026-05-22",
+       "value": 7.012
+      },
+      {
+       "d": "2026-05-23",
+       "value": 6.977
+      },
+      {
+       "d": "2026-05-24",
+       "value": 6.945
+      },
+      {
+       "d": "2026-05-25",
+       "value": 6.925
+      },
+      {
+       "d": "2026-05-26",
+       "value": 6.948
+      },
+      {
+       "d": "2026-05-27",
+       "value": 6.959
+      },
+      {
+       "d": "2026-05-28",
+       "value": 6.935
+      },
+      {
+       "d": "2026-05-29",
+       "value": 6.984
+      },
+      {
+       "d": "2026-05-30",
+       "value": 7.002
+      },
+      {
+       "d": "2026-05-31",
+       "value": 6.97
+      },
+      {
+       "d": "2026-06-01",
+       "value": 6.946
+      },
+      {
+       "d": "2026-06-02",
+       "value": 6.88
+      },
+      {
+       "d": "2026-06-03",
+       "value": 6.875
+      },
+      {
+       "d": "2026-06-04",
+       "value": 6.933
+      },
+      {
+       "d": "2026-06-05",
+       "value": 6.927
+      },
+      {
+       "d": "2026-06-06",
+       "value": 6.895
+      },
+      {
+       "d": "2026-06-07",
+       "value": 6.858
+      },
+      {
+       "d": "2026-06-08",
+       "value": 6.862
+      },
+      {
+       "d": "2026-06-09",
+       "value": 6.907
+      },
+      {
+       "d": "2026-06-10",
+       "value": 6.942
+      },
+      {
+       "d": "2026-06-11",
+       "value": 7.007
+      },
+      {
+       "d": "2026-06-12",
+       "value": 7.029
+      },
+      {
+       "d": "2026-06-13",
+       "value": 7.04
+      },
+      {
+       "d": "2026-06-14",
+       "value": 6.979
+      },
+      {
+       "d": "2026-06-15",
+       "value": 7.028
+      },
+      {
+       "d": "2026-06-16",
+       "value": 6.999
+      },
+      {
+       "d": "2026-06-17",
+       "value": 6.97
+      },
+      {
+       "d": "2026-06-18",
+       "value": 6.955
+      },
+      {
+       "d": "2026-06-19",
+       "value": 6.973
+      },
+      {
+       "d": "2026-06-20",
+       "value": 6.96
+      },
+      {
+       "d": "2026-06-21",
+       "value": 6.949
+      },
+      {
+       "d": "2026-06-22",
+       "value": 6.92
+      },
+      {
+       "d": "2026-06-23",
+       "value": 6.913
+      },
+      {
+       "d": "2026-06-24",
+       "value": 6.879
+      },
+      {
+       "d": "2026-06-25",
+       "value": 6.891
+      },
+      {
+       "d": "2026-06-26",
+       "value": 6.863
+      },
+      {
+       "d": "2026-06-27",
+       "value": 6.851
+      },
+      {
+       "d": "2026-06-28",
+       "value": 6.816
+      },
+      {
+       "d": "2026-06-29",
+       "value": 6.87
+      },
+      {
+       "d": "2026-06-30",
+       "value": 6.881
+      },
+      {
+       "d": "2026-07-01",
+       "value": 6.905
+      },
+      {
+       "d": "2026-07-02",
+       "value": 6.907
+      },
+      {
+       "d": "2026-07-03",
+       "value": 6.949
+      },
+      {
+       "d": "2026-07-04",
+       "value": 6.928
+      },
+      {
+       "d": "2026-07-05",
+       "value": 6.959
+      },
+      {
+       "d": "2026-07-06",
+       "value": 7.03
+      },
+      {
+       "d": "2026-07-07",
+       "value": 7.051
+      },
+      {
+       "d": "2026-07-08",
+       "value": 7.108
+      },
+      {
+       "d": "2026-07-09",
+       "value": 7.102
+      },
+      {
+       "d": "2026-07-10",
+       "value": 7.055
+      },
+      {
+       "d": "2026-07-11",
+       "value": 7.016
+      },
+      {
+       "d": "2026-07-12",
+       "value": 7.018
+      },
+      {
+       "d": "2026-07-13",
+       "value": 7.037
+      },
+      {
+       "d": "2026-07-14",
+       "value": 7.031
+      },
+      {
+       "d": "2026-07-15",
+       "value": 6.992
+      },
+      {
+       "d": "2026-07-16",
+       "value": 7.048
+      },
+      {
+       "d": "2026-07-17",
+       "value": 7.005
+      },
+      {
+       "d": "2026-07-18",
+       "value": 7.003
+      },
+      {
+       "d": "2026-07-19",
+       "value": 7.042
+      },
+      {
+       "d": "2026-07-20",
+       "value": 7.024
+      },
+      {
+       "d": "2026-07-21",
+       "value": 7.016
+      },
+      {
+       "d": "2026-07-22",
+       "value": 6.972
+      },
+      {
+       "d": "2026-07-23",
+       "value": 6.961
+      },
+      {
+       "d": "2026-07-24",
+       "value": 6.975
+      },
+      {
+       "d": "2026-07-25",
+       "value": 6.934
+      },
+      {
+       "d": "2026-07-26",
+       "value": 6.947
+      },
+      {
+       "d": "2026-07-27",
+       "value": 6.949
+      },
+      {
+       "d": "2026-07-28",
+       "value": 7.013
+      },
+      {
+       "d": "2026-07-29",
+       "value": 7.024
+      },
+      {
+       "d": "2026-07-30",
+       "value": 6.985
+      },
+      {
+       "d": "2026-07-31",
+       "value": 7.007
+      },
+      {
+       "d": "2026-08-01",
+       "value": 7.009
+      },
+      {
+       "d": "2026-08-02",
+       "value": 6.979
+      },
+      {
+       "d": "2026-08-03",
+       "value": 7.008
+      },
+      {
+       "d": "2026-08-04",
+       "value": 7.006
+      },
+      {
+       "d": "2026-08-05",
+       "value": 6.964
+      },
+      {
+       "d": "2026-08-06",
+       "value": 6.991
+      },
+      {
+       "d": "2026-08-07",
+       "value": 6.952
+      },
+      {
+       "d": "2026-08-08",
+       "value": 6.955
+      },
+      {
+       "d": "2026-08-09",
+       "value": 6.931
+      },
+      {
+       "d": "2026-08-10",
+       "value": 6.941
+      },
+      {
+       "d": "2026-08-11",
+       "value": 6.997
+      },
+      {
+       "d": "2026-08-12",
+       "value": 6.96
+      },
+      {
+       "d": "2026-08-13",
+       "value": 6.97
+      },
+      {
+       "d": "2026-08-14",
+       "value": 6.987
+      },
+      {
+       "d": "2026-08-15",
+       "value": 6.985
+      },
+      {
+       "d": "2026-08-16",
+       "value": 7.023
+      },
+      {
+       "d": "2026-08-17",
+       "value": 7.019
+      },
+      {
+       "d": "2026-08-18",
+       "value": 7.021
+      },
+      {
+       "d": "2026-08-19",
+       "value": 6.999
+      },
+      {
+       "d": "2026-08-20",
+       "value": 6.955
+      },
+      {
+       "d": "2026-08-21",
+       "value": 6.932
+      },
+      {
+       "d": "2026-08-22",
+       "value": 6.933
+      },
+      {
+       "d": "2026-08-23",
+       "value": 6.925
+      },
+      {
+       "d": "2026-08-24",
+       "value": 6.975
+      },
+      {
+       "d": "2026-08-25",
+       "value": 6.98
+      },
+      {
+       "d": "2026-08-26",
+       "value": 6.934
+      },
+      {
+       "d": "2026-08-27",
+       "value": 6.921
+      },
+      {
+       "d": "2026-08-28",
+       "value": 6.954
+      },
+      {
+       "d": "2026-08-29",
+       "value": 6.983
+      },
+      {
+       "d": "2026-08-30",
+       "value": 7.014
+      },
+      {
+       "d": "2026-08-31",
+       "value": 7.067
+      },
+      {
+       "d": "2026-09-01",
+       "value": 7.103
+      },
+      {
+       "d": "2026-09-02",
+       "value": 7.086
+      },
+      {
+       "d": "2026-09-03",
+       "value": 7.114
+      },
+      {
+       "d": "2026-09-04",
+       "value": 7.106
+      },
+      {
+       "d": "2026-09-05",
+       "value": 7.128
+      },
+      {
+       "d": "2026-09-06",
+       "value": 7.095
+      },
+      {
+       "d": "2026-09-07",
+       "value": 7.125
+      },
+      {
+       "d": "2026-09-08",
+       "value": 7.13
+      },
+      {
+       "d": "2026-09-09",
+       "value": 7.125
+      },
+      {
+       "d": "2026-09-10",
+       "value": 7.139
+      },
+      {
+       "d": "2026-09-11",
+       "value": 7.112
+      },
+      {
+       "d": "2026-09-12",
+       "value": 7.129
+      },
+      {
+       "d": "2026-09-13",
+       "value": 7.137
+      },
+      {
+       "d": "2026-09-14",
+       "value": 7.136
+      },
+      {
+       "d": "2026-09-15",
+       "value": 7.187
+      },
+      {
+       "d": "2026-09-16",
+       "value": 7.173
+      },
+      {
+       "d": "2026-09-17",
+       "value": 7.144
+      },
+      {
+       "d": "2026-09-18",
+       "value": 7.126
+      },
+      {
+       "d": "2026-09-19",
+       "value": 7.137
+      },
+      {
+       "d": "2026-09-20",
+       "value": 7.135
+      },
+      {
+       "d": "2026-09-21",
+       "value": 7.193
+      },
+      {
+       "d": "2026-09-22",
+       "value": 7.154
+      },
+      {
+       "d": "2026-09-23",
+       "value": 7.165
+      },
+      {
+       "d": "2026-09-24",
+       "value": 7.155
+      },
+      {
+       "d": "2026-09-25",
+       "value": 7.133
+      },
+      {
+       "d": "2026-09-26",
+       "value": 7.165
+      },
+      {
+       "d": "2026-09-27",
+       "value": 7.19
+      },
+      {
+       "d": "2026-09-28",
+       "value": 7.152
+      },
+      {
+       "d": "2026-09-29",
+       "value": 7.162
+      },
+      {
+       "d": "2026-09-30",
+       "value": 7.115
+      },
+      {
+       "d": "2026-10-01",
+       "value": 7.094
+      },
+      {
+       "d": "2026-10-02",
+       "value": 7.136
+      },
+      {
+       "d": "2026-10-03",
+       "value": 7.147
+      },
+      {
+       "d": "2026-10-04",
+       "value": 7.171
+      },
+      {
+       "d": "2026-10-05",
+       "value": 7.157
+      },
+      {
+       "d": "2026-10-06",
+       "value": 7.118
+      },
+      {
+       "d": "2026-10-07",
+       "value": 7.101
+      },
+      {
+       "d": "2026-10-08",
+       "value": 7.059
+      },
+      {
+       "d": "2026-10-09",
+       "value": 7.004
+      },
+      {
+       "d": "2026-10-10",
+       "value": 6.991
+      },
+      {
+       "d": "2026-10-11",
+       "value": 6.994
+      },
+      {
+       "d": "2026-10-12",
+       "value": 7.007
+      },
+      {
+       "d": "2026-10-13",
+       "value": 7.004
+      },
+      {
+       "d": "2026-10-14",
+       "value": 6.983
+      },
+      {
+       "d": "2026-10-15",
+       "value": 6.985
+      },
+      {
+       "d": "2026-10-16",
+       "value": 7.016
+      },
+      {
+       "d": "2026-10-17",
+       "value": 6.985
+      },
+      {
+       "d": "2026-10-18",
+       "value": 7.001
+      },
+      {
+       "d": "2026-10-19",
+       "value": 7.042
+      },
+      {
+       "d": "2026-10-20",
+       "value": 7.082
+      },
+      {
+       "d": "2026-10-21",
+       "value": 7.101
+      }
+     ],
+     "source": "synthetic"
+    },
+    "crude_brent": {
+     "series_id": "crude_brent",
+     "name": "Crude Brent",
+     "unit": "usd",
+     "freq": "daily",
+     "points": [
+      {
+       "d": "2026-02-04",
+       "value": 80.52
+      },
+      {
+       "d": "2026-02-05",
+       "value": 80.109
+      },
+      {
+       "d": "2026-02-06",
+       "value": 80.001
+      },
+      {
+       "d": "2026-02-07",
+       "value": 79.104
+      },
+      {
+       "d": "2026-02-08",
+       "value": 78.929
+      },
+      {
+       "d": "2026-02-09",
+       "value": 78.252
+      },
+      {
+       "d": "2026-02-10",
+       "value": 77.621
+      },
+      {
+       "d": "2026-02-11",
+       "value": 77.568
+      },
+      {
+       "d": "2026-02-12",
+       "value": 76.258
+      },
+      {
+       "d": "2026-02-13",
+       "value": 75.901
+      },
+      {
+       "d": "2026-02-14",
+       "value": 76.632
+      },
+      {
+       "d": "2026-02-15",
+       "value": 75.866
+      },
+      {
+       "d": "2026-02-16",
+       "value": 75.376
+      },
+      {
+       "d": "2026-02-17",
+       "value": 76.938
+      },
+      {
+       "d": "2026-02-18",
+       "value": 75.855
+      },
+      {
+       "d": "2026-02-19",
+       "value": 74.997
+      },
+      {
+       "d": "2026-02-20",
+       "value": 75.22
+      },
+      {
+       "d": "2026-02-21",
+       "value": 75.658
+      },
+      {
+       "d": "2026-02-22",
+       "value": 76.447
+      },
+      {
+       "d": "2026-02-23",
+       "value": 76.469
+      },
+      {
+       "d": "2026-02-24",
+       "value": 77.986
+      },
+      {
+       "d": "2026-02-25",
+       "value": 77.239
+      },
+      {
+       "d": "2026-02-26",
+       "value": 77.653
+      },
+      {
+       "d": "2026-02-27",
+       "value": 77.243
+      },
+      {
+       "d": "2026-02-28",
+       "value": 77.179
+      },
+      {
+       "d": "2026-03-01",
+       "value": 76.851
+      },
+      {
+       "d": "2026-03-02",
+       "value": 77.346
+      },
+      {
+       "d": "2026-03-03",
+       "value": 77.859
+      },
+      {
+       "d": "2026-03-04",
+       "value": 77.524
+      },
+      {
+       "d": "2026-03-05",
+       "value": 77.049
+      },
+      {
+       "d": "2026-03-06",
+       "value": 77.318
+      },
+      {
+       "d": "2026-03-07",
+       "value": 76.773
+      },
+      {
+       "d": "2026-03-08",
+       "value": 77.657
+      },
+      {
+       "d": "2026-03-09",
+       "value": 78.044
+      },
+      {
+       "d": "2026-03-10",
+       "value": 78.227
+      },
+      {
+       "d": "2026-03-11",
+       "value": 77.97
+      },
+      {
+       "d": "2026-03-12",
+       "value": 78.739
+      },
+      {
+       "d": "2026-03-13",
+       "value": 79.136
+      },
+      {
+       "d": "2026-03-14",
+       "value": 79.541
+      },
+      {
+       "d": "2026-03-15",
+       "value": 80.759
+      },
+      {
+       "d": "2026-03-16",
+       "value": 81.301
+      },
+      {
+       "d": "2026-03-17",
+       "value": 81.166
+      },
+      {
+       "d": "2026-03-18",
+       "value": 80.67
+      },
+      {
+       "d": "2026-03-19",
+       "value": 79.818
+      },
+      {
+       "d": "2026-03-20",
+       "value": 78.904
+      },
+      {
+       "d": "2026-03-21",
+       "value": 79.443
+      },
+      {
+       "d": "2026-03-22",
+       "value": 80.342
+      },
+      {
+       "d": "2026-03-23",
+       "value": 80.043
+      },
+      {
+       "d": "2026-03-24",
+       "value": 79.47
+      },
+      {
+       "d": "2026-03-25",
+       "value": 79.055
+      },
+      {
+       "d": "2026-03-26",
+       "value": 78.71
+      },
+      {
+       "d": "2026-03-27",
+       "value": 79.484
+      },
+      {
+       "d": "2026-03-28",
+       "value": 79.569
+      },
+      {
+       "d": "2026-03-29",
+       "value": 79.922
+      },
+      {
+       "d": "2026-03-30",
+       "value": 79.85
+      },
+      {
+       "d": "2026-03-31",
+       "value": 80.023
+      },
+      {
+       "d": "2026-04-01",
+       "value": 80.271
+      },
+      {
+       "d": "2026-04-02",
+       "value": 80.649
+      },
+      {
+       "d": "2026-04-03",
+       "value": 80.728
+      },
+      {
+       "d": "2026-04-04",
+       "value": 79.943
+      },
+      {
+       "d": "2026-04-05",
+       "value": 80.36
+      },
+      {
+       "d": "2026-04-06",
+       "value": 80.598
+      },
+      {
+       "d": "2026-04-07",
+       "value": 80.245
+      },
+      {
+       "d": "2026-04-08",
+       "value": 80.605
+      },
+      {
+       "d": "2026-04-09",
+       "value": 80.812
+      },
+      {
+       "d": "2026-04-10",
+       "value": 79.66
+      },
+      {
+       "d": "2026-04-11",
+       "value": 79.219
+      },
+      {
+       "d": "2026-04-12",
+       "value": 80.094
+      },
+      {
+       "d": "2026-04-13",
+       "value": 79.661
+      },
+      {
+       "d": "2026-04-14",
+       "value": 81.054
+      },
+      {
+       "d": "2026-04-15",
+       "value": 81.101
+      },
+      {
+       "d": "2026-04-16",
+       "value": 80.396
+      },
+      {
+       "d": "2026-04-17",
+       "value": 81.292
+      },
+      {
+       "d": "2026-04-18",
+       "value": 81.22
+      },
+      {
+       "d": "2026-04-19",
+       "value": 80.69
+      },
+      {
+       "d": "2026-04-20",
+       "value": 79.861
+      },
+      {
+       "d": "2026-04-21",
+       "value": 80.64
+      },
+      {
+       "d": "2026-04-22",
+       "value": 81.273
+      },
+      {
+       "d": "2026-04-23",
+       "value": 81.608
+      },
+      {
+       "d": "2026-04-24",
+       "value": 80.645
+      },
+      {
+       "d": "2026-04-25",
+       "value": 81.308
+      },
+      {
+       "d": "2026-04-26",
+       "value": 80.582
+      },
+      {
+       "d": "2026-04-27",
+       "value": 80.15
+      },
+      {
+       "d": "2026-04-28",
+       "value": 81.681
+      },
+      {
+       "d": "2026-04-29",
+       "value": 80.841
+      },
+      {
+       "d": "2026-04-30",
+       "value": 82.015
+      },
+      {
+       "d": "2026-05-01",
+       "value": 81.91
+      },
+      {
+       "d": "2026-05-02",
+       "value": 81.073
+      },
+      {
+       "d": "2026-05-03",
+       "value": 80.192
+      },
+      {
+       "d": "2026-05-04",
+       "value": 80.589
+      },
+      {
+       "d": "2026-05-05",
+       "value": 81.592
+      },
+      {
+       "d": "2026-05-06",
+       "value": 80.156
+      },
+      {
+       "d": "2026-05-07",
+       "value": 80.72
+      },
+      {
+       "d": "2026-05-08",
+       "value": 79.222
+      },
+      {
+       "d": "2026-05-09",
+       "value": 78.834
+      },
+      {
+       "d": "2026-05-10",
+       "value": 78.514
+      },
+      {
+       "d": "2026-05-11",
+       "value": 80.161
+      },
+      {
+       "d": "2026-05-12",
+       "value": 81.735
+      },
+      {
+       "d": "2026-05-13",
+       "value": 81.967
+      },
+      {
+       "d": "2026-05-14",
+       "value": 82.043
+      },
+      {
+       "d": "2026-05-15",
+       "value": 80.748
+      },
+      {
+       "d": "2026-05-16",
+       "value": 82.043
+      },
+      {
+       "d": "2026-05-17",
+       "value": 83.451
+      },
+      {
+       "d": "2026-05-18",
+       "value": 83.259
+      },
+      {
+       "d": "2026-05-19",
+       "value": 83.586
+      },
+      {
+       "d": "2026-05-20",
+       "value": 83.247
+      },
+      {
+       "d": "2026-05-21",
+       "value": 83.39
+      },
+      {
+       "d": "2026-05-22",
+       "value": 81.881
+      },
+      {
+       "d": "2026-05-23",
+       "value": 81.319
+      },
+      {
+       "d": "2026-05-24",
+       "value": 81.238
+      },
+      {
+       "d": "2026-05-25",
+       "value": 81.252
+      },
+      {
+       "d": "2026-05-26",
+       "value": 81.11
+      },
+      {
+       "d": "2026-05-27",
+       "value": 80.465
+      },
+      {
+       "d": "2026-05-28",
+       "value": 78.911
+      },
+      {
+       "d": "2026-05-29",
+       "value": 78.841
+      },
+      {
+       "d": "2026-05-30",
+       "value": 77.56
+      },
+      {
+       "d": "2026-05-31",
+       "value": 77.591
+      },
+      {
+       "d": "2026-06-01",
+       "value": 76.919
+      },
+      {
+       "d": "2026-06-02",
+       "value": 77.471
+      },
+      {
+       "d": "2026-06-03",
+       "value": 76.388
+      },
+      {
+       "d": "2026-06-04",
+       "value": 76.895
+      },
+      {
+       "d": "2026-06-05",
+       "value": 77.616
+      },
+      {
+       "d": "2026-06-06",
+       "value": 77.673
+      },
+      {
+       "d": "2026-06-07",
+       "value": 76.985
+      },
+      {
+       "d": "2026-06-08",
+       "value": 76.436
+      },
+      {
+       "d": "2026-06-09",
+       "value": 76.091
+      },
+      {
+       "d": "2026-06-10",
+       "value": 75.006
+      },
+      {
+       "d": "2026-06-11",
+       "value": 74.834
+      },
+      {
+       "d": "2026-06-12",
+       "value": 74.672
+      },
+      {
+       "d": "2026-06-13",
+       "value": 73.779
+      },
+      {
+       "d": "2026-06-14",
+       "value": 73.628
+      },
+      {
+       "d": "2026-06-15",
+       "value": 74.776
+      },
+      {
+       "d": "2026-06-16",
+       "value": 75.049
+      },
+      {
+       "d": "2026-06-17",
+       "value": 74.914
+      },
+      {
+       "d": "2026-06-18",
+       "value": 75.351
+      },
+      {
+       "d": "2026-06-19",
+       "value": 77.092
+      },
+      {
+       "d": "2026-06-20",
+       "value": 77.594
+      },
+      {
+       "d": "2026-06-21",
+       "value": 78.158
+      },
+      {
+       "d": "2026-06-22",
+       "value": 79.339
+      },
+      {
+       "d": "2026-06-23",
+       "value": 80.275
+      },
+      {
+       "d": "2026-06-24",
+       "value": 80.084
+      },
+      {
+       "d": "2026-06-25",
+       "value": 80.301
+      },
+      {
+       "d": "2026-06-26",
+       "value": 79.284
+      },
+      {
+       "d": "2026-06-27",
+       "value": 78.596
+      },
+      {
+       "d": "2026-06-28",
+       "value": 79.26
+      },
+      {
+       "d": "2026-06-29",
+       "value": 79.748
+      },
+      {
+       "d": "2026-06-30",
+       "value": 79.808
+      },
+      {
+       "d": "2026-07-01",
+       "value": 80.39
+      },
+      {
+       "d": "2026-07-02",
+       "value": 80.045
+      },
+      {
+       "d": "2026-07-03",
+       "value": 79.524
+      },
+      {
+       "d": "2026-07-04",
+       "value": 80.743
+      },
+      {
+       "d": "2026-07-05",
+       "value": 80.429
+      },
+      {
+       "d": "2026-07-06",
+       "value": 80.97
+      },
+      {
+       "d": "2026-07-07",
+       "value": 81.775
+      },
+      {
+       "d": "2026-07-08",
+       "value": 81.786
+      },
+      {
+       "d": "2026-07-09",
+       "value": 83.832
+      },
+      {
+       "d": "2026-07-10",
+       "value": 84.392
+      },
+      {
+       "d": "2026-07-11",
+       "value": 86.018
+      },
+      {
+       "d": "2026-07-12",
+       "value": 86.752
+      },
+      {
+       "d": "2026-07-13",
+       "value": 86.584
+      },
+      {
+       "d": "2026-07-14",
+       "value": 86.847
+      },
+      {
+       "d": "2026-07-15",
+       "value": 87.259
+      },
+      {
+       "d": "2026-07-16",
+       "value": 86.699
+      },
+      {
+       "d": "2026-07-17",
+       "value": 86.801
+      },
+      {
+       "d": "2026-07-18",
+       "value": 87.179
+      },
+      {
+       "d": "2026-07-19",
+       "value": 87.964
+      },
+      {
+       "d": "2026-07-20",
+       "value": 87.914
+      },
+      {
+       "d": "2026-07-21",
+       "value": 86.98
+      },
+      {
+       "d": "2026-07-22",
+       "value": 86.978
+      },
+      {
+       "d": "2026-07-23",
+       "value": 85.439
+      },
+      {
+       "d": "2026-07-24",
+       "value": 84.289
+      },
+      {
+       "d": "2026-07-25",
+       "value": 83.985
+      },
+      {
+       "d": "2026-07-26",
+       "value": 83.379
+      },
+      {
+       "d": "2026-07-27",
+       "value": 83.866
+      },
+      {
+       "d": "2026-07-28",
+       "value": 84.323
+      },
+      {
+       "d": "2026-07-29",
+       "value": 83.934
+      },
+      {
+       "d": "2026-07-30",
+       "value": 85.367
+      },
+      {
+       "d": "2026-07-31",
+       "value": 84.87
+      },
+      {
+       "d": "2026-08-01",
+       "value": 84.382
+      },
+      {
+       "d": "2026-08-02",
+       "value": 84.558
+      },
+      {
+       "d": "2026-08-03",
+       "value": 85.485
+      },
+      {
+       "d": "2026-08-04",
+       "value": 84.304
+      },
+      {
+       "d": "2026-08-05",
+       "value": 84.946
+      },
+      {
+       "d": "2026-08-06",
+       "value": 84.543
+      },
+      {
+       "d": "2026-08-07",
+       "value": 83.695
+      },
+      {
+       "d": "2026-08-08",
+       "value": 84.049
+      },
+      {
+       "d": "2026-08-09",
+       "value": 84.736
+      },
+      {
+       "d": "2026-08-10",
+       "value": 84.173
+      },
+      {
+       "d": "2026-08-11",
+       "value": 84.245
+      },
+      {
+       "d": "2026-08-12",
+       "value": 82.859
+      },
+      {
+       "d": "2026-08-13",
+       "value": 82.81
+      },
+      {
+       "d": "2026-08-14",
+       "value": 83.556
+      },
+      {
+       "d": "2026-08-15",
+       "value": 83.063
+      },
+      {
+       "d": "2026-08-16",
+       "value": 83.315
+      },
+      {
+       "d": "2026-08-17",
+       "value": 83.561
+      },
+      {
+       "d": "2026-08-18",
+       "value": 83.846
+      },
+      {
+       "d": "2026-08-19",
+       "value": 85.231
+      },
+      {
+       "d": "2026-08-20",
+       "value": 85.284
+      },
+      {
+       "d": "2026-08-21",
+       "value": 85.534
+      },
+      {
+       "d": "2026-08-22",
+       "value": 85.077
+      },
+      {
+       "d": "2026-08-23",
+       "value": 85.876
+      },
+      {
+       "d": "2026-08-24",
+       "value": 86.517
+      },
+      {
+       "d": "2026-08-25",
+       "value": 86.448
+      },
+      {
+       "d": "2026-08-26",
+       "value": 86.886
+      },
+      {
+       "d": "2026-08-27",
+       "value": 87.528
+      },
+      {
+       "d": "2026-08-28",
+       "value": 88.081
+      },
+      {
+       "d": "2026-08-29",
+       "value": 85.955
+      },
+      {
+       "d": "2026-08-30",
+       "value": 85.678
+      },
+      {
+       "d": "2026-08-31",
+       "value": 86.654
+      },
+      {
+       "d": "2026-09-01",
+       "value": 86.069
+      },
+      {
+       "d": "2026-09-02",
+       "value": 84.545
+      },
+      {
+       "d": "2026-09-03",
+       "value": 84.642
+      },
+      {
+       "d": "2026-09-04",
+       "value": 84.919
+      },
+      {
+       "d": "2026-09-05",
+       "value": 85.338
+      },
+      {
+       "d": "2026-09-06",
+       "value": 85.062
+      },
+      {
+       "d": "2026-09-07",
+       "value": 85.263
+      },
+      {
+       "d": "2026-09-08",
+       "value": 84.828
+      },
+      {
+       "d": "2026-09-09",
+       "value": 84.597
+      },
+      {
+       "d": "2026-09-10",
+       "value": 84.451
+      },
+      {
+       "d": "2026-09-11",
+       "value": 83.6
+      },
+      {
+       "d": "2026-09-12",
+       "value": 85.016
+      },
+      {
+       "d": "2026-09-13",
+       "value": 83.318
+      },
+      {
+       "d": "2026-09-14",
+       "value": 84.082
+      },
+      {
+       "d": "2026-09-15",
+       "value": 83.779
+      },
+      {
+       "d": "2026-09-16",
+       "value": 83.831
+      },
+      {
+       "d": "2026-09-17",
+       "value": 85.301
+      },
+      {
+       "d": "2026-09-18",
+       "value": 84.528
+      },
+      {
+       "d": "2026-09-19",
+       "value": 84.814
+      },
+      {
+       "d": "2026-09-20",
+       "value": 83.705
+      },
+      {
+       "d": "2026-09-21",
+       "value": 83.552
+      },
+      {
+       "d": "2026-09-22",
+       "value": 84.456
+      },
+      {
+       "d": "2026-09-23",
+       "value": 85.114
+      },
+      {
+       "d": "2026-09-24",
+       "value": 85.827
+      },
+      {
+       "d": "2026-09-25",
+       "value": 85.506
+      },
+      {
+       "d": "2026-09-26",
+       "value": 86.11
+      },
+      {
+       "d": "2026-09-27",
+       "value": 85.171
+      },
+      {
+       "d": "2026-09-28",
+       "value": 85.876
+      },
+      {
+       "d": "2026-09-29",
+       "value": 85.58
+      },
+      {
+       "d": "2026-09-30",
+       "value": 84.723
+      },
+      {
+       "d": "2026-10-01",
+       "value": 84.911
+      },
+      {
+       "d": "2026-10-02",
+       "value": 84.483
+      },
+      {
+       "d": "2026-10-03",
+       "value": 84.393
+      },
+      {
+       "d": "2026-10-04",
+       "value": 85.562
+      },
+      {
+       "d": "2026-10-05",
+       "value": 85.075
+      },
+      {
+       "d": "2026-10-06",
+       "value": 85.796
+      },
+      {
+       "d": "2026-10-07",
+       "value": 85.995
+      },
+      {
+       "d": "2026-10-08",
+       "value": 86.541
+      },
+      {
+       "d": "2026-10-09",
+       "value": 88.281
+      },
+      {
+       "d": "2026-10-10",
+       "value": 88.144
+      },
+      {
+       "d": "2026-10-11",
+       "value": 88.178
+      },
+      {
+       "d": "2026-10-12",
+       "value": 88.59
+      },
+      {
+       "d": "2026-10-13",
+       "value": 87.65
+      },
+      {
+       "d": "2026-10-14",
+       "value": 87.756
+      },
+      {
+       "d": "2026-10-15",
+       "value": 88.313
+      },
+      {
+       "d": "2026-10-16",
+       "value": 88.178
+      },
+      {
+       "d": "2026-10-17",
+       "value": 87.265
+      },
+      {
+       "d": "2026-10-18",
+       "value": 87.145
+      },
+      {
+       "d": "2026-10-19",
+       "value": 87.152
+      },
+      {
+       "d": "2026-10-20",
+       "value": 86.54
+      },
+      {
+       "d": "2026-10-21",
+       "value": 86.655
+      }
+     ],
+     "source": "synthetic"
+    }
+   },
+   "repo_rate": 6.378,
+   "cpi_yoy": 5.252,
+   "gdp_yoy": 7.155,
+   "usdinr": 83.973,
+   "gsec_10y": 7.101,
+   "crude_brent": 86.655,
+   "rate_cycle": "ON_HOLD",
+   "inflation_regime": "IN_BAND",
+   "currency_pressure": "STABLE",
+   "yield_curve_note": "10Y G-sec at 7.10% vs repo 6.38% (spread +0.72pp)"
+  },
+  "news_sentiment": {
+   "agent_name": "news_sentiment",
+   "agent_id": 4,
+   "produced_at": "2026-10-20T19:40:43.059107Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline or no API key); rule-based fallback used",
+    "Sentiment from keyword lexicon, not the LLM. Cannot handle negation or context; treat these scores as weak."
+   ],
+   "evidence": [
+    {
+     "source_agent": "news_sentiment",
+     "claim": "Relevance-weighted news sentiment across 60 articles",
+     "value": "+0.300",
+     "as_of": "2026-10-21",
+     "provenance": "LIVE",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "articles": [
+    {
+     "title": "RBI holds repo rate steady at 6.42%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $77.8/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 83.47 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "RBI holds repo rate steady at 6.27%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $78.6/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 82.73 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "RBI holds repo rate steady at 6.67%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $70.9/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 83.72 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "RBI holds repo rate steady at 6.22%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $86.3/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 83.59 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "RBI holds repo rate steady at 6.17%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $82.7/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 83.08 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "RBI holds repo rate steady at 6.64%, flags food inflation risk",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "FINANCIAL_SERVICES"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FII inflows turn positive for the third straight session",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "BANKING",
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "IT majors guide cautiously as US discretionary spend stays soft",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Capital goods order book at multi-year high on infra push",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "CAPITAL_GOODS"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Crude slips below $70.1/bbl, easing import bill concerns",
+     "url": null,
+     "sentiment": -1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "ENERGY",
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Rupee weakens past 84.49 against the dollar",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "IT",
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Auto volumes beat estimates on rural demand recovery",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "AUTO"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Metal stocks rally on China stimulus expectations",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "METAL"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "Pharma exporter flags USFDA observation at key facility",
+     "url": null,
+     "sentiment": 0.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "PHARMA"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    },
+    {
+     "title": "FMCG margins expand as input costs moderate",
+     "url": null,
+     "sentiment": 1.0,
+     "relevance": 0.5,
+     "impact_horizon": "short",
+     "affected_sectors": [
+      "FMCG"
+     ],
+     "is_market_moving": false,
+     "reasoning": "Lexicon fallback: keyword polarity only."
+    }
+   ],
+   "article_count": 60,
+   "overall_sentiment": 0.3,
+   "weighted_sentiment": 0.3,
+   "sector_sentiment": {
+    "AUTO": 0.0,
+    "BANKING": 0.0,
+    "CAPITAL_GOODS": 1.0,
+    "ENERGY": -1.0,
+    "FINANCIAL_SERVICES": -1.0,
+    "FMCG": 1.0,
+    "IT": 0.3333,
+    "METAL": 1.0,
+    "PHARMA": 0.0
+   },
+   "market_moving_headlines": [],
+   "sentiment_dispersion": 0.781
+  },
+  "market_data": {
+   "agent_name": "market_data",
+   "agent_id": 1,
+   "produced_at": "2026-10-20T19:40:43.056864Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "no local history archive found; offline mode has nothing real to use, generating synthetic prices as a last resort",
+    "SYNTHETIC market data - offline mode. Not usable for any real decision."
+   ],
+   "evidence": [
+    {
+     "source_agent": "market_data",
+     "claim": "Benchmark ^NSEI last close",
+     "value": 54217.89,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_data",
+     "claim": "India VIX",
+     "value": 14.2,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_data",
+     "claim": "Symbols with usable price history",
+     "value": 64.0,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "benchmark": "^NSEI",
+   "india_vix": 14.2,
+   "india_vix_change_pct": -0.21082220660576523,
+   "breadth_universe_size": 64
+  },
+  "market_breadth": {
+   "agent_name": "market_breadth",
+   "agent_id": 6,
+   "produced_at": "2026-10-20T19:40:43.634304Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "market_breadth",
+     "claim": "Advance/decline ratio",
+     "value": 1.385,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_breadth",
+     "claim": "52-week new highs vs new lows",
+     "value": "5 / 0",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_breadth",
+     "claim": "Stocks above 50-day EMA",
+     "value": "64.1%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "advances": 36,
+   "declines": 26,
+   "unchanged": 2,
+   "advance_decline_ratio": 1.385,
+   "ad_line": 0.1613,
+   "new_highs_52w": 5,
+   "new_lows_52w": 0,
+   "high_low_ratio": 5.0,
+   "pct_above_50ema": 64.06,
+   "participation_score": 0.281,
+   "breadth_signal": "BULLISH",
+   "divergence_with_index": false
+  },
+  "sector_rotation": {
+   "agent_name": "sector_rotation",
+   "agent_id": 7,
+   "produced_at": "2026-10-20T19:40:43.658029Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "sector_rotation",
+     "claim": "Sector leadership (composite RS rank)",
+     "value": "CAPITAL_GOODS, FINANCIAL_SERVICES, ENERGY",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "Weakest sectors",
+     "value": "FMCG, IT, PHARMA",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "CAPITAL_GOODS relative strength vs benchmark (LAGGING)",
+     "value": "+0.00pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "FINANCIAL_SERVICES relative strength vs benchmark (LAGGING)",
+     "value": "+0.00pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "sectors": {
+    "BANKING": {
+     "sector": "BANKING",
+     "rs_21d": 3.913,
+     "rs_63d": -12.083,
+     "rs_126d": -27.991,
+     "composite_rs": -7.267,
+     "rank": 7,
+     "momentum_state": "IMPROVING"
+    },
+    "IT": {
+     "sector": "IT",
+     "rs_21d": 0.866,
+     "rs_63d": -12.943,
+     "rs_126d": -27.257,
+     "composite_rs": -8.901,
+     "rank": 9,
+     "momentum_state": "IMPROVING"
+    },
+    "AUTO": {
+     "sector": "AUTO",
+     "rs_21d": -1.128,
+     "rs_63d": -1.515,
+     "rs_126d": -19.019,
+     "composite_rs": -4.822,
+     "rank": 6,
+     "momentum_state": "IMPROVING"
+    },
+    "PHARMA": {
+     "sector": "PHARMA",
+     "rs_21d": -3.034,
+     "rs_63d": -3.279,
+     "rs_126d": -28.22,
+     "composite_rs": -8.145,
+     "rank": 8,
+     "momentum_state": "IMPROVING"
+    },
+    "FMCG": {
+     "sector": "FMCG",
+     "rs_21d": -10.499,
+     "rs_63d": -12.745,
+     "rs_126d": -31.029,
+     "composite_rs": -15.279,
+     "rank": 10,
+     "momentum_state": "IMPROVING"
+    },
+    "METAL": {
+     "sector": "METAL",
+     "rs_21d": -4.831,
+     "rs_63d": 5.493,
+     "rs_126d": -18.084,
+     "composite_rs": -4.384,
+     "rank": 5,
+     "momentum_state": "IMPROVING"
+    },
+    "ENERGY": {
+     "sector": "ENERGY",
+     "rs_21d": 2.312,
+     "rs_63d": 0.541,
+     "rs_126d": -11.298,
+     "composite_rs": -0.941,
+     "rank": 3,
+     "momentum_state": "IMPROVING"
+    },
+    "CAPITAL_GOODS": {
+     "sector": "CAPITAL_GOODS",
+     "rs_21d": 0.0,
+     "rs_63d": 0.0,
+     "rs_126d": 0.0,
+     "composite_rs": 0.0,
+     "rank": 1,
+     "momentum_state": "LAGGING"
+    },
+    "REALTY": {
+     "sector": "REALTY",
+     "rs_21d": -1.398,
+     "rs_63d": 0.393,
+     "rs_126d": -9.266,
+     "composite_rs": -2.434,
+     "rank": 4,
+     "momentum_state": "IMPROVING"
+    },
+    "FINANCIAL_SERVICES": {
+     "sector": "FINANCIAL_SERVICES",
+     "rs_21d": 0.0,
+     "rs_63d": 0.0,
+     "rs_126d": 0.0,
+     "composite_rs": 0.0,
+     "rank": 2,
+     "momentum_state": "LAGGING"
+    }
+   },
+   "leaders": [
+    "CAPITAL_GOODS",
+    "FINANCIAL_SERVICES",
+    "ENERGY"
+   ],
+   "laggards": [
+    "FMCG",
+    "IT",
+    "PHARMA"
+   ],
+   "rotation_detected": false,
+   "rotation_narrative": "No clear rotation. Leadership remains with CAPITAL_GOODS, FINANCIAL_SERVICES, ENERGY."
+  },
+  "technical_analysis": {
+   "agent_name": "technical_analysis",
+   "agent_id": 5,
+   "produced_at": "2026-10-20T19:40:43.659026Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "technical_analysis",
+     "claim": "^NSEI technical signal",
+     "value": "STRONG_BULLISH",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "technical_analysis",
+     "claim": "^NSEI RSI(14)",
+     "value": 67.9,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "technical_analysis",
+     "claim": "Constituents trading above their 200-day EMA",
+     "value": "60.9%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "indicators": {
+    "ABB": {
+     "symbol": "ABB",
+     "rsi_14": 51.898511573450335,
+     "ema_12": 1518.1851490499787,
+     "ema_26": 1505.631029623211,
+     "ema_200": 1389.3252890089755,
+     "macd": 12.554119426767784,
+     "macd_signal": 14.605908978809914,
+     "macd_hist": -2.0517895520421305,
+     "adx_14": 10.954604883933772,
+     "atr_14": 38.12403313779134,
+     "atr_pct": 2.5188818944977203,
+     "close": 1513.53,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "AUROPHARMA": {
+     "symbol": "AUROPHARMA",
+     "rsi_14": 47.01921887506266,
+     "ema_12": 837.7722061671843,
+     "ema_26": 827.0019971270384,
+     "ema_200": 740.9363399740406,
+     "macd": 10.770209040145915,
+     "macd_signal": 16.16752342095006,
+     "macd_hist": -5.397314380804147,
+     "adx_14": 32.0246256895114,
+     "atr_14": 16.207770949498023,
+     "atr_pct": 1.9757863942727254,
+     "close": 820.32,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "NEUTRAL"
+    },
+    "AXISBANK": {
+     "symbol": "AXISBANK",
+     "rsi_14": 80.73565706693742,
+     "ema_12": 4194.380307280962,
+     "ema_26": 4100.313542137464,
+     "ema_200": 3823.272193624345,
+     "macd": 94.06676514349874,
+     "macd_signal": 57.03262706707159,
+     "macd_hist": 37.034138076427155,
+     "adx_14": 17.293597054623664,
+     "atr_14": 87.38006534194226,
+     "atr_pct": 1.9740617191345189,
+     "close": 4426.41,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "BAJAJ-AUTO": {
+     "symbol": "BAJAJ-AUTO",
+     "rsi_14": 60.411983856433565,
+     "ema_12": 1159.9213890904216,
+     "ema_26": 1135.7077523259088,
+     "ema_200": 1004.0162817104441,
+     "macd": 24.213636764512785,
+     "macd_signal": 20.00563313438004,
+     "macd_hist": 4.208003630132744,
+     "adx_14": 9.683263746895962,
+     "atr_14": 29.708833625321123,
+     "atr_pct": 2.5121624915712095,
+     "close": 1182.6,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "BAJAJFINSV": {
+     "symbol": "BAJAJFINSV",
+     "rsi_14": 72.1421590598744,
+     "ema_12": 1791.0881134456474,
+     "ema_26": 1744.6850576286533,
+     "ema_200": 1650.4851823652045,
+     "macd": 46.40305581699408,
+     "macd_signal": 44.68106276099348,
+     "macd_hist": 1.7219930560006063,
+     "adx_14": 20.109629040468253,
+     "atr_14": 39.768142378987704,
+     "atr_pct": 2.134526103354519,
+     "close": 1863.09,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "BAJFINANCE": {
+     "symbol": "BAJFINANCE",
+     "rsi_14": 40.214384499233255,
+     "ema_12": 646.3445148895881,
+     "ema_26": 647.7851873691093,
+     "ema_200": 745.8534105416265,
+     "macd": -1.4406724795211403,
+     "macd_signal": 1.5238216492189218,
+     "macd_hist": -2.9644941287400624,
+     "adx_14": 19.074153564782197,
+     "atr_14": 17.081470137251866,
+     "atr_pct": 2.7334725775727104,
+     "close": 624.9,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "BANKBARODA": {
+     "symbol": "BANKBARODA",
+     "rsi_14": 38.11785317320175,
+     "ema_12": 858.6989662399559,
+     "ema_26": 867.6736614235526,
+     "ema_200": 890.4952098822861,
+     "macd": -8.974695183596737,
+     "macd_signal": -6.438424032459324,
+     "macd_hist": -2.536271151137413,
+     "adx_14": 10.097299557071755,
+     "atr_14": 18.765087339174265,
+     "atr_pct": 2.2255138095275346,
+     "close": 843.18,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "BHEL": {
+     "symbol": "BHEL",
+     "rsi_14": 60.983263617576114,
+     "ema_12": 1975.5597847073445,
+     "ema_26": 1944.6913782999857,
+     "ema_200": 1705.274996483027,
+     "macd": 30.86840640735886,
+     "macd_signal": 15.585859643966197,
+     "macd_hist": 15.282546763392665,
+     "adx_14": 18.772053840873156,
+     "atr_14": 51.304986555664904,
+     "atr_pct": 2.532879132470275,
+     "close": 2025.56,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "BPCL": {
+     "symbol": "BPCL",
+     "rsi_14": 51.06104391041499,
+     "ema_12": 348.89139853619486,
+     "ema_26": 346.6267935001582,
+     "ema_200": 342.3977222805664,
+     "macd": 2.2646050360366416,
+     "macd_signal": 4.090631963868663,
+     "macd_hist": -1.8260269278320216,
+     "adx_14": 14.271147805776932,
+     "atr_14": 8.298637061186607,
+     "atr_pct": 2.3889219474888037,
+     "close": 347.38,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "BRITANNIA": {
+     "symbol": "BRITANNIA",
+     "rsi_14": 51.70023280520919,
+     "ema_12": 1994.5255742228865,
+     "ema_26": 1996.2262038277813,
+     "ema_200": 2002.6778474609373,
+     "macd": -1.700629604894857,
+     "macd_signal": -7.050816514863394,
+     "macd_hist": 5.350186909968537,
+     "adx_14": 11.483340489391058,
+     "atr_14": 28.13585768470073,
+     "atr_pct": 1.404699881411733,
+     "close": 2002.98,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "CHOLAFIN": {
+     "symbol": "CHOLAFIN",
+     "rsi_14": 58.42027800677795,
+     "ema_12": 562.2226160924821,
+     "ema_26": 561.272505967174,
+     "ema_200": 582.342793770907,
+     "macd": 0.9501101253081288,
+     "macd_signal": -1.3265032609315364,
+     "macd_hist": 2.2766133862396654,
+     "adx_14": 14.605881962340408,
+     "atr_14": 10.743919153646319,
+     "atr_pct": 1.8805431550875722,
+     "close": 571.32,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "CIPLA": {
+     "symbol": "CIPLA",
+     "rsi_14": 34.59381621570593,
+     "ema_12": 2369.72802715526,
+     "ema_26": 2431.7832162805694,
+     "ema_200": 2496.295399016919,
+     "macd": -62.055189125309425,
+     "macd_signal": -65.05134648946036,
+     "macd_hist": 2.996157364150932,
+     "adx_14": 21.8832398718595,
+     "atr_14": 51.21916298583341,
+     "atr_pct": 2.1838973519847444,
+     "close": 2345.31,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "BEARISH"
+    },
+    "COALINDIA": {
+     "symbol": "COALINDIA",
+     "rsi_14": 77.23661512842011,
+     "ema_12": 1015.9371762367971,
+     "ema_26": 976.0713857681335,
+     "ema_200": 861.9241683575406,
+     "macd": 39.86579046866359,
+     "macd_signal": 34.37698710278925,
+     "macd_hist": 5.48880336587434,
+     "adx_14": 40.14871879068971,
+     "atr_14": 19.37839999895226,
+     "atr_pct": 1.8436129424087166,
+     "close": 1051.11,
+     "above_ema_200": true,
+     "trend_strength": "STRONG",
+     "signal": "BULLISH"
+    },
+    "CUMMINSIND": {
+     "symbol": "CUMMINSIND",
+     "rsi_14": 48.75904392196718,
+     "ema_12": 817.9080012935784,
+     "ema_26": 822.8457274584613,
+     "ema_200": 775.583389278879,
+     "macd": -4.937726164882861,
+     "macd_signal": -5.265230105152429,
+     "macd_hist": 0.3275039402695681,
+     "adx_14": 10.755151736138245,
+     "atr_14": 17.861679683900345,
+     "atr_pct": 2.178997667972032,
+     "close": 819.72,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "DABUR": {
+     "symbol": "DABUR",
+     "rsi_14": 31.346774445154367,
+     "ema_12": 704.1492479726255,
+     "ema_26": 715.8730945933243,
+     "ema_200": 743.4171383427858,
+     "macd": -11.723846620698737,
+     "macd_signal": -10.837565180859576,
+     "macd_hist": -0.886281439839161,
+     "adx_14": 26.5022738656177,
+     "atr_14": 10.024109938939533,
+     "atr_pct": 1.4521381919367715,
+     "close": 690.3,
+     "above_ema_200": false,
+     "trend_strength": "MODERATE",
+     "signal": "STRONG_BEARISH"
+    },
+    "DIVISLAB": {
+     "symbol": "DIVISLAB",
+     "rsi_14": 58.799796500281765,
+     "ema_12": 1003.9441080090525,
+     "ema_26": 1000.1404941440128,
+     "ema_200": 1055.4271483178798,
+     "macd": 3.803613865039665,
+     "macd_signal": 1.1643875407225421,
+     "macd_hist": 2.6392263243171232,
+     "adx_14": 17.454492369224983,
+     "atr_14": 20.6311587382379,
+     "atr_pct": 2.014761595531045,
+     "close": 1024.0,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "DLF": {
+     "symbol": "DLF",
+     "rsi_14": 41.07473843133511,
+     "ema_12": 254.92814962777817,
+     "ema_26": 261.40016996335055,
+     "ema_200": 279.59193355002986,
+     "macd": -6.472020335572381,
+     "macd_signal": -4.603196651288474,
+     "macd_hist": -1.8688236842839068,
+     "adx_14": 21.257108595613747,
+     "atr_14": 8.930713013311001,
+     "atr_pct": 3.5722852053244005,
+     "close": 250.0,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "DRREDDY": {
+     "symbol": "DRREDDY",
+     "rsi_14": 50.96782634077406,
+     "ema_12": 1444.203498304015,
+     "ema_26": 1429.6305518971378,
+     "ema_200": 1254.3449275002697,
+     "macd": 14.572946406877236,
+     "macd_signal": 20.406901124592174,
+     "macd_hist": -5.8339547177149385,
+     "adx_14": 24.066642934444783,
+     "atr_14": 28.167402564179415,
+     "atr_pct": 1.9677394104047206,
+     "close": 1431.46,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "EICHERMOT": {
+     "symbol": "EICHERMOT",
+     "rsi_14": 50.916157116774166,
+     "ema_12": 938.5083439811947,
+     "ema_26": 944.8586675617245,
+     "ema_200": 816.0415642543127,
+     "macd": -6.350323580529789,
+     "macd_signal": -3.0188059256357276,
+     "macd_hist": -3.3315176548940615,
+     "adx_14": 23.111729384387974,
+     "atr_14": 21.201233797935693,
+     "atr_pct": 2.238589538152605,
+     "close": 947.08,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "GODREJCP": {
+     "symbol": "GODREJCP",
+     "rsi_14": 40.721136884562306,
+     "ema_12": 2279.933356184576,
+     "ema_26": 2287.1941576144964,
+     "ema_200": 2287.4161273953323,
+     "macd": -7.2608014299203205,
+     "macd_signal": 2.1086206813117716,
+     "macd_hist": -9.369422111232092,
+     "adx_14": 13.316634684224443,
+     "atr_14": 32.36492082772344,
+     "atr_pct": 1.4453271063789894,
+     "close": 2239.28,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "GODREJPROP": {
+     "symbol": "GODREJPROP",
+     "rsi_14": 52.19182672498883,
+     "ema_12": 649.2137353372331,
+     "ema_26": 649.0083720787046,
+     "ema_200": 614.3893551882359,
+     "macd": 0.2053632585284504,
+     "macd_signal": 0.14286380459676368,
+     "macd_hist": 0.06249945393168671,
+     "adx_14": 16.435121104303395,
+     "atr_14": 24.90306224482734,
+     "atr_pct": 3.8063526549220232,
+     "close": 654.25,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "HCLTECH": {
+     "symbol": "HCLTECH",
+     "rsi_14": 65.23689845751058,
+     "ema_12": 892.8710501254841,
+     "ema_26": 871.9365180709578,
+     "ema_200": 720.3128613417335,
+     "macd": 20.934532054526244,
+     "macd_signal": 16.838308926650303,
+     "macd_hist": 4.096223127875941,
+     "adx_14": 16.45194945137172,
+     "atr_14": 18.46026009062658,
+     "atr_pct": 2.028979050001273,
+     "close": 909.83,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "HDFCBANK": {
+     "symbol": "HDFCBANK",
+     "rsi_14": 46.79387193424162,
+     "ema_12": 667.2740402431141,
+     "ema_26": 668.8308845231517,
+     "ema_200": 736.6106863556533,
+     "macd": -1.5568442800375806,
+     "macd_signal": -2.1359174874512754,
+     "macd_hist": 0.5790732074136948,
+     "adx_14": 13.11741413165366,
+     "atr_14": 13.151662820551776,
+     "atr_pct": 1.9787350967504365,
+     "close": 664.65,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "HDFCLIFE": {
+     "symbol": "HDFCLIFE",
+     "rsi_14": 52.01228532544685,
+     "ema_12": 793.3508787144875,
+     "ema_26": 785.1992484591806,
+     "ema_200": 782.8722698708541,
+     "macd": 8.15163025530694,
+     "macd_signal": 11.821751077362165,
+     "macd_hist": -3.6701208220552246,
+     "adx_14": 20.87966213272727,
+     "atr_14": 14.84863303149831,
+     "atr_pct": 1.8841291009273442,
+     "close": 788.09,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "HEROMOTOCO": {
+     "symbol": "HEROMOTOCO",
+     "rsi_14": 51.78796136688185,
+     "ema_12": 1028.5116260590562,
+     "ema_26": 1021.8781043358514,
+     "ema_200": 982.2583639785393,
+     "macd": 6.633521723204808,
+     "macd_signal": 7.356769350071568,
+     "macd_hist": -0.72324762686676,
+     "adx_14": 13.54775733201159,
+     "atr_14": 24.15396081198287,
+     "atr_pct": 2.3512996526665955,
+     "close": 1027.26,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "HINDALCO": {
+     "symbol": "HINDALCO",
+     "rsi_14": 60.316980083856144,
+     "ema_12": 2731.3326673731676,
+     "ema_26": 2679.778305653543,
+     "ema_200": 2472.8765351875363,
+     "macd": 51.55436171962447,
+     "macd_signal": 49.5252273306433,
+     "macd_hist": 2.02913438898117,
+     "adx_14": 21.284993484155798,
+     "atr_14": 78.96990871320324,
+     "atr_pct": 2.8063920820064197,
+     "close": 2813.93,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "HINDUNILVR": {
+     "symbol": "HINDUNILVR",
+     "rsi_14": 22.391551144803984,
+     "ema_12": 714.9761780279049,
+     "ema_26": 728.9311334384445,
+     "ema_200": 666.13854756166,
+     "macd": -13.954955410539583,
+     "macd_signal": -10.745742421558992,
+     "macd_hist": -3.2092129889805907,
+     "adx_14": 27.905859743543697,
+     "atr_14": 9.772272791267008,
+     "atr_pct": 1.39815617810785,
+     "close": 698.94,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "BULLISH"
+    },
+    "ICICIBANK": {
+     "symbol": "ICICIBANK",
+     "rsi_14": 72.79969815919651,
+     "ema_12": 835.5749237596694,
+     "ema_26": 813.9119887086972,
+     "ema_200": 756.7577369946849,
+     "macd": 21.662935050972237,
+     "macd_signal": 17.42069535334239,
+     "macd_hist": 4.242239697629849,
+     "adx_14": 34.18289945859994,
+     "atr_14": 16.0979332602392,
+     "atr_pct": 1.8606240548595336,
+     "close": 865.19,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "BULLISH"
+    },
+    "ICICIGI": {
+     "symbol": "ICICIGI",
+     "rsi_14": 62.58953040605303,
+     "ema_12": 909.0694507830246,
+     "ema_26": 879.159137519215,
+     "ema_200": 816.0388520511042,
+     "macd": 29.9103132638096,
+     "macd_signal": 30.04126069448862,
+     "macd_hist": -0.13094743067902215,
+     "adx_14": 14.416339733501092,
+     "atr_14": 22.35961338007118,
+     "atr_pct": 2.424384501460639,
+     "close": 922.28,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "INDUSINDBK": {
+     "symbol": "INDUSINDBK",
+     "rsi_14": 55.17727863686156,
+     "ema_12": 443.553101563194,
+     "ema_26": 442.9863644137023,
+     "ema_200": 418.30658406337886,
+     "macd": 0.5667371494917006,
+     "macd_signal": -1.7246514138929454,
+     "macd_hist": 2.291388563384646,
+     "adx_14": 18.9275502245265,
+     "atr_14": 8.093725945831176,
+     "atr_pct": 1.806998268810961,
+     "close": 447.91,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "INFY": {
+     "symbol": "INFY",
+     "rsi_14": 44.72226073489002,
+     "ema_12": 1875.5326528399735,
+     "ema_26": 1902.1760820398454,
+     "ema_200": 1964.5340890654154,
+     "macd": -26.64342919987189,
+     "macd_signal": -25.376775734926916,
+     "macd_hist": -1.266653464944973,
+     "adx_14": 31.64718988612596,
+     "atr_14": 39.26160738600749,
+     "atr_pct": 2.0905740262939085,
+     "close": 1878.03,
+     "above_ema_200": false,
+     "trend_strength": "MODERATE",
+     "signal": "STRONG_BEARISH"
+    },
+    "IOC": {
+     "symbol": "IOC",
+     "rsi_14": 63.07262518194455,
+     "ema_12": 1064.6322414848376,
+     "ema_26": 1055.1393947969752,
+     "ema_200": 951.4768388772827,
+     "macd": 9.492846687862311,
+     "macd_signal": 7.221621242786446,
+     "macd_hist": 2.2712254450758653,
+     "adx_14": 16.478183317013965,
+     "atr_14": 22.61785368940166,
+     "atr_pct": 2.0692423667171367,
+     "close": 1093.05,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "ITC": {
+     "symbol": "ITC",
+     "rsi_14": 55.16543552537798,
+     "ema_12": 738.6145828843003,
+     "ema_26": 737.4954218872788,
+     "ema_200": 741.895645893412,
+     "macd": 1.1191609970214813,
+     "macd_signal": 0.4580241468866642,
+     "macd_hist": 0.6611368501348172,
+     "adx_14": 12.513812813671233,
+     "atr_14": 9.699238053546413,
+     "atr_pct": 1.3025930424714163,
+     "close": 744.61,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "JINDALSTEL": {
+     "symbol": "JINDALSTEL",
+     "rsi_14": 49.451329090445476,
+     "ema_12": 1081.1535405616537,
+     "ema_26": 1090.3911454308063,
+     "ema_200": 1220.9795094035103,
+     "macd": -9.23760486915262,
+     "macd_signal": -9.392110734633441,
+     "macd_hist": 0.15450586548082157,
+     "adx_14": 14.062638874013535,
+     "atr_14": 29.039746232702722,
+     "atr_pct": 2.666839274942394,
+     "close": 1088.92,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "JSWSTEEL": {
+     "symbol": "JSWSTEEL",
+     "rsi_14": 36.48967557066163,
+     "ema_12": 200.80504192752284,
+     "ema_26": 208.3006465992588,
+     "ema_200": 265.15901377060584,
+     "macd": -7.495604671735975,
+     "macd_signal": -6.763725201076255,
+     "macd_hist": -0.7318794706597203,
+     "adx_14": 34.05762456332125,
+     "atr_14": 6.742486156737735,
+     "atr_pct": 3.422234370489156,
+     "close": 197.02,
+     "above_ema_200": false,
+     "trend_strength": "MODERATE",
+     "signal": "STRONG_BEARISH"
+    },
+    "KOTAKBANK": {
+     "symbol": "KOTAKBANK",
+     "rsi_14": 49.81373056070721,
+     "ema_12": 933.5392671961679,
+     "ema_26": 936.2279007312436,
+     "ema_200": 967.9796696663651,
+     "macd": -2.6886335350757236,
+     "macd_signal": -0.5582977241503079,
+     "macd_hist": -2.130335810925416,
+     "adx_14": 10.669758722102987,
+     "atr_14": 17.229568622068488,
+     "atr_pct": 1.8412183145504226,
+     "close": 935.77,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "BEARISH"
+    },
+    "LT": {
+     "symbol": "LT",
+     "rsi_14": 66.61336966630061,
+     "ema_12": 434.00725949346383,
+     "ema_26": 427.26681769683216,
+     "ema_200": 388.258020290269,
+     "macd": 6.740441796631671,
+     "macd_signal": 4.264013984496178,
+     "macd_hist": 2.4764278121354932,
+     "adx_14": 13.431731652257417,
+     "atr_14": 12.728872020640452,
+     "atr_pct": 2.795342590618511,
+     "close": 455.36,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "LTIM": {
+     "symbol": "LTIM",
+     "rsi_14": 59.09610364073865,
+     "ema_12": 967.0419008423535,
+     "ema_26": 966.7228018682205,
+     "ema_200": 920.7970183472124,
+     "macd": 0.3190989741329986,
+     "macd_signal": -4.622216317759377,
+     "macd_hist": 4.9413152918923755,
+     "adx_14": 14.840382583649818,
+     "atr_14": 21.018663524349762,
+     "atr_pct": 2.1198639977760956,
+     "close": 991.51,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "LUPIN": {
+     "symbol": "LUPIN",
+     "rsi_14": 40.684779393268336,
+     "ema_12": 1753.3442662979905,
+     "ema_26": 1783.6712097150123,
+     "ema_200": 1927.777295077943,
+     "macd": -30.326943417021766,
+     "macd_signal": -29.087286799272558,
+     "macd_hist": -1.2396566177492083,
+     "adx_14": 17.67553051637255,
+     "atr_14": 29.339141205953243,
+     "atr_pct": 1.683129841489346,
+     "close": 1743.13,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "M&M": {
+     "symbol": "M&M",
+     "rsi_14": 64.42227353630649,
+     "ema_12": 844.9584623154707,
+     "ema_26": 831.4892334345479,
+     "ema_200": 771.0937928888034,
+     "macd": 13.469228880922742,
+     "macd_signal": 8.736372450962648,
+     "macd_hist": 4.732856429960094,
+     "adx_14": 15.333866243978415,
+     "atr_14": 20.959881768326472,
+     "atr_pct": 2.3953876833780723,
+     "close": 875.01,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "MARUTI": {
+     "symbol": "MARUTI",
+     "rsi_14": 54.89640629978971,
+     "ema_12": 3158.5705109385676,
+     "ema_26": 3088.7287152161957,
+     "ema_200": 2835.929721712547,
+     "macd": 69.8417957223719,
+     "macd_signal": 74.82759490183992,
+     "macd_hist": -4.985799179468017,
+     "adx_14": 17.15525169303462,
+     "atr_14": 72.47337535610555,
+     "atr_pct": 2.3074373055820874,
+     "close": 3140.86,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "NESTLEIND": {
+     "symbol": "NESTLEIND",
+     "rsi_14": 53.291606744982296,
+     "ema_12": 1026.4870214536265,
+     "ema_26": 1029.5487043979765,
+     "ema_200": 1010.0625970672205,
+     "macd": -3.0616829443499682,
+     "macd_signal": -2.60178155183484,
+     "macd_hist": -0.4599013925151283,
+     "adx_14": 15.145606728407046,
+     "atr_14": 13.56917742306273,
+     "atr_pct": 1.3101202470805555,
+     "close": 1035.72,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "NTPC": {
+     "symbol": "NTPC",
+     "rsi_14": 47.51901639882828,
+     "ema_12": 629.2554946281922,
+     "ema_26": 629.4033224997336,
+     "ema_200": 645.842412159159,
+     "macd": -0.14782787154138077,
+     "macd_signal": -1.5811174087713835,
+     "macd_hist": 1.4332895372300027,
+     "adx_14": 11.861171495933169,
+     "atr_14": 13.215127166732973,
+     "atr_pct": 2.1142173818086225,
+     "close": 625.06,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "OBEROIRLTY": {
+     "symbol": "OBEROIRLTY",
+     "rsi_14": 71.37981410557953,
+     "ema_12": 3550.552192597562,
+     "ema_26": 3462.602192239844,
+     "ema_200": 2994.2455693909073,
+     "macd": 87.95000035771818,
+     "macd_signal": 71.13418850190094,
+     "macd_hist": 16.815811855817245,
+     "adx_14": 27.92159755877827,
+     "atr_14": 98.94268174235185,
+     "atr_pct": 2.652320160795617,
+     "close": 3730.42,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "BULLISH"
+    },
+    "ONGC": {
+     "symbol": "ONGC",
+     "rsi_14": 58.676416296234486,
+     "ema_12": 1180.6524709837092,
+     "ema_26": 1179.404459862122,
+     "ema_200": 1177.6867553824034,
+     "macd": 1.2480111215872967,
+     "macd_signal": -3.9406119045013828,
+     "macd_hist": 5.188623026088679,
+     "adx_14": 13.345065502740129,
+     "atr_14": 31.7919914341304,
+     "atr_pct": 2.635103062970824,
+     "close": 1206.48,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "PERSISTENT": {
+     "symbol": "PERSISTENT",
+     "rsi_14": 40.33430129809942,
+     "ema_12": 684.3673877543301,
+     "ema_26": 701.0285459223671,
+     "ema_200": 812.9222473154557,
+     "macd": -16.66115816803699,
+     "macd_signal": -20.061728360784212,
+     "macd_hist": 3.400570192747221,
+     "adx_14": 28.590362847370795,
+     "atr_14": 15.343657760731142,
+     "atr_pct": 2.249968144399317,
+     "close": 681.95,
+     "above_ema_200": false,
+     "trend_strength": "MODERATE",
+     "signal": "BEARISH"
+    },
+    "PHOENIXLTD": {
+     "symbol": "PHOENIXLTD",
+     "rsi_14": 52.38530168780146,
+     "ema_12": 327.3915748665049,
+     "ema_26": 325.3434727346203,
+     "ema_200": 286.116741028047,
+     "macd": 2.0481021318846047,
+     "macd_signal": 2.934527372620198,
+     "macd_hist": -0.8864252407355933,
+     "adx_14": 11.851236073504179,
+     "atr_14": 9.483977426253327,
+     "atr_pct": 2.8907514710599025,
+     "close": 328.08,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "PNB": {
+     "symbol": "PNB",
+     "rsi_14": 51.2803291472374,
+     "ema_12": 1332.669707033007,
+     "ema_26": 1328.2532349756088,
+     "ema_200": 1171.5651009897192,
+     "macd": 4.416472057398096,
+     "macd_signal": 14.991351736127266,
+     "macd_hist": -10.57487967872917,
+     "adx_14": 18.89856750012615,
+     "atr_14": 30.467058965338442,
+     "atr_pct": 2.2855665305350588,
+     "close": 1333.02,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "POWERGRID": {
+     "symbol": "POWERGRID",
+     "rsi_14": 56.72703176101278,
+     "ema_12": 1293.393818780315,
+     "ema_26": 1311.1624179405474,
+     "ema_200": 1286.4287129067577,
+     "macd": -17.76859916023227,
+     "macd_signal": -26.26495417253785,
+     "macd_hist": 8.496355012305578,
+     "adx_14": 17.750158346738043,
+     "atr_14": 28.397251526100472,
+     "atr_pct": 2.112937902341605,
+     "close": 1343.97,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "PRESTIGE": {
+     "symbol": "PRESTIGE",
+     "rsi_14": 51.740094223413934,
+     "ema_12": 790.2900891669127,
+     "ema_26": 787.2935736471861,
+     "ema_200": 802.8208967774062,
+     "macd": 2.996515519726586,
+     "macd_signal": -0.35917984975451545,
+     "macd_hist": 3.355695369481101,
+     "adx_14": 15.368955054305601,
+     "atr_14": 29.930413544458503,
+     "atr_pct": 3.7672960357036684,
+     "close": 794.48,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "RELIANCE": {
+     "symbol": "RELIANCE",
+     "rsi_14": 63.50447452468927,
+     "ema_12": 3253.676742188768,
+     "ema_26": 3210.190032182033,
+     "ema_200": 2816.5374895962113,
+     "macd": 43.48671000673494,
+     "macd_signal": 47.49734593631627,
+     "macd_hist": -4.010635929581333,
+     "adx_14": 16.38549010434306,
+     "atr_14": 76.71926964964563,
+     "atr_pct": 2.282143356664018,
+     "close": 3361.72,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "SAIL": {
+     "symbol": "SAIL",
+     "rsi_14": 44.26935188687359,
+     "ema_12": 204.51128679595683,
+     "ema_26": 205.6049200676729,
+     "ema_200": 219.42255035025096,
+     "macd": -1.0936332717160724,
+     "macd_signal": -0.8027277159933286,
+     "macd_hist": -0.2909055557227438,
+     "adx_14": 11.593049625552965,
+     "atr_14": 5.364322924704491,
+     "atr_pct": 2.65560540826955,
+     "close": 202.0,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "SBILIFE": {
+     "symbol": "SBILIFE",
+     "rsi_14": 37.86365183561643,
+     "ema_12": 1679.5613047758743,
+     "ema_26": 1701.687272173288,
+     "ema_200": 1870.0274205481803,
+     "macd": -22.12596739741366,
+     "macd_signal": -20.636154292288303,
+     "macd_hist": -1.4898131051253571,
+     "adx_14": 14.767419306874404,
+     "atr_14": 36.623428009381506,
+     "atr_pct": 2.2423239131919512,
+     "close": 1633.28,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "SBIN": {
+     "symbol": "SBIN",
+     "rsi_14": 71.76541580751547,
+     "ema_12": 3292.6875284680295,
+     "ema_26": 3229.2998063554055,
+     "ema_200": 3210.3501820651727,
+     "macd": 63.38772211262403,
+     "macd_signal": 37.304362307401995,
+     "macd_hist": 26.083359805222038,
+     "adx_14": 24.371473440442042,
+     "atr_14": 72.65119558926177,
+     "atr_pct": 2.129721677637902,
+     "close": 3411.3,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "SIEMENS": {
+     "symbol": "SIEMENS",
+     "rsi_14": 47.14423211056268,
+     "ema_12": 495.36641031248075,
+     "ema_26": 498.28447466907886,
+     "ema_200": 528.9710306185225,
+     "macd": -2.9180643565981086,
+     "macd_signal": -4.148212039168342,
+     "macd_hist": 1.2301476825702338,
+     "adx_14": 10.505667799967837,
+     "atr_14": 9.193104753028662,
+     "atr_pct": 1.856667761245034,
+     "close": 495.14,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "SUNPHARMA": {
+     "symbol": "SUNPHARMA",
+     "rsi_14": 40.03429484351978,
+     "ema_12": 413.1775419170489,
+     "ema_26": 414.57680319957797,
+     "ema_200": 499.70189676380215,
+     "macd": -1.3992612825290394,
+     "macd_signal": -0.9849702308889947,
+     "macd_hist": -0.41429105164004465,
+     "adx_14": 13.643538546408069,
+     "atr_14": 7.958770694366365,
+     "atr_pct": 1.9672172168886386,
+     "close": 404.57,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "TATAMOTORS": {
+     "symbol": "TATAMOTORS",
+     "rsi_14": 52.207533144764646,
+     "ema_12": 2606.1221799486866,
+     "ema_26": 2629.020395353467,
+     "ema_200": 2531.489610025292,
+     "macd": -22.89821540478033,
+     "macd_signal": -29.130699450849026,
+     "macd_hist": 6.232484046068695,
+     "adx_14": 11.073776028074192,
+     "atr_14": 56.46045117429107,
+     "atr_pct": 2.1337877708517348,
+     "close": 2646.02,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    },
+    "TATASTEEL": {
+     "symbol": "TATASTEEL",
+     "rsi_14": 56.40159006683043,
+     "ema_12": 1398.5031383979529,
+     "ema_26": 1379.1094769042625,
+     "ema_200": 1505.800341718506,
+     "macd": 19.393661493690388,
+     "macd_signal": 14.074476996980433,
+     "macd_hist": 5.319184496709955,
+     "adx_14": 19.338112260595,
+     "atr_14": 37.56407674531915,
+     "atr_pct": 2.6647425812650583,
+     "close": 1409.67,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "TCS": {
+     "symbol": "TCS",
+     "rsi_14": 57.19550363973101,
+     "ema_12": 504.95328838396324,
+     "ema_26": 502.29189458835003,
+     "ema_200": 632.9193623541579,
+     "macd": 2.6613937956132077,
+     "macd_signal": 2.5041773005779127,
+     "macd_hist": 0.157216495035295,
+     "adx_14": 18.503002666617874,
+     "atr_14": 13.244934008459762,
+     "atr_pct": 2.5675940696830013,
+     "close": 515.85,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "TECHM": {
+     "symbol": "TECHM",
+     "rsi_14": 18.605977395544258,
+     "ema_12": 1130.4758682763124,
+     "ema_26": 1184.5637441837848,
+     "ema_200": 1186.2785294835126,
+     "macd": -54.08787590747238,
+     "macd_signal": -38.47938210671302,
+     "macd_hist": -15.608493800759362,
+     "adx_14": 36.06042065939036,
+     "atr_14": 31.035446611623268,
+     "atr_pct": 2.9916278628144384,
+     "close": 1037.41,
+     "above_ema_200": false,
+     "trend_strength": "MODERATE",
+     "signal": "BEARISH"
+    },
+    "THERMAX": {
+     "symbol": "THERMAX",
+     "rsi_14": 35.71538352748139,
+     "ema_12": 307.0308386732104,
+     "ema_26": 309.35277499103466,
+     "ema_200": 332.4104758173212,
+     "macd": -2.3219363178242816,
+     "macd_signal": 0.20160622585778426,
+     "macd_hist": -2.523542543682066,
+     "adx_14": 12.590195766965874,
+     "atr_14": 8.756384219151105,
+     "atr_pct": 3.0181939263584394,
+     "close": 290.12,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "TVSMOTOR": {
+     "symbol": "TVSMOTOR",
+     "rsi_14": 65.27184267101686,
+     "ema_12": 2042.1834381462372,
+     "ema_26": 1973.5054808498612,
+     "ema_200": 1782.2430923256131,
+     "macd": 68.67795729637601,
+     "macd_signal": 50.45424070861739,
+     "macd_hist": 18.223716587758616,
+     "adx_14": 21.81520383676918,
+     "atr_14": 52.50631549224105,
+     "atr_pct": 2.4878614305728997,
+     "close": 2110.5,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "VEDL": {
+     "symbol": "VEDL",
+     "rsi_14": 53.02633142879833,
+     "ema_12": 820.5453027694066,
+     "ema_26": 792.6897334340623,
+     "ema_200": 654.5261833053878,
+     "macd": 27.855569335344285,
+     "macd_signal": 34.11032812355733,
+     "macd_hist": -6.254758788213046,
+     "adx_14": 26.736994582877124,
+     "atr_14": 22.481849582993853,
+     "atr_pct": 2.81121512316734,
+     "close": 799.72,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "NEUTRAL"
+    },
+    "WIPRO": {
+     "symbol": "WIPRO",
+     "rsi_14": 50.199183020348215,
+     "ema_12": 1197.1158704750592,
+     "ema_26": 1191.4600824323447,
+     "ema_200": 1042.631343792045,
+     "macd": 5.655788042714448,
+     "macd_signal": 12.978095731044567,
+     "macd_hist": -7.322307688330119,
+     "adx_14": 25.86109931038829,
+     "atr_14": 26.005719060020493,
+     "atr_pct": 2.1833546633772842,
+     "close": 1191.09,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "NEUTRAL"
+    },
+    "^NSEI": {
+     "symbol": "^NSEI",
+     "rsi_14": 67.94770438869651,
+     "ema_12": 53222.887949758086,
+     "ema_26": 52512.75408931745,
+     "ema_200": 45709.13726077015,
+     "macd": 710.1338604406337,
+     "macd_signal": 514.0762526309701,
+     "macd_hist": 196.05760780966364,
+     "adx_14": 23.341289609244125,
+     "atr_14": 671.4213075413037,
+     "atr_pct": 1.2383759448058633,
+     "close": 54217.89,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "^NSEBANK": {
+     "symbol": "^NSEBANK",
+     "rsi_14": 66.09156722226511,
+     "ema_12": 23260.264699749012,
+     "ema_26": 22992.01954920932,
+     "ema_200": 22890.15583052181,
+     "macd": 268.245150539693,
+     "macd_signal": 135.75835163368112,
+     "macd_hist": 132.48679890601187,
+     "adx_14": 25.997419950182554,
+     "atr_14": 324.26854287207885,
+     "atr_pct": 1.3630152118178067,
+     "close": 23790.53,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "STRONG_BULLISH"
+    },
+    "^CNXIT": {
+     "symbol": "^CNXIT",
+     "rsi_14": 65.6316486426155,
+     "ema_12": 26321.05934097295,
+     "ema_26": 26064.995193359086,
+     "ema_200": 25588.1261755343,
+     "macd": 256.0641476138662,
+     "macd_signal": 103.91537369134358,
+     "macd_hist": 152.14877392252265,
+     "adx_14": 14.696839157624286,
+     "atr_14": 359.5685623580744,
+     "atr_pct": 1.3306861454729748,
+     "close": 27021.29,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "^CNXAUTO": {
+     "symbol": "^CNXAUTO",
+     "rsi_14": 57.090195569339016,
+     "ema_12": 53003.96914657585,
+     "ema_26": 52350.017306320755,
+     "ema_200": 48011.729941947735,
+     "macd": 653.9518402550966,
+     "macd_signal": 587.5348437832002,
+     "macd_hist": 66.41699647189637,
+     "adx_14": 19.458596543370145,
+     "atr_14": 685.7633107457308,
+     "atr_pct": 1.2914660576458783,
+     "close": 53099.6,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BULLISH"
+    },
+    "^CNXPHARMA": {
+     "symbol": "^CNXPHARMA",
+     "rsi_14": 54.513696907437385,
+     "ema_12": 24804.57412629472,
+     "ema_26": 24632.320933916275,
+     "ema_200": 24104.27612943859,
+     "macd": 172.2531923784445,
+     "macd_signal": 174.19569401878942,
+     "macd_hist": -1.942501640344915,
+     "adx_14": 8.563387034536632,
+     "atr_14": 310.1279748284388,
+     "atr_pct": 1.2492290194112068,
+     "close": 24825.55,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "^CNXFMCG": {
+     "symbol": "^CNXFMCG",
+     "rsi_14": 44.50853612398473,
+     "ema_12": 31541.854589115766,
+     "ema_26": 31766.277009195852,
+     "ema_200": 31692.02092157839,
+     "macd": -224.42242008008543,
+     "macd_signal": -143.73491849198012,
+     "macd_hist": -80.6875015881053,
+     "adx_14": 14.728704567373955,
+     "atr_14": 375.48313410861465,
+     "atr_pct": 1.1927600631019528,
+     "close": 31480.19,
+     "above_ema_200": false,
+     "trend_strength": "WEAK",
+     "signal": "STRONG_BEARISH"
+    },
+    "^CNXMETAL": {
+     "symbol": "^CNXMETAL",
+     "rsi_14": 52.67023828418465,
+     "ema_12": 18046.54439150141,
+     "ema_26": 18003.319442944816,
+     "ema_200": 16174.801436911377,
+     "macd": 43.224948556595336,
+     "macd_signal": 121.78838309335605,
+     "macd_hist": -78.56343453676071,
+     "adx_14": 21.050815481676494,
+     "atr_14": 255.38980922296196,
+     "atr_pct": 1.4120403593325104,
+     "close": 18086.58,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "NEUTRAL"
+    },
+    "^CNXREALTY": {
+     "symbol": "^CNXREALTY",
+     "rsi_14": 67.53214588826384,
+     "ema_12": 15881.709557673728,
+     "ema_26": 15750.983226385955,
+     "ema_200": 14534.055176290649,
+     "macd": 130.72633128777306,
+     "macd_signal": 120.4534651439664,
+     "macd_hist": 10.272866143806667,
+     "adx_14": 28.8092986428025,
+     "atr_14": 192.01279874045602,
+     "atr_pct": 1.178982831227307,
+     "close": 16286.31,
+     "above_ema_200": true,
+     "trend_strength": "MODERATE",
+     "signal": "STRONG_BULLISH"
+    },
+    "^CNXENERGY": {
+     "symbol": "^CNXENERGY",
+     "rsi_14": 71.55685814134607,
+     "ema_12": 7061.197615558646,
+     "ema_26": 6979.523583531351,
+     "ema_200": 6642.51179690829,
+     "macd": 81.67403202729565,
+     "macd_signal": 57.677108339022425,
+     "macd_hist": 23.996923688273228,
+     "adx_14": 15.555923037395626,
+     "atr_14": 95.68353648638939,
+     "atr_pct": 1.3183999626098253,
+     "close": 7257.55,
+     "above_ema_200": true,
+     "trend_strength": "WEAK",
+     "signal": "BULLISH"
+    }
+   },
+   "benchmark_signal": "STRONG_BULLISH",
+   "pct_above_200ema": 60.94,
+   "aggregate_rsi": 52.33,
+   "notes": [
+    "^NSEI: RSI 67.9, ADX 23.3 (WEAK), above 200EMA"
+   ]
+  },
+  "feature_engineering": {
+   "agent_name": "feature_engineering",
+   "agent_id": 8,
+   "produced_at": "2026-10-20T19:40:44.016096Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "feature_engineering",
+     "claim": "Feature coverage",
+     "value": "100%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "features": {
+    "as_of": "2026-10-21",
+    "benchmark_close": 54217.89,
+    "ret_1d": 0.9556,
+    "ret_5d": 1.7709,
+    "ret_21d": 5.0733,
+    "ret_63d": 9.9975,
+    "ret_252d": 46.6245,
+    "dist_from_200ema_pct": 18.615
+   },
+   "normalised": {},
+   "feature_coverage": 1.0,
+   "missing_features": [],
+   "parquet_path": "C:\\Users\\aarya\\OneDrive\\Desktop\\InfinityPool\\shankh-finagent\\mirofish\\data\\features\\features_20261021_run_20261020T194043_853e39.parquet",
+   "narrative_summary": "MARKET SNAPSHOT as of 2026-10-21\nBenchmark ^NSEI: 54,217.9 (1d +0.96%, 5d +1.77%, 21d +5.07%, 63d +10.00%, 252d +46.62%)\nDistance from 52-week high: -0.1%\nTECHNICAL: RSI(14) 67.9, MACD histogram +196.06, ADX 23.3, +18.6% vs 200EMA\nBenchmark technical signal: STRONG_BULLISH\nVOLATILITY: India VIX 14.20 (-0.21%), 21d realised vol 13.9% annualised\nBREADTH: A/D 36/26 (ratio 1.39), 52w highs/lows 5/0, 61% above 200EMA, signal BULLISH\nSECTORS: leaders CAPITAL_GOODS, FINANCIAL_SERVICES, ENERGY; laggards FMCG, IT, PHARMA. No clear rotation. Leadership remains with CAPITAL_GOODS, FINANCIAL_SERVICES, ENERGY.\nMACRO: repo 6.38%, CPI YoY 5.25%, GDP YoY 7.16%, USD/INR 83.97, 10Y G-sec 7.10%, Brent 86.66 USD\nMACRO STATE: ON_HOLD, IN_BAND, STABLE\nReal policy rate: +1.13%\nNEWS: 60 articles, weighted sentiment +0.300 (dispersion 0.781)\nEARNINGS: mean surprise +2.66%, 10 reports upcoming\nFEATURE COVERAGE: 100% of fields populated\n!! DATA IS SYNTHETIC (offline mode) - not a real market state !!"
+  },
+  "economist": {
+   "agent_name": "economist",
+   "agent_id": 13,
+   "produced_at": "2026-10-20T19:40:45.131817Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [],
+   "as_of": "2026-10-21",
+   "persona": "Macroeconomist",
+   "opinion": {
+    "author": "economist",
+    "direction": "BULLISH",
+    "conviction": 0.37,
+    "horizon_days": 21,
+    "rationale": "[rule-based fallback] Macro heuristic over the policy rate, inflation band, growth, currency and crude. Strong GDP growth (7.16%)",
+    "key_drivers": [
+     "Strong GDP growth (7.16%)"
+    ],
+    "sector_views": {},
+    "risks_to_view": [
+     "Rule-based fallback; no qualitative reasoning applied"
+    ],
+    "evidence": []
+   }
+  },
+  "fundamental_analyst": {
+   "agent_name": "fundamental_analyst",
+   "agent_id": 15,
+   "produced_at": "2026-10-20T19:40:45.131817Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [],
+   "as_of": "2026-10-21",
+   "persona": "Fundamental Equity Analyst",
+   "opinion": {
+    "author": "fundamental_analyst",
+    "direction": "BULLISH",
+    "conviction": 0.5800000000000001,
+    "horizon_days": 21,
+    "rationale": "[rule-based fallback] Earnings-based heuristic. Earnings broadly in line with estimates; 67% of reports beat estimates; Buyback activity signals management confidence",
+    "key_drivers": [
+     "Earnings broadly in line with estimates",
+     "67% of reports beat estimates",
+     "Buyback activity signals management confidence"
+    ],
+    "sector_views": {},
+    "risks_to_view": [
+     "Rule-based fallback; no qualitative reasoning applied"
+    ],
+    "evidence": []
+   }
+  },
+  "institutional_behavior": {
+   "agent_name": "institutional_behavior",
+   "agent_id": 16,
+   "produced_at": "2026-10-20T19:40:45.131817Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [],
+   "as_of": "2026-10-21",
+   "persona": "Institutional Flow Strategist",
+   "opinion": {
+    "author": "institutional_behavior",
+    "direction": "BULLISH",
+    "conviction": 0.35,
+    "horizon_days": 21,
+    "rationale": "[rule-based fallback] Flow inference from breadth and rotation footprints (indirect evidence). Cyclical leadership - consistent with risk-on positioning",
+    "key_drivers": [
+     "Cyclical leadership - consistent with risk-on positioning"
+    ],
+    "sector_views": {},
+    "risks_to_view": [
+     "Rule-based fallback; no qualitative reasoning applied"
+    ],
+    "evidence": []
+   }
+  },
+  "market_regime": {
+   "agent_name": "market_regime",
+   "agent_id": 9,
+   "produced_at": "2026-10-20T19:40:45.132358Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [
+    {
+     "source_agent": "market_regime",
+     "claim": "Detected market regime",
+     "value": "BULL_TRENDING (65% confidence)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Rule-based regime prior",
+     "value": "BULL_TRENDING",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: Benchmark +18.6% above its 200EMA",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: 63-day return +10.0%",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: ADX 23 indicates no dominant trend",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "regime": "BULL_TRENDING",
+   "confidence": 0.65,
+   "secondary_regime": "SIDEWAYS",
+   "regime_probabilities": {
+    "BULL_TRENDING": 0.7778,
+    "BEAR_TRENDING": 0.0,
+    "SIDEWAYS": 0.2222,
+    "HIGH_VOLATILITY": 0.0,
+    "RECOVERY": 0.0,
+    "DISTRIBUTION": 0.0
+   },
+   "rule_based_regime": "BULL_TRENDING",
+   "overrode_rule_prior": false,
+   "reasoning": "[rule-based] Deterministic classification over trend, volatility and breadth features. Benchmark +18.6% above its 200EMA; 63-day return +10.0%; ADX 23 indicates no dominant trend; 61% of constituents above their 200EMA",
+   "supporting_signals": [
+    "Benchmark +18.6% above its 200EMA",
+    "63-day return +10.0%",
+    "ADX 23 indicates no dominant trend",
+    "61% of constituents above their 200EMA"
+   ],
+   "contradicting_signals": [],
+   "expected_persistence_days": 21,
+   "invalidation_trigger": "A close beyond the 200EMA with expanding volume"
+  },
+  "quant_trader": {
+   "agent_name": "quant_trader",
+   "agent_id": 14,
+   "produced_at": "2026-10-20T19:40:45.132358Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [],
+   "as_of": "2026-10-21",
+   "persona": "Systematic Quant Trader",
+   "opinion": {
+    "author": "quant_trader",
+    "direction": "STRONG_BULLISH",
+    "conviction": 0.6,
+    "horizon_days": 21,
+    "rationale": "[rule-based fallback] Systematic scoring over trend, momentum and volatility. Benchmark +18.6% above its 200EMA; MACD histogram +196.06; RSI constructive at 68; 21-day return +5.07%",
+    "key_drivers": [
+     "Benchmark +18.6% above its 200EMA",
+     "MACD histogram +196.06",
+     "RSI constructive at 68",
+     "21-day return +5.07%"
+    ],
+    "sector_views": {},
+    "risks_to_view": [
+     "Rule-based fallback; no qualitative reasoning applied"
+    ],
+    "evidence": []
+   }
+  },
+  "risk_assessment": {
+   "agent_name": "risk_assessment",
+   "agent_id": 10,
+   "produced_at": "2026-10-20T19:40:45.132358Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "risk_assessment",
+     "claim": "1-day VaR at 95% (historical, n=749)",
+     "value": "1.63%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "1-day CVaR at 95% (expected shortfall)",
+     "value": "2.29%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "21-day realised volatility (NORMAL regime)",
+     "value": "13.9% annualised",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "Current drawdown from peak",
+     "value": "-0.05%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "Composite risk level (sizing multiplier 1.25x)",
+     "value": "LOW (0.20)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "var": [
+    {
+     "confidence": 0.95,
+     "horizon_days": 1,
+     "var_pct": 1.634,
+     "cvar_pct": 2.288,
+     "method": "historical",
+     "observations": 749
+    },
+    {
+     "confidence": 0.95,
+     "horizon_days": 5,
+     "var_pct": 3.654,
+     "cvar_pct": 5.117,
+     "method": "historical",
+     "observations": 749
+    },
+    {
+     "confidence": 0.99,
+     "horizon_days": 1,
+     "var_pct": 2.815,
+     "cvar_pct": 3.301,
+     "method": "historical",
+     "observations": 749
+    },
+    {
+     "confidence": 0.99,
+     "horizon_days": 5,
+     "var_pct": 6.294,
+     "cvar_pct": 7.38,
+     "method": "historical",
+     "observations": 749
+    }
+   ],
+   "realised_vol_21d": 13.9367,
+   "realised_vol_63d": 15.268,
+   "vol_percentile_5y": 0.2606,
+   "implied_vol": 14.2,
+   "vol_regime": "NORMAL",
+   "drawdown": {
+    "current_drawdown_pct": -0.053,
+    "max_drawdown_pct": -6.993,
+    "max_drawdown_start": "2026-01-01",
+    "max_drawdown_trough": "2026-02-06",
+    "days_since_peak": 3,
+    "recovery_pct": 620.47
+   },
+   "liquidity": {
+    "median_adv_value": 2395700847.0,
+    "illiquid_symbols": [],
+    "liquidity_score": 1.0,
+    "volume_trend": "normal"
+   },
+   "beta_to_benchmark": 0.008,
+   "correlation_breakdown": true,
+   "tail_risk_flag": false,
+   "risk_score": 0.195,
+   "risk_level": "LOW",
+   "position_sizing_multiplier": 1.25,
+   "top_risks": [
+    "1-day 95% VaR of 1.63%",
+    "Constituent/index correlation has broken down; diversification unreliable"
+   ]
+  },
+  "mirofish_scenario": {
+   "agent_name": "mirofish_scenario",
+   "agent_id": 11,
+   "produced_at": "2026-10-20T19:40:46.035303Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Probability-weighted expected move (3 scenarios)",
+     "value": "+0.93%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario dispersion (uncertainty measure)",
+     "value": "3.15pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Bullish acceleration' (BULLISH)",
+     "value": "42% probability, +4.0% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Continuation' (NEUTRAL)",
+     "value": "34% probability, +0.5% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Risk-off drawdown' (BEARISH)",
+     "value": "24% probability, -4.0% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "scenarios": [
+    {
+     "name": "Continuation",
+     "probability": 0.34,
+     "narrative": "The prevailing BULL_TRENDING regime persists. Price action stays within roughly one standard deviation (4.0%) and sector leadership is unchanged.",
+     "market_direction": "NEUTRAL",
+     "expected_move_pct": 0.5,
+     "horizon_days": 21,
+     "triggers": [
+      "No macro surprise",
+      "Volatility stays contained"
+     ],
+     "winning_sectors": [
+      "CAPITAL_GOODS",
+      "FINANCIAL_SERVICES"
+     ],
+     "losing_sectors": [],
+     "early_warning_indicators": [
+      "India VIX",
+      "Advance/decline ratio"
+     ],
+     "expert_support": [
+      "economist",
+      "quant_trader",
+      "fundamental_analyst",
+      "institutional_behavior"
+     ]
+    },
+    {
+     "name": "Bullish acceleration",
+     "probability": 0.424,
+     "narrative": "Breadth broadens and the index extends higher, moving roughly 4.0% above current levels over 21 sessions.",
+     "market_direction": "BULLISH",
+     "expected_move_pct": 4.02,
+     "horizon_days": 21,
+     "triggers": [
+      "Broadening participation",
+      "Supportive macro print",
+      "FII inflows"
+     ],
+     "winning_sectors": [
+      "CAPITAL_GOODS",
+      "FINANCIAL_SERVICES",
+      "ENERGY"
+     ],
+     "losing_sectors": [
+      "FMCG",
+      "PHARMA"
+     ],
+     "early_warning_indicators": [
+      "% above 50EMA rising",
+      "New highs expanding"
+     ],
+     "expert_support": [
+      "economist",
+      "quant_trader",
+      "fundamental_analyst",
+      "institutional_behavior"
+     ]
+    },
+    {
+     "name": "Risk-off drawdown",
+     "probability": 0.236,
+     "narrative": "Volatility expands and the index gives up roughly 4.0%. Defensives outperform as positioning unwinds.",
+     "market_direction": "BEARISH",
+     "expected_move_pct": -4.02,
+     "horizon_days": 21,
+     "triggers": [
+      "VIX spike above 20",
+      "Macro shock",
+      "Sustained FII outflows"
+     ],
+     "winning_sectors": [
+      "FMCG",
+      "PHARMA"
+     ],
+     "losing_sectors": [
+      "METAL",
+      "REALTY"
+     ],
+     "early_warning_indicators": [
+      "India VIX",
+      "New lows expanding",
+      "Breadth divergence"
+     ],
+     "expert_support": []
+    }
+   ],
+   "base_case": "Continuation",
+   "key_uncertainty": "Rule-based scenario construction: branches are derived from expert tilt and realised volatility, not from qualitative reasoning about specific catalysts. Treat the narratives as illustrative.",
+   "expected_value_move_pct": 0.926,
+   "scenario_dispersion": 3.145,
+   "experts_consulted": [
+    "economist",
+    "quant_trader",
+    "fundamental_analyst",
+    "institutional_behavior"
+   ]
+  },
+  "swarm_consensus": {
+   "agent_name": "swarm_consensus",
+   "agent_id": 12,
+   "produced_at": "2026-10-20T19:40:46.037311Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "No calibration model fitted yet - confidence is the swarm's raw self-assessment, not a validated probability. Run `mirofish backtest` to fit one.",
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Swarm consensus across 6 participants",
+     "value": "BULLISH @ 41% (RAW, uncalibrated)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Deterministic weighted vote (computed before any LLM call)",
+     "value": "+0.324",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Swarm disagreement (normalised entropy)",
+     "value": "0.63",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "quant_trader vote (weight 1.2)",
+     "value": "STRONG_BULLISH @ 60% -> +0.720",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "market_regime vote (weight 1.0)",
+     "value": "STRONG_BULLISH @ 65% -> +0.650",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "fundamental_analyst vote (weight 0.9)",
+     "value": "BULLISH @ 58% -> +0.261",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "institutional_behavior vote (weight 1.1)",
+     "value": "BULLISH @ 35% -> +0.193",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "direction": "BULLISH",
+   "raw_confidence": 0.4084,
+   "calibrated_confidence": null,
+   "calibration_model": null,
+   "is_calibrated": false,
+   "numeric_score": 0.324,
+   "votes": [
+    {
+     "author": "economist",
+     "direction": "BULLISH",
+     "conviction": 0.37,
+     "weight": 1.0,
+     "contribution": 0.185
+    },
+    {
+     "author": "quant_trader",
+     "direction": "STRONG_BULLISH",
+     "conviction": 0.6,
+     "weight": 1.2,
+     "contribution": 0.72
+    },
+    {
+     "author": "fundamental_analyst",
+     "direction": "BULLISH",
+     "conviction": 0.5800000000000001,
+     "weight": 0.9,
+     "contribution": 0.261
+    },
+    {
+     "author": "institutional_behavior",
+     "direction": "BULLISH",
+     "conviction": 0.35,
+     "weight": 1.1,
+     "contribution": 0.1925
+    },
+    {
+     "author": "market_regime",
+     "direction": "STRONG_BULLISH",
+     "conviction": 0.65,
+     "weight": 1.0,
+     "contribution": 0.65
+    },
+    {
+     "author": "mirofish_scenario",
+     "direction": "NEUTRAL",
+     "conviction": 0.147,
+     "weight": 1.0,
+     "contribution": 0.0
+    }
+   ],
+   "disagreement": {
+    "entropy": 0.6284,
+    "max_pairwise_gap": 1.0,
+    "dissenting_experts": [
+     "mirofish_scenario"
+    ],
+    "dissent_summary": "mirofish_scenario dissent from the majority view (max pairwise gap 1.00).",
+    "is_contested": false
+   },
+   "synthesis": "[deterministic aggregation] Weighted vote across 6 participants gives +0.324 -> BULLISH. 83% of participants align with this direction. mirofish_scenario dissent from the majority view (max pairwise gap 1.00).",
+   "agreements": [
+    "economist: BULLISH",
+    "quant_trader: STRONG_BULLISH",
+    "fundamental_analyst: BULLISH",
+    "institutional_behavior: BULLISH",
+    "market_regime: STRONG_BULLISH"
+   ],
+   "disagreements": [
+    "mirofish_scenario: NEUTRAL"
+   ],
+   "sector_consensus": {},
+   "confidence_rationale": "Rule-based: agreement ratio scaled by (1 - normalised entropy), capped at 0.65 because no qualitative synthesis was performed.",
+   "participants": [
+    "economist",
+    "quant_trader",
+    "fundamental_analyst",
+    "institutional_behavior",
+    "market_regime",
+    "mirofish_scenario"
+   ]
+  },
+  "decision_intelligence": {
+   "agent_name": "decision_intelligence",
+   "agent_id": 17,
+   "produced_at": "2026-10-20T19:40:46.047935Z",
+   "quality": "SYNTHETIC",
+   "warnings": [],
+   "evidence": [
+    {
+     "source_agent": "decision_intelligence",
+     "claim": "Decision: STAND ASIDE",
+     "value": "Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "as_of": "2026-10-21",
+   "market_stance": "NEUTRAL",
+   "conviction": 0.4084,
+   "confidence_used": 0.4084,
+   "confidence_source": "raw",
+   "acted": false,
+   "stand_aside_reason": "Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+   "exposure_recommendation": "Maintain existing exposure; no directional change warranted.",
+   "suggested_exposure_pct": null,
+   "position_sizing_multiplier": 1.25,
+   "overweight": [],
+   "underweight": [],
+   "neutral": [],
+   "key_actions": [
+    "No action. Re-evaluate when confidence or agreement improves."
+   ],
+   "what_would_change_my_mind": [
+    "Swarm entropy falling below 0.5 (participants converging)",
+    "A calibration model being fitted so confidence becomes interpretable"
+   ],
+   "time_horizon_days": 21,
+   "risk_overlay_applied": false,
+   "risk_overlay_note": null
+  },
+  "explanation": {
+   "agent_name": "explanation",
+   "agent_id": 18,
+   "produced_at": "2026-10-20T19:40:46.049342Z",
+   "quality": "SYNTHETIC",
+   "warnings": [
+    "LLM unavailable (offline mode); rule-based fallback used"
+   ],
+   "evidence": [],
+   "as_of": "2026-10-21",
+   "headline": "Standing aside - confidence below the threshold to act",
+   "executive_summary": "As of 2026-10-21, the swarm's consensus is BULLISH at 41% raw confidence. The market is classified as BULL_TRENDING (65% confidence). Risk is assessed as LOW. Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+   "sections": [
+    {
+     "heading": "What the data shows",
+     "body": "- Benchmark ^NSEI last close: 54217.89\n- India VIX: 14.2\n- Symbols with usable price history: 64.0\n- Constituents trading above their 200-day EMA: 60.9%\n- ^NSEI RSI(14): 67.9\n- ^NSEI technical signal: STRONG_BULLISH\n- 52-week new highs vs new lows: 5 / 0\n- Advance/decline ratio: 1.385",
+     "evidence": [
+      {
+       "source_agent": "market_data",
+       "claim": "Benchmark ^NSEI last close",
+       "value": 54217.89,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_data",
+       "claim": "India VIX",
+       "value": 14.2,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_data",
+       "claim": "Symbols with usable price history",
+       "value": 64.0,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "technical_analysis",
+       "claim": "Constituents trading above their 200-day EMA",
+       "value": "60.9%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "technical_analysis",
+       "claim": "^NSEI RSI(14)",
+       "value": 67.9,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "technical_analysis",
+       "claim": "^NSEI technical signal",
+       "value": "STRONG_BULLISH",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_breadth",
+       "claim": "52-week new highs vs new lows",
+       "value": "5 / 0",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_breadth",
+       "claim": "Advance/decline ratio",
+       "value": 1.385,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      }
+     ]
+    },
+    {
+     "heading": "Macro and news context",
+     "body": "- 10Y G-sec yield: 7.10%\n- CPI inflation YoY: 5.25%\n- GDP growth YoY: 7.16%\n- RBI policy repo rate: 6.38%\n- USD/INR: 83.97\n- Corporate events in window: 24.0\n- Mean EPS surprise across 6 reports: +2.66%\n- Relevance-weighted news sentiment across 60 articles: +0.300",
+     "evidence": [
+      {
+       "source_agent": "macro_data",
+       "claim": "10Y G-sec yield",
+       "value": "7.10%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "macro_data",
+       "claim": "CPI inflation YoY",
+       "value": "5.25%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "macro_data",
+       "claim": "GDP growth YoY",
+       "value": "7.16%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "macro_data",
+       "claim": "RBI policy repo rate",
+       "value": "6.38%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "macro_data",
+       "claim": "USD/INR",
+       "value": "83.97",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "corporate_events",
+       "claim": "Corporate events in window",
+       "value": 24.0,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "corporate_events",
+       "claim": "Mean EPS surprise across 6 reports",
+       "value": "+2.66%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "news_sentiment",
+       "claim": "Relevance-weighted news sentiment across 60 articles",
+       "value": "+0.300",
+       "as_of": "2026-10-21",
+       "provenance": "LIVE",
+       "url": null
+      }
+     ]
+    },
+    {
+     "heading": "How the market is behaving",
+     "body": "- Detected market regime: BULL_TRENDING (65% confidence)\n- Rule-based regime prior: BULL_TRENDING\n- Supporting: 63-day return +10.0%\n- Supporting: ADX 23 indicates no dominant trend\n- Supporting: Benchmark +18.6% above its 200EMA\n- 1-day CVaR at 95% (expected shortfall): 2.29%\n- 1-day VaR at 95% (historical, n=749): 1.63%\n- 21-day realised volatility (NORMAL regime): 13.9% annualised",
+     "evidence": [
+      {
+       "source_agent": "market_regime",
+       "claim": "Detected market regime",
+       "value": "BULL_TRENDING (65% confidence)",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_regime",
+       "claim": "Rule-based regime prior",
+       "value": "BULL_TRENDING",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_regime",
+       "claim": "Supporting: 63-day return +10.0%",
+       "value": null,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_regime",
+       "claim": "Supporting: ADX 23 indicates no dominant trend",
+       "value": null,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "market_regime",
+       "claim": "Supporting: Benchmark +18.6% above its 200EMA",
+       "value": null,
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "risk_assessment",
+       "claim": "1-day CVaR at 95% (expected shortfall)",
+       "value": "2.29%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "risk_assessment",
+       "claim": "1-day VaR at 95% (historical, n=749)",
+       "value": "1.63%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "risk_assessment",
+       "claim": "21-day realised volatility (NORMAL regime)",
+       "value": "13.9% annualised",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      }
+     ]
+    },
+    {
+     "heading": "What the specialists think",
+     "body": "- Deterministic weighted vote (computed before any LLM call): +0.324\n- Swarm consensus across 6 participants: BULLISH @ 41% (RAW, uncalibrated)\n- Swarm disagreement (normalised entropy): 0.63\n- fundamental_analyst vote (weight 0.9): BULLISH @ 58% -> +0.261\n- institutional_behavior vote (weight 1.1): BULLISH @ 35% -> +0.193\n- market_regime vote (weight 1.0): STRONG_BULLISH @ 65% -> +0.650\n- quant_trader vote (weight 1.2): STRONG_BULLISH @ 60% -> +0.720",
+     "evidence": [
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "Deterministic weighted vote (computed before any LLM call)",
+       "value": "+0.324",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "Swarm consensus across 6 participants",
+       "value": "BULLISH @ 41% (RAW, uncalibrated)",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "Swarm disagreement (normalised entropy)",
+       "value": "0.63",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "fundamental_analyst vote (weight 0.9)",
+       "value": "BULLISH @ 58% -> +0.261",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "institutional_behavior vote (weight 1.1)",
+       "value": "BULLISH @ 35% -> +0.193",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "market_regime vote (weight 1.0)",
+       "value": "STRONG_BULLISH @ 65% -> +0.650",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "swarm_consensus",
+       "claim": "quant_trader vote (weight 1.2)",
+       "value": "STRONG_BULLISH @ 60% -> +0.720",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      }
+     ]
+    },
+    {
+     "heading": "What could happen next",
+     "body": "- Probability-weighted expected move (3 scenarios): +0.93%\n- Scenario 'Bullish acceleration' (BULLISH): 42% probability, +4.0% move\n- Scenario 'Continuation' (NEUTRAL): 34% probability, +0.5% move\n- Scenario 'Risk-off drawdown' (BEARISH): 24% probability, -4.0% move\n- Scenario dispersion (uncertainty measure): 3.15pp",
+     "evidence": [
+      {
+       "source_agent": "mirofish_scenario",
+       "claim": "Probability-weighted expected move (3 scenarios)",
+       "value": "+0.93%",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "mirofish_scenario",
+       "claim": "Scenario 'Bullish acceleration' (BULLISH)",
+       "value": "42% probability, +4.0% move",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "mirofish_scenario",
+       "claim": "Scenario 'Continuation' (NEUTRAL)",
+       "value": "34% probability, +0.5% move",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "mirofish_scenario",
+       "claim": "Scenario 'Risk-off drawdown' (BEARISH)",
+       "value": "24% probability, -4.0% move",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      },
+      {
+       "source_agent": "mirofish_scenario",
+       "claim": "Scenario dispersion (uncertainty measure)",
+       "value": "3.15pp",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      }
+     ]
+    },
+    {
+     "heading": "What this implies",
+     "body": "- Decision: STAND ASIDE: Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+     "evidence": [
+      {
+       "source_agent": "decision_intelligence",
+       "claim": "Decision: STAND ASIDE",
+       "value": "Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+       "as_of": "2026-10-21",
+       "provenance": "SYNTHETIC",
+       "url": null
+      }
+     ]
+    }
+   ],
+   "confidence_statement": "Confidence of 41% is the swarm's RAW self-assessment. It has not been calibrated against realised outcomes and should not be read as a probability. Swarm disagreement (normalised entropy) is 0.63.",
+   "caveats": [
+    "Confidence figures are uncalibrated. No mapping from stated confidence to realised accuracy has been fitted - run `mirofish backtest` first.",
+    "Degraded or synthetic data in this run: corporate_events: SYNTHETIC, macro_data: SYNTHETIC, news_sentiment: SYNTHETIC, market_data: SYNTHETIC, market_breadth: SYNTHETIC, sector_rotation: SYNTHETIC.",
+    "SYNTHETIC MARKET DATA: prices in this run were generated, not observed. This output demonstrates the pipeline and says nothing whatsoever about the real market."
+   ],
+   "full_evidence_chain": [
+    {
+     "source_agent": "market_data",
+     "claim": "Benchmark ^NSEI last close",
+     "value": 54217.89,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_data",
+     "claim": "India VIX",
+     "value": 14.2,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_data",
+     "claim": "Symbols with usable price history",
+     "value": 64.0,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "corporate_events",
+     "claim": "Corporate events in window",
+     "value": 24.0,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "corporate_events",
+     "claim": "Mean EPS surprise across 6 reports",
+     "value": "+2.66%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "10Y G-sec yield",
+     "value": "7.10%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "CPI inflation YoY",
+     "value": "5.25%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "GDP growth YoY",
+     "value": "7.16%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "RBI policy repo rate",
+     "value": "6.38%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "macro_data",
+     "claim": "USD/INR",
+     "value": "83.97",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "news_sentiment",
+     "claim": "Relevance-weighted news sentiment across 60 articles",
+     "value": "+0.300",
+     "as_of": "2026-10-21",
+     "provenance": "LIVE",
+     "url": null
+    },
+    {
+     "source_agent": "technical_analysis",
+     "claim": "Constituents trading above their 200-day EMA",
+     "value": "60.9%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "technical_analysis",
+     "claim": "^NSEI RSI(14)",
+     "value": 67.9,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "technical_analysis",
+     "claim": "^NSEI technical signal",
+     "value": "STRONG_BULLISH",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_breadth",
+     "claim": "52-week new highs vs new lows",
+     "value": "5 / 0",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_breadth",
+     "claim": "Advance/decline ratio",
+     "value": 1.385,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_breadth",
+     "claim": "Stocks above 50-day EMA",
+     "value": "64.1%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "CAPITAL_GOODS relative strength vs benchmark (LAGGING)",
+     "value": "+0.00pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "FINANCIAL_SERVICES relative strength vs benchmark (LAGGING)",
+     "value": "+0.00pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "Sector leadership (composite RS rank)",
+     "value": "CAPITAL_GOODS, FINANCIAL_SERVICES, ENERGY",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "sector_rotation",
+     "claim": "Weakest sectors",
+     "value": "FMCG, IT, PHARMA",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "feature_engineering",
+     "claim": "Feature coverage",
+     "value": "100%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Detected market regime",
+     "value": "BULL_TRENDING (65% confidence)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Rule-based regime prior",
+     "value": "BULL_TRENDING",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: 63-day return +10.0%",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: ADX 23 indicates no dominant trend",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "market_regime",
+     "claim": "Supporting: Benchmark +18.6% above its 200EMA",
+     "value": null,
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "1-day CVaR at 95% (expected shortfall)",
+     "value": "2.29%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "1-day VaR at 95% (historical, n=749)",
+     "value": "1.63%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "21-day realised volatility (NORMAL regime)",
+     "value": "13.9% annualised",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "Composite risk level (sizing multiplier 1.25x)",
+     "value": "LOW (0.20)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "risk_assessment",
+     "claim": "Current drawdown from peak",
+     "value": "-0.05%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Probability-weighted expected move (3 scenarios)",
+     "value": "+0.93%",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Bullish acceleration' (BULLISH)",
+     "value": "42% probability, +4.0% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Continuation' (NEUTRAL)",
+     "value": "34% probability, +0.5% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario 'Risk-off drawdown' (BEARISH)",
+     "value": "24% probability, -4.0% move",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "mirofish_scenario",
+     "claim": "Scenario dispersion (uncertainty measure)",
+     "value": "3.15pp",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Deterministic weighted vote (computed before any LLM call)",
+     "value": "+0.324",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Swarm consensus across 6 participants",
+     "value": "BULLISH @ 41% (RAW, uncalibrated)",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "Swarm disagreement (normalised entropy)",
+     "value": "0.63",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "fundamental_analyst vote (weight 0.9)",
+     "value": "BULLISH @ 58% -> +0.261",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "institutional_behavior vote (weight 1.1)",
+     "value": "BULLISH @ 35% -> +0.193",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "market_regime vote (weight 1.0)",
+     "value": "STRONG_BULLISH @ 65% -> +0.650",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "swarm_consensus",
+     "claim": "quant_trader vote (weight 1.2)",
+     "value": "STRONG_BULLISH @ 60% -> +0.720",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    },
+    {
+     "source_agent": "decision_intelligence",
+     "claim": "Decision: STAND ASIDE",
+     "value": "Actionable confidence 41% is below the 55% threshold required to act. Confidence is also uncalibrated, so it should be read as a self-assessment rather than a probability.",
+     "as_of": "2026-10-21",
+     "provenance": "SYNTHETIC",
+     "url": null
+    }
+   ],
+   "agents_contributing": [
+    "corporate_events",
+    "decision_intelligence",
+    "economist",
+    "feature_engineering",
+    "fundamental_analyst",
+    "institutional_behavior",
+    "macro_data",
+    "market_breadth",
+    "market_data",
+    "market_regime",
+    "mirofish_scenario",
+    "news_sentiment",
+    "quant_trader",
+    "risk_assessment",
+    "sector_rotation",
+    "swarm_consensus",
+    "technical_analysis"
+   ],
+   "disclaimer": "MiroFish is an experimental research system. Its output is generated by statistical models and language models, is not investment advice, and is not a recommendation to buy or sell any security. Not SEBI-registered."
+  }
+ },
+ "telemetry_summary": {
+  "agents_run": 18,
+  "ok": 18,
+  "degraded": 0,
+  "failed": 0,
+  "total_duration_ms": 2986.7,
+  "wall_clock_note": "sum of agent durations; waves run concurrently",
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "estimated_cost_usd": 0.0,
+  "by_layer": {
+   "1": {
+    "agents": 4,
+    "duration_ms": 581.4,
+    "cost_usd": 0.0,
+    "llm_calls": 0
+   },
+   "2": {
+    "agents": 4,
+    "duration_ms": 1491.9,
+    "cost_usd": 0.0,
+    "llm_calls": 0
+   },
+   "3": {
+    "agents": 4,
+    "duration_ms": 913.0,
+    "cost_usd": 0.0,
+    "llm_calls": 0
+   },
+   "4": {
+    "agents": 4,
+    "duration_ms": 0.5,
+    "cost_usd": 0.0,
+    "llm_calls": 0
+   },
+   "5": {
+    "agents": 2,
+    "duration_ms": 0.0,
+    "cost_usd": 0.0,
+    "llm_calls": 0
+   }
+  },
+  "slowest": [
+   {
+    "agent": "feature_engineering",
+    "duration_ms": 1113.5
+   },
+   {
+    "agent": "risk_assessment",
+    "duration_ms": 901.9
+   },
+   {
+    "agent": "market_data",
+    "duration_ms": 576.5
+   },
+   {
+    "agent": "technical_analysis",
+    "duration_ms": 353.7
+   },
+   {
+    "agent": "market_breadth",
+    "duration_ms": 23.7
+   }
+  ]
+ },
+ "execution_plan": [
+  [
+   "corporate_events",
+   "macro_data",
+   "market_data",
+   "news_sentiment"
+  ],
+  [
+   "market_breadth",
+   "sector_rotation",
+   "technical_analysis"
+  ],
+  [
+   "feature_engineering"
+  ],
+  [
+   "economist",
+   "fundamental_analyst",
+   "institutional_behavior",
+   "market_regime",
+   "quant_trader",
+   "risk_assessment"
+  ],
+  [
+   "mirofish_scenario"
+  ],
+  [
+   "swarm_consensus"
+  ],
+  [
+   "decision_intelligence"
+  ],
+  [
+   "explanation"
+  ]
+ ]
+}

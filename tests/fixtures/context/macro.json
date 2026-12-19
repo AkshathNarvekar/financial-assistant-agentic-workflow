@@ -1,0 +1,33 @@
+{
+ "schema_version": "1.0",
+ "slice": "macro",
+ "status": "SAMPLE",
+ "source": {
+  "kind": "fixture",
+  "name": "sample_macro",
+  "version": "0.1"
+ },
+ "quality": "SYNTHETIC",
+ "as_of": "2026-10-09",
+ "fetched_at": "2026-10-09T10:00:00Z",
+ "summary": "Sample macro reading: inflation near the middle of its recent range, rates on hold.",
+ "tags": [
+  "rates",
+  "inflation"
+ ],
+ "scores": {
+  "policy_rate_pct": 6.5,
+  "cpi_yoy_pct": 4.4
+ },
+ "payload": {
+  "note": "invented"
+ },
+ "warnings": [
+  "Sample values for layout testing; not real readings."
+ ],
+ "limitations": [
+  "Fixture data. Descriptive context only."
+ ],
+ "max_age_days": 7,
+ "_fixture": true
+}

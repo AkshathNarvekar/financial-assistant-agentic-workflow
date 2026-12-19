@@ -1,0 +1,740 @@
+{
+  "criteria": {
+    "calibration": {
+      "coverage_50": [
+        0.43,
+        0.57
+      ],
+      "coverage_90": [
+        0.83,
+        0.97
+      ],
+      "skill_min": 0.0
+    },
+    "event_effect": {
+      "horizon": 21,
+      "min_t": 2.0,
+      "periods": [
+        "2019-2022",
+        "2023-now"
+      ],
+      "spread_positive": true
+    }
+  },
+  "biases": [
+    "survivorship (stocks that exist now)",
+    "overlapping windows",
+    "forward-filled prices"
+  ],
+  "event_effect": {
+    "5": {
+      "summary": {
+        "horizon": 5,
+        "periods": {
+          "2019-2022": {
+            "situations": 922,
+            "non_overlapping": 235,
+            "ic_event": 0.017,
+            "ic_base": 0.0182,
+            "ic_momentum": 0.0275,
+            "d_ic_mean": 0.0002,
+            "d_ic_t_naive": 0.05,
+            "d_ic_t_non_overlapping": 0.05,
+            "p_non_overlapping": 0.9571,
+            "d_spread_mean_pct": 0.016,
+            "spread_event_pct": 0.086
+          },
+          "2023-now": {
+            "situations": 719,
+            "non_overlapping": 180,
+            "ic_event": 0.0086,
+            "ic_base": 0.0036,
+            "ic_momentum": 0.0393,
+            "d_ic_mean": 0.0049,
+            "d_ic_t_naive": 1.55,
+            "d_ic_t_non_overlapping": 1.3,
+            "p_non_overlapping": 0.1945,
+            "d_spread_mean_pct": -0.141,
+            "spread_event_pct": 0.169
+          },
+          "all": {
+            "situations": 1641,
+            "non_overlapping": 414,
+            "ic_event": 0.0133,
+            "ic_base": 0.0118,
+            "ic_momentum": 0.0327,
+            "d_ic_mean": 0.0023,
+            "d_ic_t_naive": 0.93,
+            "d_ic_t_non_overlapping": 0.81,
+            "p_non_overlapping": 0.4192,
+            "d_spread_mean_pct": -0.054,
+            "spread_event_pct": 0.122
+          }
+        }
+      },
+      "families": {
+        "tested": 40,
+        "significant_uncorrected": 2,
+        "significant_holm": 0,
+        "top": [
+          {
+            "family": "philly_fed",
+            "non_overlapping": 106,
+            "d_ic_mean": 0.02,
+            "t": 2.09,
+            "p": 0.0366,
+            "p_holm": 1.0
+          },
+          {
+            "family": "chicago_pmi",
+            "non_overlapping": 106,
+            "d_ic_mean": 0.0204,
+            "t": 1.96,
+            "p": 0.0497,
+            "p_holm": 1.0
+          },
+          {
+            "family": "fed_speech",
+            "non_overlapping": 85,
+            "d_ic_mean": 0.0191,
+            "t": 1.92,
+            "p": 0.0554,
+            "p_holm": 1.0
+          },
+          {
+            "family": "core_pce",
+            "non_overlapping": 47,
+            "d_ic_mean": 0.0234,
+            "t": 1.53,
+            "p": 0.1263,
+            "p_holm": 1.0
+          },
+          {
+            "family": "fomc_minutes",
+            "non_overlapping": 70,
+            "d_ic_mean": 0.016,
+            "t": 1.47,
+            "p": 0.1413,
+            "p_holm": 1.0
+          },
+          {
+            "family": "ism_mfg",
+            "non_overlapping": 93,
+            "d_ic_mean": 0.0167,
+            "t": 1.37,
+            "p": 0.1709,
+            "p_holm": 1.0
+          },
+          {
+            "family": "in_gdp",
+            "non_overlapping": 35,
+            "d_ic_mean": 0.0236,
+            "t": 1.36,
+            "p": 0.173,
+            "p_holm": 1.0
+          },
+          {
+            "family": "housing",
+            "non_overlapping": 50,
+            "d_ic_mean": 0.0154,
+            "t": 1.31,
+            "p": 0.1915,
+            "p_holm": 1.0
+          },
+          {
+            "family": "pmi_services",
+            "non_overlapping": 61,
+            "d_ic_mean": 0.0145,
+            "t": 1.15,
+            "p": 0.2513,
+            "p_holm": 1.0
+          },
+          {
+            "family": "shock_regulatory",
+            "non_overlapping": 19,
+            "d_ic_mean": 0.0198,
+            "t": 1.13,
+            "p": 0.2592,
+            "p_holm": 1.0
+          }
+        ]
+      }
+    },
+    "21": {
+      "summary": {
+        "horizon": 21,
+        "periods": {
+          "2019-2022": {
+            "situations": 922,
+            "non_overlapping": 58,
+            "ic_event": 0.0359,
+            "ic_base": 0.0358,
+            "ic_momentum": 0.0475,
+            "d_ic_mean": -0.0033,
+            "d_ic_t_naive": -1.18,
+            "d_ic_t_non_overlapping": -0.56,
+            "p_non_overlapping": 0.5737,
+            "d_spread_mean_pct": -0.213,
+            "spread_event_pct": 0.432
+          },
+          "2023-now": {
+            "situations": 704,
+            "non_overlapping": 44,
+            "ic_event": 0.0222,
+            "ic_base": 0.0147,
+            "ic_momentum": 0.0689,
+            "d_ic_mean": 0.0075,
+            "d_ic_t_naive": 2.55,
+            "d_ic_t_non_overlapping": 1.49,
+            "p_non_overlapping": 0.1351,
+            "d_spread_mean_pct": -0.283,
+            "spread_event_pct": 1.016
+          },
+          "all": {
+            "situations": 1626,
+            "non_overlapping": 101,
+            "ic_event": 0.03,
+            "ic_base": 0.0265,
+            "ic_momentum": 0.0568,
+            "d_ic_mean": 0.0015,
+            "d_ic_t_naive": 0.72,
+            "d_ic_t_non_overlapping": -0.2,
+            "p_non_overlapping": 0.8415,
+            "d_spread_mean_pct": -0.244,
+            "spread_event_pct": 0.685
+          }
+        }
+      },
+      "families": {
+        "tested": 39,
+        "significant_uncorrected": 1,
+        "significant_holm": 0,
+        "top": [
+          {
+            "family": "shock_regulatory",
+            "non_overlapping": 16,
+            "d_ic_mean": 0.03,
+            "t": 1.98,
+            "p": 0.0479,
+            "p_holm": 1.0
+          },
+          {
+            "family": "consumer_confidence",
+            "non_overlapping": 64,
+            "d_ic_mean": -0.0142,
+            "t": -1.63,
+            "p": 0.1029,
+            "p_holm": 1.0
+          },
+          {
+            "family": "ism_mfg_prices",
+            "non_overlapping": 22,
+            "d_ic_mean": -0.0235,
+            "t": -1.39,
+            "p": 0.1637,
+            "p_holm": 1.0
+          },
+          {
+            "family": "in_gdp",
+            "non_overlapping": 35,
+            "d_ic_mean": -0.0128,
+            "t": -1.06,
+            "p": 0.2894,
+            "p_holm": 1.0
+          },
+          {
+            "family": "adp",
+            "non_overlapping": 63,
+            "d_ic_mean": -0.0109,
+            "t": -1.02,
+            "p": 0.3094,
+            "p_holm": 1.0
+          },
+          {
+            "family": "pmi_services",
+            "non_overlapping": 38,
+            "d_ic_mean": 0.0112,
+            "t": 1.01,
+            "p": 0.3124,
+            "p_holm": 1.0
+          },
+          {
+            "family": "fomc_statement",
+            "non_overlapping": 53,
+            "d_ic_mean": 0.0128,
+            "t": 1.01,
+            "p": 0.3128,
+            "p_holm": 1.0
+          },
+          {
+            "family": "jobless_initial",
+            "non_overlapping": 92,
+            "d_ic_mean": -0.0072,
+            "t": -0.93,
+            "p": 0.3516,
+            "p_holm": 1.0
+          },
+          {
+            "family": "core_pce",
+            "non_overlapping": 28,
+            "d_ic_mean": 0.0154,
+            "t": 0.93,
+            "p": 0.3546,
+            "p_holm": 1.0
+          },
+          {
+            "family": "pce",
+            "non_overlapping": 62,
+            "d_ic_mean": 0.01,
+            "t": 0.86,
+            "p": 0.3909,
+            "p_holm": 1.0
+          }
+        ]
+      }
+    },
+    "verdict": {
+      "per_period": {
+        "2019-2022": false,
+        "2023-now": false
+      },
+      "supported": false,
+      "text": "No evidence of event-specific skill: the pre-registered rule is not met in every period."
+    },
+    "63": {
+      "summary": {
+        "horizon": 63,
+        "periods": {
+          "2019-2022": {
+            "situations": 913,
+            "non_overlapping": 20,
+            "ic_event": 0.0379,
+            "ic_base": 0.0295,
+            "ic_momentum": 0.0678,
+            "d_ic_mean": 0.0028,
+            "d_ic_t_naive": 1.54,
+            "d_ic_t_non_overlapping": -0.3,
+            "p_non_overlapping": 0.7674,
+            "d_spread_mean_pct": -0.357,
+            "spread_event_pct": -0.247
+          },
+          "2023-now": {
+            "situations": 673,
+            "non_overlapping": 15,
+            "ic_event": 0.0351,
+            "ic_base": 0.0194,
+            "ic_momentum": 0.1011,
+            "d_ic_mean": 0.0157,
+            "d_ic_t_naive": 5.29,
+            "d_ic_t_non_overlapping": 1.32,
+            "p_non_overlapping": 0.187,
+            "d_spread_mean_pct": 0.82,
+            "spread_event_pct": 3.562
+          },
+          "all": {
+            "situations": 1586,
+            "non_overlapping": 34,
+            "ic_event": 0.0367,
+            "ic_base": 0.0251,
+            "ic_momentum": 0.0819,
+            "d_ic_mean": 0.0085,
+            "d_ic_t_naive": 5.1,
+            "d_ic_t_non_overlapping": -0.08,
+            "p_non_overlapping": 0.9369,
+            "d_spread_mean_pct": 0.16,
+            "spread_event_pct": 1.369
+          }
+        }
+      },
+      "families": {
+        "tested": 34,
+        "significant_uncorrected": 7,
+        "significant_holm": 0,
+        "top": [
+          {
+            "family": "ppi",
+            "non_overlapping": 29,
+            "d_ic_mean": 0.0349,
+            "t": 2.53,
+            "p": 0.0113,
+            "p_holm": 0.3842
+          },
+          {
+            "family": "pce",
+            "non_overlapping": 29,
+            "d_ic_mean": 0.0209,
+            "t": 2.47,
+            "p": 0.0135,
+            "p_holm": 0.4457
+          },
+          {
+            "family": "personal_income",
+            "non_overlapping": 29,
+            "d_ic_mean": 0.0209,
+            "t": 2.47,
+            "p": 0.0135,
+            "p_holm": 0.4457
+          },
+          {
+            "family": "personal_spending",
+            "non_overlapping": 29,
+            "d_ic_mean": 0.0209,
+            "t": 2.47,
+            "p": 0.0135,
+            "p_holm": 0.4457
+          },
+          {
+            "family": "rbi_rate",
+            "non_overlapping": 26,
+            "d_ic_mean": 0.0259,
+            "t": 2.39,
+            "p": 0.0169,
+            "p_holm": 0.5071
+          },
+          {
+            "family": "ism_services",
+            "non_overlapping": 30,
+            "d_ic_mean": 0.0219,
+            "t": 2.19,
+            "p": 0.0287,
+            "p_holm": 0.8324
+          },
+          {
+            "family": "pmi_services",
+            "non_overlapping": 18,
+            "d_ic_mean": 0.0375,
+            "t": 2.09,
+            "p": 0.0362,
+            "p_holm": 1.0
+          },
+          {
+            "family": "trade_balance",
+            "non_overlapping": 18,
+            "d_ic_mean": -0.0167,
+            "t": -1.91,
+            "p": 0.0567,
+            "p_holm": 1.0
+          },
+          {
+            "family": "core_ppi",
+            "non_overlapping": 20,
+            "d_ic_mean": 0.0391,
+            "t": 1.74,
+            "p": 0.081,
+            "p_holm": 1.0
+          },
+          {
+            "family": "crude_inventories",
+            "non_overlapping": 33,
+            "d_ic_mean": 0.0148,
+            "t": 1.67,
+            "p": 0.0942,
+            "p_holm": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "n_dates": 81,
+    "by_horizon": {
+      "1": {
+        "stock": {
+          "n": 4280,
+          "coverage_50": 0.47,
+          "coverage_90": 0.843,
+          "below_p05": 0.092,
+          "above_p95": 0.065,
+          "pit_ks": 0.044,
+          "pinball": 0.6429,
+          "skill_vs_normal": 0.0004,
+          "skill_vs_history": 0.0075,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 891,
+          "coverage_50": 0.536,
+          "coverage_90": 0.829,
+          "below_p05": 0.102,
+          "above_p95": 0.068,
+          "pit_ks": 0.055,
+          "pinball": 0.3737,
+          "skill_vs_normal": 0.0028,
+          "skill_vs_history": 0.0239,
+          "coverage_50_ok": true,
+          "coverage_90_ok": false,
+          "skill_ok": true,
+          "pass": false
+        }
+      },
+      "5": {
+        "stock": {
+          "n": 4280,
+          "coverage_50": 0.507,
+          "coverage_90": 0.874,
+          "below_p05": 0.06,
+          "above_p95": 0.066,
+          "pit_ks": 0.018,
+          "pinball": 1.3877,
+          "skill_vs_normal": 0.0004,
+          "skill_vs_history": 0.0059,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 891,
+          "coverage_50": 0.498,
+          "coverage_90": 0.852,
+          "below_p05": 0.084,
+          "above_p95": 0.064,
+          "pit_ks": 0.049,
+          "pinball": 0.8378,
+          "skill_vs_normal": 0.0116,
+          "skill_vs_history": 0.018,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        }
+      },
+      "21": {
+        "stock": {
+          "n": 4218,
+          "coverage_50": 0.516,
+          "coverage_90": 0.89,
+          "below_p05": 0.05,
+          "above_p95": 0.06,
+          "pit_ks": 0.033,
+          "pinball": 2.9944,
+          "skill_vs_normal": 0.0027,
+          "skill_vs_history": 0.0113,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 880,
+          "coverage_50": 0.426,
+          "coverage_90": 0.816,
+          "below_p05": 0.077,
+          "above_p95": 0.107,
+          "pit_ks": 0.119,
+          "pinball": 2.0509,
+          "skill_vs_normal": 0.0272,
+          "skill_vs_history": -0.0044,
+          "coverage_50_ok": false,
+          "coverage_90_ok": false,
+          "skill_ok": false,
+          "pass": false
+        }
+      },
+      "63": {
+        "stock": {
+          "n": 4092,
+          "coverage_50": 0.496,
+          "coverage_90": 0.873,
+          "below_p05": 0.053,
+          "above_p95": 0.074,
+          "pit_ks": 0.054,
+          "pinball": 6.0529,
+          "skill_vs_normal": 0.001,
+          "skill_vs_history": 0.0306,
+          "coverage_50_ok": true,
+          "coverage_90_ok": true,
+          "skill_ok": true,
+          "pass": true
+        },
+        "sector": {
+          "n": 858,
+          "coverage_50": 0.366,
+          "coverage_90": 0.767,
+          "below_p05": 0.071,
+          "above_p95": 0.162,
+          "pit_ks": 0.195,
+          "pinball": 4.4425,
+          "skill_vs_normal": 0.0546,
+          "skill_vs_history": -0.0157,
+          "coverage_50_ok": false,
+          "coverage_90_ok": false,
+          "skill_ok": false,
+          "pass": false
+        }
+      }
+    },
+    "by_group": {
+      "Basic Materials": {
+        "n": 439,
+        "coverage_50": 0.517,
+        "coverage_90": 0.897,
+        "below_p05": 0.05,
+        "above_p95": 0.052,
+        "pit_ks": 0.049,
+        "pinball": 2.8545,
+        "skill_vs_normal": -0.0003,
+        "skill_vs_history": 0.0142,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Communication Services": {
+        "n": 389,
+        "coverage_50": 0.488,
+        "coverage_90": 0.889,
+        "below_p05": 0.067,
+        "above_p95": 0.044,
+        "pit_ks": 0.036,
+        "pinball": 3.5229,
+        "skill_vs_normal": -0.0118,
+        "skill_vs_history": 0.0222,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Consumer Cyclical": {
+        "n": 122,
+        "coverage_50": 0.492,
+        "coverage_90": 0.902,
+        "below_p05": 0.033,
+        "above_p95": 0.066,
+        "pit_ks": 0.106,
+        "pinball": 3.1467,
+        "skill_vs_normal": 0.0128,
+        "skill_vs_history": -0.0072,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Consumer Defensive": {
+        "n": 408,
+        "coverage_50": 0.544,
+        "coverage_90": 0.917,
+        "below_p05": 0.029,
+        "above_p95": 0.054,
+        "pit_ks": 0.092,
+        "pinball": 1.9438,
+        "skill_vs_normal": -0.0005,
+        "skill_vs_history": -0.0302,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Energy": {
+        "n": 480,
+        "coverage_50": 0.504,
+        "coverage_90": 0.879,
+        "below_p05": 0.054,
+        "above_p95": 0.067,
+        "pit_ks": 0.037,
+        "pinball": 3.2972,
+        "skill_vs_normal": 0.0025,
+        "skill_vs_history": 0.0151,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": true,
+        "pass": true
+      },
+      "Financial Services": {
+        "n": 480,
+        "coverage_50": 0.502,
+        "coverage_90": 0.887,
+        "below_p05": 0.06,
+        "above_p95": 0.052,
+        "pit_ks": 0.026,
+        "pinball": 2.8342,
+        "skill_vs_normal": 0.0027,
+        "skill_vs_history": 0.0134,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": true,
+        "pass": true
+      },
+      "Healthcare": {
+        "n": 480,
+        "coverage_50": 0.496,
+        "coverage_90": 0.887,
+        "below_p05": 0.058,
+        "above_p95": 0.054,
+        "pit_ks": 0.049,
+        "pinball": 2.7686,
+        "skill_vs_normal": 0.0137,
+        "skill_vs_history": 0.0226,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": true,
+        "pass": true
+      },
+      "Industrials": {
+        "n": 263,
+        "coverage_50": 0.529,
+        "coverage_90": 0.886,
+        "below_p05": 0.042,
+        "above_p95": 0.072,
+        "pit_ks": 0.036,
+        "pinball": 3.093,
+        "skill_vs_normal": -0.0021,
+        "skill_vs_history": 0.0411,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Real Estate": {
+        "n": 365,
+        "coverage_50": 0.534,
+        "coverage_90": 0.896,
+        "below_p05": 0.038,
+        "above_p95": 0.066,
+        "pit_ks": 0.071,
+        "pinball": 3.0421,
+        "skill_vs_normal": 0.0108,
+        "skill_vs_history": 0.0112,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": true,
+        "pass": true
+      },
+      "Technology": {
+        "n": 368,
+        "coverage_50": 0.514,
+        "coverage_90": 0.861,
+        "below_p05": 0.06,
+        "above_p95": 0.079,
+        "pit_ks": 0.065,
+        "pinball": 3.6995,
+        "skill_vs_normal": 0.0064,
+        "skill_vs_history": -0.0166,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": false,
+        "pass": false
+      },
+      "Utilities": {
+        "n": 424,
+        "coverage_50": 0.554,
+        "coverage_90": 0.896,
+        "below_p05": 0.038,
+        "above_p95": 0.066,
+        "pit_ks": 0.065,
+        "pinball": 3.0011,
+        "skill_vs_normal": 0.0008,
+        "skill_vs_history": 0.0169,
+        "coverage_50_ok": true,
+        "coverage_90_ok": true,
+        "skill_ok": true,
+        "pass": true
+      }
+    },
+    "n_stocks": 66,
+    "n_sectors": 11
+  }
+}

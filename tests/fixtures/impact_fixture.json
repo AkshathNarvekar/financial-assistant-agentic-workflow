@@ -1,0 +1,5294 @@
+{
+ "_fixture": "Invented numbers for dashboard tests. Real tickers, fictional results. Not output of the impact engine.",
+ "agent_name": "event_impact",
+ "agent_id": 21,
+ "quality": "LOCAL",
+ "warnings": [
+  "analogues narrowed to the 6 same-direction event(s)"
+ ],
+ "evidence": [],
+ "limitations": [
+  "Only stocks that still trade are included (survivorship).",
+  "Small samples are shrunk toward the sector, then the market."
+ ],
+ "event_type": "RATE_DECISION",
+ "as_of": "2026-10-09",
+ "horizons": [
+  1,
+  5,
+  21
+ ],
+ "n_events_used": 6,
+ "evidence_level": "SOME",
+ "market": {
+  "1": {
+   "median": 0.15,
+   "p25": -0.6,
+   "p75": 0.8,
+   "n": 6,
+   "hit_rate": 0.5
+  },
+  "5": {
+   "median": 0.3,
+   "p25": -1.0,
+   "p75": 1.6,
+   "n": 6,
+   "hit_rate": 0.58
+  },
+  "21": {
+   "median": 0.4,
+   "p25": -1.2,
+   "p75": 2.0,
+   "n": 6,
+   "hit_rate": 0.6
+  }
+ },
+ "sectors": [
+  {
+   "sector": "Industrials",
+   "n_stocks": 549,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": -0.06,
+     "p25": -0.73,
+     "p75": 0.54,
+     "hit_rate": 0.49,
+     "n_events": 3
+    },
+    "5": {
+     "median": -0.17,
+     "p25": -1.09,
+     "p75": 0.66,
+     "hit_rate": 0.48,
+     "n_events": 3
+    },
+    "21": {
+     "median": -0.15,
+     "p25": -1.45,
+     "p75": 1.02,
+     "hit_rate": 0.48,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Basic Materials",
+   "n_stocks": 400,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": -0.01,
+     "p25": -0.68,
+     "p75": 0.59,
+     "hit_rate": 0.5,
+     "n_events": 3
+    },
+    "5": {
+     "median": 0.06,
+     "p25": -0.86,
+     "p75": 0.89,
+     "hit_rate": 0.51,
+     "n_events": 3
+    },
+    "21": {
+     "median": 0.06,
+     "p25": -1.24,
+     "p75": 1.23,
+     "hit_rate": 0.51,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Consumer Cyclical",
+   "n_stocks": 329,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": -0.18,
+     "p25": -0.85,
+     "p75": 0.42,
+     "hit_rate": 0.48,
+     "n_events": 3
+    },
+    "5": {
+     "median": -0.33,
+     "p25": -1.25,
+     "p75": 0.5,
+     "hit_rate": 0.46,
+     "n_events": 3
+    },
+    "21": {
+     "median": -0.74,
+     "p25": -2.04,
+     "p75": 0.43,
+     "hit_rate": 0.41,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Financial Services",
+   "n_stocks": 238,
+   "evidence": "SOME",
+   "rel": {
+    "1": {
+     "median": -0.45,
+     "p25": -1.12,
+     "p75": 0.15,
+     "hit_rate": 0.44,
+     "n_events": 6
+    },
+    "5": {
+     "median": -1.06,
+     "p25": -1.98,
+     "p75": -0.23,
+     "hit_rate": 0.37,
+     "n_events": 6
+    },
+    "21": {
+     "median": -1.92,
+     "p25": -3.22,
+     "p75": -0.75,
+     "hit_rate": 0.26,
+     "n_events": 6
+    }
+   }
+  },
+  {
+   "sector": "Technology",
+   "n_stocks": 171,
+   "evidence": "SOME",
+   "rel": {
+    "1": {
+     "median": 0.34,
+     "p25": -0.33,
+     "p75": 0.94,
+     "hit_rate": 0.54,
+     "n_events": 6
+    },
+    "5": {
+     "median": 0.82,
+     "p25": -0.1,
+     "p75": 1.65,
+     "hit_rate": 0.6,
+     "n_events": 6
+    },
+    "21": {
+     "median": 1.29,
+     "p25": -0.01,
+     "p75": 2.46,
+     "hit_rate": 0.66,
+     "n_events": 6
+    }
+   }
+  },
+  {
+   "sector": "Healthcare",
+   "n_stocks": 153,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": 0.2,
+     "p25": -0.47,
+     "p75": 0.8,
+     "hit_rate": 0.53,
+     "n_events": 3
+    },
+    "5": {
+     "median": 0.52,
+     "p25": -0.4,
+     "p75": 1.35,
+     "hit_rate": 0.56,
+     "n_events": 3
+    },
+    "21": {
+     "median": 1.03,
+     "p25": -0.27,
+     "p75": 2.2,
+     "hit_rate": 0.63,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Consumer Defensive",
+   "n_stocks": 147,
+   "evidence": "SOME",
+   "rel": {
+    "1": {
+     "median": 0.21,
+     "p25": -0.46,
+     "p75": 0.81,
+     "hit_rate": 0.53,
+     "n_events": 6
+    },
+    "5": {
+     "median": 0.42,
+     "p25": -0.5,
+     "p75": 1.25,
+     "hit_rate": 0.55,
+     "n_events": 6
+    },
+    "21": {
+     "median": 0.94,
+     "p25": -0.36,
+     "p75": 2.11,
+     "hit_rate": 0.62,
+     "n_events": 6
+    }
+   }
+  },
+  {
+   "sector": "Real Estate",
+   "n_stocks": 79,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": -0.33,
+     "p25": -1.0,
+     "p75": 0.27,
+     "hit_rate": 0.46,
+     "n_events": 3
+    },
+    "5": {
+     "median": -0.6,
+     "p25": -1.52,
+     "p75": 0.23,
+     "hit_rate": 0.42,
+     "n_events": 3
+    },
+    "21": {
+     "median": -1.26,
+     "p25": -2.56,
+     "p75": -0.09,
+     "hit_rate": 0.34,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Communication Services",
+   "n_stocks": 71,
+   "evidence": "NONE",
+   "rel": {
+    "1": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    },
+    "5": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    },
+    "21": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    }
+   }
+  },
+  {
+   "sector": "Energy",
+   "n_stocks": 49,
+   "evidence": "THIN",
+   "rel": {
+    "1": {
+     "median": 0.07,
+     "p25": -0.6,
+     "p75": 0.67,
+     "hit_rate": 0.51,
+     "n_events": 3
+    },
+    "5": {
+     "median": 0.16,
+     "p25": -0.76,
+     "p75": 0.99,
+     "hit_rate": 0.52,
+     "n_events": 3
+    },
+    "21": {
+     "median": 0.34,
+     "p25": -0.96,
+     "p75": 1.51,
+     "hit_rate": 0.54,
+     "n_events": 3
+    }
+   }
+  },
+  {
+   "sector": "Utilities",
+   "n_stocks": 39,
+   "evidence": "NONE",
+   "rel": {
+    "1": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    },
+    "5": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    },
+    "21": {
+     "median": null,
+     "p25": null,
+     "p75": null,
+     "hit_rate": null,
+     "n_events": 0
+    }
+   }
+  }
+ ],
+ "stocks": [
+  {
+   "symbol": "HDFCBANK",
+   "name": "HDFC Bank Limited",
+   "sector": "Financial Services",
+   "phase": "Accumulation",
+   "traded_value": 22027400000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": -0.37,
+     "p25": -1.19,
+     "p75": 0.37,
+     "hit_rate": 0.45,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.74,
+     "p25": -1.87,
+     "p75": 0.28,
+     "hit_rate": 0.41,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.46,
+     "p25": -3.06,
+     "p75": -0.02,
+     "hit_rate": 0.32,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "BSE",
+   "name": "BSE Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 19309540000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": -0.48,
+     "p25": -1.3,
+     "p75": 0.26,
+     "hit_rate": 0.44,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": -1.06,
+     "p25": -2.19,
+     "p75": -0.04,
+     "hit_rate": 0.37,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": -1.89,
+     "p25": -3.49,
+     "p75": -0.45,
+     "hit_rate": 0.26,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  },
+  {
+   "symbol": "RELIANCE",
+   "name": "Reliance Industries Limited",
+   "sector": "Energy",
+   "phase": "Contraction",
+   "traded_value": 17191220000.0,
+   "n_events_stock": 5,
+   "rel": {
+    "1": {
+     "median": 0.14,
+     "p25": -0.68,
+     "p75": 0.88,
+     "hit_rate": 0.52,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.26,
+     "p25": -0.87,
+     "p75": 1.28,
+     "hit_rate": 0.53,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.6,
+     "p25": -1.0,
+     "p75": 2.04,
+     "hit_rate": 0.57,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank Limited",
+   "sector": "Financial Services",
+   "phase": "Distribution",
+   "traded_value": 14949070000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.43,
+     "p25": -1.25,
+     "p75": 0.31,
+     "hit_rate": 0.45,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.96,
+     "p25": -2.09,
+     "p75": 0.06,
+     "hit_rate": 0.38,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -1.88,
+     "p25": -3.48,
+     "p75": -0.44,
+     "hit_rate": 0.27,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "name": "Bharti Airtel Limited",
+   "sector": "Communication Services",
+   "phase": "Contraction",
+   "traded_value": 13924470000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.2,
+     "p25": -1.02,
+     "p75": 0.54,
+     "hit_rate": 0.47,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.45,
+     "p25": -1.58,
+     "p75": 0.57,
+     "hit_rate": 0.44,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.79,
+     "p25": -2.39,
+     "p75": 0.65,
+     "hit_rate": 0.4,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "INFY",
+   "name": "Infosys Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 13246690000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.61,
+     "p25": -0.21,
+     "p75": 1.35,
+     "hit_rate": 0.58,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 1.39,
+     "p25": 0.26,
+     "p75": 2.41,
+     "hit_rate": 0.67,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 2.63,
+     "p25": 1.03,
+     "p75": 4.07,
+     "hit_rate": 0.83,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "TCS",
+   "name": "Tata Consultancy Services Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 12156910000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": 0.34,
+     "p25": -0.48,
+     "p75": 1.08,
+     "hit_rate": 0.54,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.85,
+     "p25": -0.28,
+     "p75": 1.87,
+     "hit_rate": 0.61,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 1.27,
+     "p25": -0.33,
+     "p75": 2.71,
+     "hit_rate": 0.66,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank Limited",
+   "sector": "Financial Services",
+   "phase": "Expansion",
+   "traded_value": 10665770000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.38,
+     "p25": -1.2,
+     "p75": 0.36,
+     "hit_rate": 0.45,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.92,
+     "p25": -2.05,
+     "p75": 0.1,
+     "hit_rate": 0.39,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.57,
+     "p25": -3.17,
+     "p75": -0.13,
+     "hit_rate": 0.3,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "POLICYBZR",
+   "name": "PB Fintech Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 9640030000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.43,
+     "p25": -1.25,
+     "p75": 0.31,
+     "hit_rate": 0.45,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -1.07,
+     "p25": -2.2,
+     "p75": -0.05,
+     "hit_rate": 0.37,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.93,
+     "p25": -3.53,
+     "p75": -0.49,
+     "hit_rate": 0.26,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "SBIN",
+   "name": "State Bank of India",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 8940600000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.44,
+     "p25": -1.26,
+     "p75": 0.3,
+     "hit_rate": 0.45,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -1.06,
+     "p25": -2.19,
+     "p75": -0.04,
+     "hit_rate": 0.37,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -1.74,
+     "p25": -3.34,
+     "p75": -0.3,
+     "hit_rate": 0.28,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "CUPID",
+   "name": "Cupid Limited",
+   "sector": "Consumer Defensive",
+   "phase": "Expansion",
+   "traded_value": 8878150000.0,
+   "n_events_stock": 5,
+   "rel": {
+    "1": {
+     "median": 0.26,
+     "p25": -0.56,
+     "p75": 1.0,
+     "hit_rate": 0.53,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.53,
+     "p25": -0.6,
+     "p75": 1.55,
+     "hit_rate": 0.57,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.05,
+     "p25": -0.55,
+     "p75": 2.49,
+     "hit_rate": 0.63,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank Limited",
+   "sector": "Financial Services",
+   "phase": "Accumulation",
+   "traded_value": 8808990000.0,
+   "n_events_stock": 5,
+   "rel": {
+    "1": {
+     "median": -0.51,
+     "p25": -1.33,
+     "p75": 0.23,
+     "hit_rate": 0.44,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -1.22,
+     "p25": -2.35,
+     "p75": -0.2,
+     "hit_rate": 0.35,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -2.13,
+     "p25": -3.73,
+     "p75": -0.69,
+     "hit_rate": 0.23,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "name": "Bajaj Finance Limited",
+   "sector": "Financial Services",
+   "phase": "Expansion",
+   "traded_value": 7660310000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.69,
+     "p25": -1.51,
+     "p75": 0.05,
+     "hit_rate": 0.41,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -1.63,
+     "p25": -2.76,
+     "p75": -0.61,
+     "hit_rate": 0.3,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -2.93,
+     "p25": -4.53,
+     "p75": -1.49,
+     "hit_rate": 0.13,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "M&M",
+   "name": "Mahindra & Mahindra Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Distribution",
+   "traded_value": 7397720000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.1,
+     "p25": -0.72,
+     "p75": 0.84,
+     "hit_rate": 0.51,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.17,
+     "p25": -0.96,
+     "p75": 1.19,
+     "hit_rate": 0.52,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.37,
+     "p25": -1.23,
+     "p75": 1.81,
+     "hit_rate": 0.55,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "ETERNAL",
+   "name": "Eternal Limited",
+   "sector": "Communication Services",
+   "phase": "Expansion",
+   "traded_value": 6970120000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.05,
+     "p25": -0.87,
+     "p75": 0.69,
+     "hit_rate": 0.49,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.1,
+     "p25": -1.23,
+     "p75": 0.92,
+     "hit_rate": 0.49,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -0.37,
+     "p25": -1.97,
+     "p75": 1.07,
+     "hit_rate": 0.45,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "PAYTM",
+   "name": "One97 Communications Limited",
+   "sector": "Technology",
+   "phase": "Distribution",
+   "traded_value": 6956290000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.66,
+     "p25": -0.16,
+     "p75": 1.4,
+     "hit_rate": 0.58,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 1.39,
+     "p25": 0.26,
+     "p75": 2.41,
+     "hit_rate": 0.67,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 2.49,
+     "p25": 0.89,
+     "p75": 3.93,
+     "hit_rate": 0.81,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "PCJEWELLER",
+   "name": "PC Jeweller Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Expansion",
+   "traded_value": 6820850000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": -0.17,
+     "p25": -0.99,
+     "p75": 0.57,
+     "hit_rate": 0.48,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": -0.37,
+     "p25": -1.5,
+     "p75": 0.65,
+     "hit_rate": 0.45,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": -0.6,
+     "p25": -2.2,
+     "p75": 0.84,
+     "hit_rate": 0.42,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  },
+  {
+   "symbol": "LT",
+   "name": "Larsen & Toubro Limited",
+   "sector": "Industrials",
+   "phase": "Contraction",
+   "traded_value": 6620390000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.26,
+     "p25": -1.08,
+     "p75": 0.48,
+     "hit_rate": 0.47,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.59,
+     "p25": -1.72,
+     "p75": 0.43,
+     "hit_rate": 0.43,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.95,
+     "p25": -2.55,
+     "p75": 0.49,
+     "hit_rate": 0.38,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "MCX",
+   "name": "Multi Commodity Exchange of India Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 6134430000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.38,
+     "p25": -1.2,
+     "p75": 0.36,
+     "hit_rate": 0.45,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.87,
+     "p25": -2.0,
+     "p75": 0.15,
+     "hit_rate": 0.39,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.64,
+     "p25": -3.24,
+     "p75": -0.2,
+     "hit_rate": 0.3,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "HCLTECH",
+   "name": "HCL Technologies Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 5892360000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.46,
+     "p25": -0.36,
+     "p75": 1.2,
+     "hit_rate": 0.56,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.97,
+     "p25": -0.16,
+     "p75": 1.99,
+     "hit_rate": 0.62,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.88,
+     "p25": 0.28,
+     "p75": 3.32,
+     "hit_rate": 0.73,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "name": "Apollo Hospitals Enterprise Limited",
+   "sector": "Healthcare",
+   "phase": "Expansion",
+   "traded_value": 5773240000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": 0.34,
+     "p25": -0.48,
+     "p75": 1.08,
+     "hit_rate": 0.54,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.72,
+     "p25": -0.41,
+     "p75": 1.74,
+     "hit_rate": 0.59,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.3,
+     "p25": -0.3,
+     "p75": 2.74,
+     "hit_rate": 0.66,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "TECHM",
+   "name": "Tech Mahindra Limited",
+   "sector": "Technology",
+   "phase": "Accumulation",
+   "traded_value": 5769700000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.4,
+     "p25": -0.42,
+     "p75": 1.14,
+     "hit_rate": 0.55,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.88,
+     "p25": -0.25,
+     "p75": 1.9,
+     "hit_rate": 0.61,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.63,
+     "p25": 0.03,
+     "p75": 3.07,
+     "hit_rate": 0.7,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "NETWEB",
+   "name": "Netweb Technologies India Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 5531490000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": 0.36,
+     "p25": -0.46,
+     "p75": 1.1,
+     "hit_rate": 0.55,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.7,
+     "p25": -0.43,
+     "p75": 1.72,
+     "hit_rate": 0.59,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 1.42,
+     "p25": -0.18,
+     "p75": 2.86,
+     "hit_rate": 0.68,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "ITC",
+   "name": "ITC Limited",
+   "sector": "Consumer Defensive",
+   "phase": "Contraction",
+   "traded_value": 5220300000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.05,
+     "p25": -0.87,
+     "p75": 0.69,
+     "hit_rate": 0.49,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.16,
+     "p25": -1.29,
+     "p75": 0.86,
+     "hit_rate": 0.48,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.04,
+     "p25": -1.64,
+     "p75": 1.4,
+     "hit_rate": 0.49,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "BHEL",
+   "name": "Bharat Heavy Electricals Limited",
+   "sector": "Industrials",
+   "phase": "Distribution",
+   "traded_value": 5212780000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.11,
+     "p25": -0.93,
+     "p75": 0.63,
+     "hit_rate": 0.49,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.2,
+     "p25": -1.33,
+     "p75": 0.82,
+     "hit_rate": 0.47,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.47,
+     "p25": -2.07,
+     "p75": 0.97,
+     "hit_rate": 0.44,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "MARUTI",
+   "name": "Maruti Suzuki India Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Contraction",
+   "traded_value": 5203820000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.35,
+     "p25": -1.17,
+     "p75": 0.39,
+     "hit_rate": 0.46,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.75,
+     "p25": -1.88,
+     "p75": 0.27,
+     "hit_rate": 0.41,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.52,
+     "p25": -3.12,
+     "p75": -0.08,
+     "hit_rate": 0.31,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "name": "Adani Ports and Special Economic Zone Limited",
+   "sector": "Industrials",
+   "phase": "Expansion",
+   "traded_value": 5189660000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.19,
+     "p25": -1.01,
+     "p75": 0.55,
+     "hit_rate": 0.48,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.32,
+     "p25": -1.45,
+     "p75": 0.7,
+     "hit_rate": 0.46,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.58,
+     "p25": -2.18,
+     "p75": 0.86,
+     "hit_rate": 0.43,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "GROWW",
+   "name": "Billionbrains Garage Ventures Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 5155060000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.28,
+     "p25": -1.1,
+     "p75": 0.46,
+     "hit_rate": 0.46,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.63,
+     "p25": -1.76,
+     "p75": 0.39,
+     "hit_rate": 0.42,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.88,
+     "p25": -2.48,
+     "p75": 0.56,
+     "hit_rate": 0.39,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "DIVISLAB",
+   "name": "Divi's Laboratories Limited",
+   "sector": "Healthcare",
+   "phase": "Distribution",
+   "traded_value": 4752090000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.16,
+     "p25": -0.66,
+     "p75": 0.9,
+     "hit_rate": 0.52,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.38,
+     "p25": -0.75,
+     "p75": 1.4,
+     "hit_rate": 0.55,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.65,
+     "p25": -0.95,
+     "p75": 2.09,
+     "hit_rate": 0.58,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "ATHERENERG",
+   "name": "Ather Energy Ltd.",
+   "sector": "Consumer Cyclical",
+   "phase": "Distribution",
+   "traded_value": 4712980000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.12,
+     "p25": -0.94,
+     "p75": 0.62,
+     "hit_rate": 0.48,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.3,
+     "p25": -1.43,
+     "p75": 0.72,
+     "hit_rate": 0.46,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -0.67,
+     "p25": -2.27,
+     "p75": 0.77,
+     "hit_rate": 0.42,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "IDEA",
+   "name": "Vodafone Idea Limited",
+   "sector": "Communication Services",
+   "phase": "Contraction",
+   "traded_value": 4614590000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.09,
+     "p25": -0.91,
+     "p75": 0.65,
+     "hit_rate": 0.49,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.21,
+     "p25": -1.34,
+     "p75": 0.81,
+     "hit_rate": 0.47,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -0.29,
+     "p25": -1.89,
+     "p75": 1.15,
+     "hit_rate": 0.46,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "WELCORP",
+   "name": "Welspun Corp Limited",
+   "sector": "Basic Materials",
+   "phase": "Distribution",
+   "traded_value": 4515700000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.1,
+     "p25": -0.92,
+     "p75": 0.64,
+     "hit_rate": 0.49,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.12,
+     "p25": -1.25,
+     "p75": 0.9,
+     "hit_rate": 0.48,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.16,
+     "p25": -1.76,
+     "p75": 1.28,
+     "hit_rate": 0.48,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "LENSKART",
+   "name": "Lenskart Solutions Limited",
+   "sector": "Healthcare",
+   "phase": "Distribution",
+   "traded_value": 4499670000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": 0.02,
+     "p25": -0.8,
+     "p75": 0.76,
+     "hit_rate": 0.5,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.08,
+     "p25": -1.05,
+     "p75": 1.1,
+     "hit_rate": 0.51,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.26,
+     "p25": -1.34,
+     "p75": 1.7,
+     "hit_rate": 0.53,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "CHENNPETRO",
+   "name": "Chennai Petroleum Corporation Limited",
+   "sector": "Energy",
+   "phase": "Distribution",
+   "traded_value": 4444880000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": 0.09,
+     "p25": -0.73,
+     "p75": 0.83,
+     "hit_rate": 0.51,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.14,
+     "p25": -0.99,
+     "p75": 1.16,
+     "hit_rate": 0.52,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 0.26,
+     "p25": -1.34,
+     "p75": 1.7,
+     "hit_rate": 0.53,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "name": "Shriram Finance Limited",
+   "sector": "Financial Services",
+   "phase": "Accumulation",
+   "traded_value": 4359000000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": -0.47,
+     "p25": -1.29,
+     "p75": 0.27,
+     "hit_rate": 0.44,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.97,
+     "p25": -2.1,
+     "p75": 0.05,
+     "hit_rate": 0.38,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -1.85,
+     "p25": -3.45,
+     "p75": -0.41,
+     "hit_rate": 0.27,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises Limited",
+   "sector": "Industrials",
+   "phase": "Contraction",
+   "traded_value": 4224010000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": 0.25,
+     "p25": -0.57,
+     "p75": 0.99,
+     "hit_rate": 0.53,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.54,
+     "p25": -0.59,
+     "p75": 1.56,
+     "hit_rate": 0.57,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.81,
+     "p25": -0.79,
+     "p75": 2.25,
+     "hit_rate": 0.6,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "POLYCAB",
+   "name": "Polycab India Limited",
+   "sector": "Industrials",
+   "phase": "Accumulation",
+   "traded_value": 4187050000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": -0.05,
+     "p25": -0.87,
+     "p75": 0.69,
+     "hit_rate": 0.49,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.14,
+     "p25": -1.27,
+     "p75": 0.88,
+     "hit_rate": 0.48,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -0.21,
+     "p25": -1.81,
+     "p75": 1.23,
+     "hit_rate": 0.47,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "PINELABS",
+   "name": "Pine Labs Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 4177010000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.55,
+     "p25": -0.27,
+     "p75": 1.29,
+     "hit_rate": 0.57,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 1.24,
+     "p25": 0.11,
+     "p75": 2.26,
+     "hit_rate": 0.66,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 2.31,
+     "p25": 0.71,
+     "p75": 3.75,
+     "hit_rate": 0.79,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "WIPRO",
+   "name": "Wipro Limited",
+   "sector": "Technology",
+   "phase": "Contraction",
+   "traded_value": 4162140000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": 0.32,
+     "p25": -0.5,
+     "p75": 1.06,
+     "hit_rate": 0.54,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": 0.75,
+     "p25": -0.38,
+     "p75": 1.77,
+     "hit_rate": 0.59,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": 1.46,
+     "p25": -0.14,
+     "p75": 2.9,
+     "hit_rate": 0.68,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  },
+  {
+   "symbol": "TATASTEEL",
+   "name": "Tata Steel Limited",
+   "sector": "Basic Materials",
+   "phase": "Accumulation",
+   "traded_value": 4157770000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": 0.0,
+     "p25": -0.82,
+     "p75": 0.74,
+     "hit_rate": 0.5,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.1,
+     "p25": -1.03,
+     "p75": 1.12,
+     "hit_rate": 0.51,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 0.05,
+     "p25": -1.55,
+     "p75": 1.49,
+     "hit_rate": 0.51,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "name": "Adani Power Limited",
+   "sector": "Utilities",
+   "phase": "Contraction",
+   "traded_value": 4143440000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": 0.41,
+     "p25": -0.41,
+     "p75": 1.15,
+     "hit_rate": 0.55,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.86,
+     "p25": -0.27,
+     "p75": 1.88,
+     "hit_rate": 0.61,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.64,
+     "p25": 0.04,
+     "p75": 3.08,
+     "hit_rate": 0.7,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "TITAN",
+   "name": "Titan Company Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Accumulation",
+   "traded_value": 3914300000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": -0.17,
+     "p25": -0.99,
+     "p75": 0.57,
+     "hit_rate": 0.48,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": -0.39,
+     "p25": -1.52,
+     "p75": 0.63,
+     "hit_rate": 0.45,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": -0.7,
+     "p25": -2.3,
+     "p75": 0.74,
+     "hit_rate": 0.41,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  },
+  {
+   "symbol": "OLAELEC",
+   "name": "Ola Electric Mobility Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Expansion",
+   "traded_value": 3791710000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.01,
+     "p25": -0.81,
+     "p75": 0.75,
+     "hit_rate": 0.5,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.13,
+     "p25": -1.0,
+     "p75": 1.15,
+     "hit_rate": 0.52,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.28,
+     "p25": -1.32,
+     "p75": 1.72,
+     "hit_rate": 0.54,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "BEL",
+   "name": "Bharat Electronics Limited",
+   "sector": "Industrials",
+   "phase": "Contraction",
+   "traded_value": 3769730000.0,
+   "n_events_stock": 5,
+   "rel": {
+    "1": {
+     "median": 0.19,
+     "p25": -0.63,
+     "p75": 0.93,
+     "hit_rate": 0.52,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.48,
+     "p25": -0.65,
+     "p75": 1.5,
+     "hit_rate": 0.56,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.71,
+     "p25": -0.89,
+     "p75": 2.15,
+     "hit_rate": 0.59,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "COFORGE",
+   "name": "Coforge Limited",
+   "sector": "Technology",
+   "phase": "Expansion",
+   "traded_value": 3762910000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": 0.64,
+     "p25": -0.18,
+     "p75": 1.38,
+     "hit_rate": 0.58,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 1.4,
+     "p25": 0.27,
+     "p75": 2.42,
+     "hit_rate": 0.68,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 2.66,
+     "p25": 1.06,
+     "p75": 4.1,
+     "hit_rate": 0.83,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "HINDALCO",
+   "name": "Hindalco Industries Limited",
+   "sector": "Basic Materials",
+   "phase": "Contraction",
+   "traded_value": 3640250000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.29,
+     "p25": -0.53,
+     "p75": 1.03,
+     "hit_rate": 0.54,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.76,
+     "p25": -0.37,
+     "p75": 1.78,
+     "hit_rate": 0.59,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.13,
+     "p25": -0.47,
+     "p75": 2.57,
+     "hit_rate": 0.64,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "PERSISTENT",
+   "name": "Persistent Systems Limited",
+   "sector": "Technology",
+   "phase": "Distribution",
+   "traded_value": 3598070000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": 0.33,
+     "p25": -0.49,
+     "p75": 1.07,
+     "hit_rate": 0.54,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.78,
+     "p25": -0.35,
+     "p75": 1.8,
+     "hit_rate": 0.6,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 1.33,
+     "p25": -0.27,
+     "p75": 2.77,
+     "hit_rate": 0.67,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "IFCI",
+   "name": "IFCI Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 3550200000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.28,
+     "p25": -1.1,
+     "p75": 0.46,
+     "hit_rate": 0.46,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.51,
+     "p25": -1.64,
+     "p75": 0.51,
+     "hit_rate": 0.44,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.88,
+     "p25": -2.48,
+     "p75": 0.56,
+     "hit_rate": 0.39,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "POWERINDIA",
+   "name": "Hitachi Energy India Limited",
+   "sector": "Industrials",
+   "phase": "Contraction",
+   "traded_value": 3456260000.0,
+   "n_events_stock": 5,
+   "rel": {
+    "1": {
+     "median": 0.03,
+     "p25": -0.79,
+     "p75": 0.77,
+     "hit_rate": 0.5,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.01,
+     "p25": -1.14,
+     "p75": 1.01,
+     "hit_rate": 0.5,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.13,
+     "p25": -1.47,
+     "p75": 1.57,
+     "hit_rate": 0.52,
+     "n_events": 5,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "INDIGO",
+   "name": "InterGlobe Aviation Limited",
+   "sector": "Industrials",
+   "phase": "Accumulation",
+   "traded_value": 3446290000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": -0.3,
+     "p25": -1.12,
+     "p75": 0.44,
+     "hit_rate": 0.46,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.6,
+     "p25": -1.73,
+     "p75": 0.42,
+     "hit_rate": 0.42,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.97,
+     "p25": -2.57,
+     "p75": 0.47,
+     "hit_rate": 0.38,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "PFC",
+   "name": "Power Finance Corporation Limited",
+   "sector": "Financial Services",
+   "phase": "Contraction",
+   "traded_value": 3396130000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": -0.68,
+     "p25": -1.5,
+     "p75": 0.06,
+     "hit_rate": 0.41,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -1.36,
+     "p25": -2.49,
+     "p75": -0.34,
+     "hit_rate": 0.33,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -2.66,
+     "p25": -4.26,
+     "p75": -1.22,
+     "hit_rate": 0.17,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "SOLARINDS",
+   "name": "Solar Industries India Limited",
+   "sector": "Basic Materials",
+   "phase": "Expansion",
+   "traded_value": 3346930000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": 0.07,
+     "p25": -0.75,
+     "p75": 0.81,
+     "hit_rate": 0.51,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.14,
+     "p25": -0.99,
+     "p75": 1.16,
+     "hit_rate": 0.52,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.44,
+     "p25": -1.16,
+     "p75": 1.88,
+     "hit_rate": 0.56,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "DIXON",
+   "name": "Dixon Technologies (India) Limited",
+   "sector": "Technology",
+   "phase": "Distribution",
+   "traded_value": 3337450000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.4,
+     "p25": -0.42,
+     "p75": 1.14,
+     "hit_rate": 0.55,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.78,
+     "p25": -0.35,
+     "p75": 1.8,
+     "hit_rate": 0.6,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 1.55,
+     "p25": -0.05,
+     "p75": 2.99,
+     "hit_rate": 0.69,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "KALYANKJIL",
+   "name": "Kalyan Jewellers India Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Expansion",
+   "traded_value": 3315870000.0,
+   "n_events_stock": 1,
+   "rel": {
+    "1": {
+     "median": -0.18,
+     "p25": -1.0,
+     "p75": 0.56,
+     "hit_rate": 0.48,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": -0.4,
+     "p25": -1.53,
+     "p75": 0.62,
+     "hit_rate": 0.45,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": -0.61,
+     "p25": -2.21,
+     "p75": 0.83,
+     "hit_rate": 0.42,
+     "n_events": 1,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "TRENT",
+   "name": "Trent Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Contraction",
+   "traded_value": 3243940000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": -0.12,
+     "p25": -0.94,
+     "p75": 0.62,
+     "hit_rate": 0.48,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": -0.34,
+     "p25": -1.47,
+     "p75": 0.68,
+     "hit_rate": 0.46,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": -0.57,
+     "p25": -2.17,
+     "p75": 0.87,
+     "hit_rate": 0.43,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  },
+  {
+   "symbol": "ULTRACEMCO",
+   "name": "UltraTech Cement Limited",
+   "sector": "Basic Materials",
+   "phase": "Accumulation",
+   "traded_value": 3234060000.0,
+   "n_events_stock": 4,
+   "rel": {
+    "1": {
+     "median": 0.07,
+     "p25": -0.75,
+     "p75": 0.81,
+     "hit_rate": 0.51,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": 0.16,
+     "p25": -0.97,
+     "p75": 1.18,
+     "hit_rate": 0.52,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": 0.36,
+     "p25": -1.24,
+     "p75": 1.8,
+     "hit_rate": 0.55,
+     "n_events": 4,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "HAL",
+   "name": "Hindustan Aeronautics Limited",
+   "sector": "Industrials",
+   "phase": "Contraction",
+   "traded_value": 3227190000.0,
+   "n_events_stock": 6,
+   "rel": {
+    "1": {
+     "median": -0.03,
+     "p25": -0.85,
+     "p75": 0.71,
+     "hit_rate": 0.5,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.11,
+     "p25": -1.24,
+     "p75": 0.91,
+     "hit_rate": 0.49,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -0.14,
+     "p25": -1.74,
+     "p75": 1.3,
+     "hit_rate": 0.48,
+     "n_events": 6,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "KAYNES",
+   "name": "Kaynes Technology India Limited",
+   "sector": "Technology",
+   "phase": "Expansion",
+   "traded_value": 3194840000.0,
+   "n_events_stock": 2,
+   "rel": {
+    "1": {
+     "median": 0.38,
+     "p25": -0.44,
+     "p75": 1.12,
+     "hit_rate": 0.55,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "5": {
+     "median": 0.72,
+     "p25": -0.41,
+     "p75": 1.74,
+     "hit_rate": 0.59,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    },
+    "21": {
+     "median": 1.38,
+     "p25": -0.22,
+     "p75": 2.82,
+     "hit_rate": 0.67,
+     "n_events": 2,
+     "shrunk_to": "sector"
+    }
+   }
+  },
+  {
+   "symbol": "AZAD",
+   "name": "Azad Engineering Limited",
+   "sector": "Industrials",
+   "phase": "Expansion",
+   "traded_value": 3149950000.0,
+   "n_events_stock": 3,
+   "rel": {
+    "1": {
+     "median": -0.28,
+     "p25": -1.1,
+     "p75": 0.46,
+     "hit_rate": 0.46,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "5": {
+     "median": -0.68,
+     "p25": -1.81,
+     "p75": 0.34,
+     "hit_rate": 0.41,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    },
+    "21": {
+     "median": -1.19,
+     "p25": -2.79,
+     "p75": 0.25,
+     "hit_rate": 0.35,
+     "n_events": 3,
+     "shrunk_to": "stock"
+    }
+   }
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "name": "Bajaj Auto Limited",
+   "sector": "Consumer Cyclical",
+   "phase": "Distribution",
+   "traded_value": 3111360000.0,
+   "n_events_stock": 0,
+   "rel": {
+    "1": {
+     "median": -0.16,
+     "p25": -0.98,
+     "p75": 0.58,
+     "hit_rate": 0.48,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "5": {
+     "median": -0.39,
+     "p25": -1.52,
+     "p75": 0.63,
+     "hit_rate": 0.45,
+     "n_events": 0,
+     "shrunk_to": "market"
+    },
+    "21": {
+     "median": -0.52,
+     "p25": -2.12,
+     "p75": 0.92,
+     "hit_rate": 0.43,
+     "n_events": 0,
+     "shrunk_to": "market"
+    }
+   }
+  }
+ ],
+ "paths": {
+  "HDFCBANK": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.14,
+     0.07,
+     -0.07,
+     -0.28,
+     -0.24,
+     -0.0,
+     -0.24,
+     0.1,
+     -0.09,
+     0.1,
+     -0.04,
+     0.19,
+     0.59,
+     0.54,
+     0.52,
+     0.45,
+     0.22,
+     0.26,
+     0.3,
+     0.49,
+     0.74
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.1,
+     -0.11,
+     -0.27,
+     0.04,
+     -0.25,
+     0.03,
+     -0.2,
+     0.05,
+     -0.28,
+     -0.45,
+     -0.17,
+     -0.42,
+     -0.24,
+     -0.04,
+     0.14,
+     0.17,
+     0.36,
+     0.09,
+     -0.06,
+     -0.24,
+     -0.44
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.19,
+     -0.41,
+     -0.26,
+     -0.55,
+     -0.33,
+     -0.56,
+     -0.96,
+     -1.29,
+     -1.47,
+     -1.4,
+     -1.6,
+     -1.75,
+     -1.99,
+     -2.27,
+     -1.81,
+     -1.81,
+     -1.46,
+     -1.38,
+     -1.73,
+     -1.46,
+     -1.49
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.36,
+     0.21,
+     0.02,
+     0.36,
+     0.47,
+     0.51,
+     0.32,
+     0.31,
+     0.46,
+     0.33,
+     0.57,
+     0.94,
+     0.59,
+     0.27,
+     0.34,
+     0.74,
+     0.75,
+     0.57,
+     0.58,
+     0.77,
+     0.73
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.08,
+     0.07,
+     0.3,
+     0.57,
+     0.36,
+     0.1,
+     -0.15,
+     -0.4,
+     -0.15,
+     -0.04,
+     -0.35,
+     -0.05,
+     0.22,
+     0.34,
+     -0.15,
+     -0.16,
+     -0.0,
+     -0.23,
+     -0.7,
+     -0.59,
+     -0.71
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.09,
+     0.14,
+     0.09,
+     0.11,
+     -0.34,
+     -0.67,
+     -0.92,
+     -1.35,
+     -1.5,
+     -1.66,
+     -1.36,
+     -1.55,
+     -1.94,
+     -1.68,
+     -1.93,
+     -2.18,
+     -2.27,
+     -2.51,
+     -2.51,
+     -2.17,
+     -2.06
+    ]
+   }
+  ],
+  "BSE": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.04,
+     -0.4,
+     -0.33,
+     -0.73,
+     -0.81,
+     -1.03,
+     -1.31,
+     -1.35,
+     -1.78,
+     -1.58,
+     -1.47,
+     -1.88,
+     -1.75,
+     -1.72,
+     -1.86,
+     -1.89,
+     -1.99,
+     -2.28,
+     -2.72,
+     -2.85,
+     -3.15
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.05,
+     0.02,
+     -0.17,
+     -0.41,
+     -0.46,
+     -0.66,
+     -0.57,
+     -0.62,
+     -0.8,
+     -0.82,
+     -1.42,
+     -1.51,
+     -1.54,
+     -1.66,
+     -1.63,
+     -1.87,
+     -2.52,
+     -3.13,
+     -3.21,
+     -3.12,
+     -3.67
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.15,
+     -0.59,
+     -1.02,
+     -1.08,
+     -1.35,
+     -1.58,
+     -1.68,
+     -2.04,
+     -1.77,
+     -1.55,
+     -1.92,
+     -1.96,
+     -1.85,
+     -1.95,
+     -1.82,
+     -1.69,
+     -2.04,
+     -1.98,
+     -2.34,
+     -2.32,
+     -2.51
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.14,
+     -0.27,
+     -0.07,
+     -0.33,
+     -0.76,
+     -0.75,
+     -1.05,
+     -1.05,
+     -1.25,
+     -1.21,
+     -1.16,
+     -1.17,
+     -1.52,
+     -1.61,
+     -1.69,
+     -1.42,
+     -1.84,
+     -2.1,
+     -2.1,
+     -1.95,
+     -2.09
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     -0.16,
+     -0.12,
+     0.08,
+     -0.06,
+     -0.36,
+     -0.81,
+     -0.97,
+     -1.26,
+     -1.69,
+     -1.79,
+     -1.55,
+     -1.35,
+     -1.61,
+     -1.48,
+     -1.39,
+     -1.95,
+     -2.44,
+     -2.4,
+     -2.75,
+     -2.96,
+     -2.96
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.03,
+     -0.2,
+     -0.53,
+     -0.67,
+     -0.71,
+     -0.49,
+     -0.63,
+     -0.92,
+     -0.64,
+     -0.57,
+     -0.71,
+     -0.62,
+     -0.76,
+     -0.92,
+     -1.25,
+     -1.39,
+     -1.51,
+     -1.59,
+     -1.59,
+     -1.17,
+     -1.37
+    ]
+   }
+  ],
+  "RELIANCE": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.39,
+     -0.24,
+     -0.45,
+     -0.78,
+     -0.87,
+     -0.61,
+     -0.93,
+     -0.63,
+     -0.47,
+     -0.26,
+     -0.48,
+     -0.84,
+     -0.73,
+     -0.66,
+     -0.94,
+     -0.61,
+     -0.72,
+     -0.9,
+     -0.71,
+     -0.62,
+     -0.92
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.32,
+     -0.11,
+     -0.16,
+     0.13,
+     0.17,
+     -0.03,
+     -0.31,
+     0.03,
+     -0.01,
+     0.09,
+     -0.15,
+     0.15,
+     0.15,
+     0.45,
+     0.45,
+     0.19,
+     0.14,
+     0.01,
+     -0.08,
+     0.24,
+     0.24
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.0,
+     -0.12,
+     -0.05,
+     0.15,
+     -0.05,
+     0.14,
+     -0.07,
+     0.03,
+     0.35,
+     0.47,
+     0.52,
+     0.49,
+     0.76,
+     0.79,
+     0.9,
+     0.8,
+     0.69,
+     0.9,
+     0.92,
+     1.05,
+     1.36
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     -0.11,
+     -0.33,
+     0.06,
+     0.09,
+     0.39,
+     0.29,
+     0.26,
+     0.57,
+     0.69,
+     0.86,
+     0.88,
+     1.14,
+     1.27,
+     1.58,
+     1.91,
+     1.66,
+     2.04,
+     1.98,
+     2.14,
+     2.1,
+     2.15
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.2,
+     0.5,
+     0.2,
+     0.12,
+     0.27,
+     0.45,
+     0.72,
+     0.64,
+     0.27,
+     0.52,
+     0.74,
+     0.65,
+     0.52,
+     0.38,
+     0.47,
+     0.14,
+     -0.2,
+     0.1,
+     -0.32,
+     -0.1,
+     -0.34
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.32,
+     0.66,
+     0.42,
+     0.68,
+     0.38,
+     0.2,
+     0.34,
+     0.11,
+     0.37,
+     0.8,
+     0.96,
+     1.05,
+     1.06,
+     1.32,
+     1.08,
+     1.03,
+     1.45,
+     1.27,
+     1.22,
+     1.61,
+     1.61
+    ]
+   }
+  ],
+  "ICICIBANK": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.18,
+     -0.04,
+     -0.43,
+     -0.77,
+     -0.75,
+     -1.16,
+     -1.35,
+     -1.54,
+     -2.08,
+     -2.34,
+     -2.42,
+     -2.92,
+     -3.3,
+     -3.16,
+     -3.23,
+     -3.72,
+     -4.04,
+     -4.18,
+     -4.33,
+     -4.36,
+     -4.37
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.11,
+     -0.04,
+     -0.16,
+     -0.54,
+     -0.71,
+     -0.48,
+     -0.81,
+     -0.82,
+     -1.04,
+     -0.84,
+     -1.06,
+     -1.07,
+     -1.21,
+     -0.9,
+     -1.17,
+     -1.04,
+     -0.94,
+     -0.65,
+     -0.74,
+     -0.54,
+     -0.9
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.13,
+     -0.03,
+     -0.56,
+     -1.09,
+     -1.2,
+     -1.44,
+     -1.47,
+     -1.88,
+     -2.08,
+     -2.1,
+     -2.41,
+     -2.85,
+     -3.29,
+     -3.62,
+     -3.91,
+     -3.83,
+     -3.87,
+     -3.95,
+     -4.13,
+     -3.96,
+     -4.1
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.33,
+     0.26,
+     -0.03,
+     -0.34,
+     -0.62,
+     -0.65,
+     -0.35,
+     -0.29,
+     -0.1,
+     -0.2,
+     -0.01,
+     -0.16,
+     0.05,
+     -0.27,
+     -0.11,
+     -0.34,
+     -0.28,
+     -0.29,
+     -0.38,
+     -0.12,
+     -0.18
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     -0.0,
+     -0.28,
+     -0.28,
+     -0.45,
+     -0.62,
+     -0.74,
+     -0.61,
+     -1.02,
+     -1.3,
+     -1.67,
+     -1.63,
+     -1.76,
+     -1.9,
+     -1.6,
+     -1.98,
+     -1.81,
+     -1.72,
+     -1.49,
+     -1.81,
+     -1.75,
+     -2.01
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.15,
+     0.38,
+     -0.02,
+     0.14,
+     -0.23,
+     -0.15,
+     -0.26,
+     -0.15,
+     -0.04,
+     0.13,
+     0.22,
+     -0.2,
+     -0.34,
+     -0.82,
+     -0.6,
+     -0.87,
+     -0.84,
+     -1.23,
+     -1.47,
+     -1.18,
+     -1.4
+    ]
+   }
+  ],
+  "BHARTIARTL": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.15,
+     0.16,
+     0.11,
+     -0.03,
+     -0.32,
+     -0.43,
+     -0.36,
+     -0.42,
+     -0.43,
+     -0.71,
+     -0.79,
+     -1.09,
+     -1.37,
+     -1.24,
+     -1.41,
+     -1.39,
+     -0.97,
+     -0.64,
+     -0.99,
+     -1.24,
+     -0.99
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.23,
+     -0.02,
+     -0.04,
+     0.1,
+     0.21,
+     0.34,
+     0.1,
+     -0.13,
+     -0.36,
+     -0.58,
+     -0.79,
+     -0.85,
+     -1.08,
+     -1.26,
+     -1.37,
+     -1.02,
+     -1.23,
+     -1.48,
+     -1.49,
+     -1.41,
+     -0.99
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.07,
+     -0.24,
+     -0.29,
+     -0.63,
+     -0.98,
+     -0.69,
+     -0.88,
+     -0.9,
+     -0.97,
+     -0.68,
+     -0.87,
+     -1.16,
+     -1.03,
+     -0.76,
+     -0.96,
+     -1.2,
+     -1.09,
+     -1.21,
+     -0.95,
+     -0.61,
+     -0.66
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     -0.34,
+     -0.23,
+     -0.07,
+     -0.17,
+     -0.48,
+     -0.56,
+     -0.84,
+     -0.43,
+     -0.71,
+     -0.49,
+     -0.15,
+     0.09,
+     0.3,
+     0.21,
+     0.09,
+     0.17,
+     -0.16,
+     -0.44,
+     -0.28,
+     -0.14,
+     0.03
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.15,
+     0.19,
+     -0.13,
+     -0.16,
+     -0.12,
+     -0.26,
+     -0.49,
+     -0.2,
+     -0.16,
+     -0.31,
+     -0.71,
+     -0.59,
+     -0.4,
+     -0.56,
+     -1.0,
+     -0.85,
+     -0.72,
+     -0.75,
+     -0.99,
+     -1.19,
+     -1.25
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.02,
+     -0.15,
+     -0.34,
+     -0.53,
+     -0.36,
+     -0.34,
+     -0.03,
+     -0.19,
+     -0.38,
+     -0.48,
+     -0.09,
+     -0.01,
+     0.2,
+     0.65,
+     0.93,
+     0.78,
+     0.8,
+     0.72,
+     0.72,
+     0.77,
+     1.42
+    ]
+   }
+  ],
+  "INFY": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.28,
+     0.57,
+     0.86,
+     0.79,
+     1.1,
+     0.84,
+     1.21,
+     1.14,
+     1.28,
+     1.44,
+     1.21,
+     1.44,
+     1.64,
+     1.96,
+     2.07,
+     2.32,
+     2.35,
+     2.36,
+     2.04,
+     2.03,
+     2.05
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.18,
+     0.28,
+     0.18,
+     0.24,
+     0.15,
+     0.66,
+     1.03,
+     0.96,
+     1.38,
+     1.75,
+     1.98,
+     2.19,
+     2.16,
+     2.18,
+     2.26,
+     2.62,
+     2.88,
+     3.01,
+     2.85,
+     2.73,
+     2.96
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.01,
+     0.11,
+     -0.01,
+     -0.24,
+     0.24,
+     0.33,
+     0.41,
+     0.61,
+     0.94,
+     1.27,
+     1.56,
+     1.55,
+     1.3,
+     1.3,
+     1.32,
+     1.65,
+     1.74,
+     1.94,
+     1.66,
+     1.61,
+     2.08
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.1,
+     0.48,
+     0.41,
+     0.83,
+     1.34,
+     1.66,
+     2.06,
+     1.92,
+     1.83,
+     2.16,
+     2.52,
+     2.47,
+     2.47,
+     3.02,
+     3.12,
+     3.61,
+     4.04,
+     4.35,
+     4.63,
+     4.49,
+     4.74
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.28,
+     0.31,
+     0.4,
+     0.69,
+     1.19,
+     1.35,
+     1.38,
+     1.91,
+     2.08,
+     2.33,
+     2.59,
+     2.57,
+     2.68,
+     2.67,
+     2.83,
+     3.17,
+     3.24,
+     3.38,
+     3.6,
+     4.15,
+     4.3
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.26,
+     0.0,
+     0.33,
+     0.72,
+     0.73,
+     0.79,
+     0.96,
+     1.28,
+     1.12,
+     1.17,
+     1.44,
+     1.61,
+     1.5,
+     1.41,
+     1.32,
+     1.1,
+     1.05,
+     0.86,
+     0.87,
+     1.24,
+     1.45
+    ]
+   }
+  ],
+  "TCS": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.03,
+     0.21,
+     0.26,
+     0.77,
+     1.19,
+     1.64,
+     2.04,
+     2.32,
+     2.58,
+     2.47,
+     2.42,
+     2.62,
+     2.67,
+     2.69,
+     2.5,
+     2.66,
+     2.92,
+     2.76,
+     2.72,
+     3.19,
+     3.56
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.03,
+     0.07,
+     0.02,
+     -0.11,
+     -0.34,
+     -0.39,
+     -0.12,
+     -0.33,
+     -0.62,
+     -0.33,
+     -0.13,
+     -0.12,
+     -0.38,
+     -0.55,
+     -0.31,
+     -0.37,
+     -0.02,
+     0.38,
+     0.04,
+     0.39,
+     0.29
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.22,
+     0.43,
+     0.64,
+     0.8,
+     0.94,
+     0.85,
+     0.66,
+     0.53,
+     0.41,
+     0.42,
+     0.44,
+     1.01,
+     0.98,
+     1.34,
+     1.72,
+     1.76,
+     1.99,
+     2.32,
+     2.72,
+     3.08,
+     3.23
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.12,
+     0.16,
+     -0.11,
+     0.03,
+     0.43,
+     0.61,
+     0.61,
+     0.65,
+     0.58,
+     0.56,
+     0.87,
+     0.58,
+     0.72,
+     0.51,
+     0.9,
+     0.73,
+     0.85,
+     0.59,
+     0.95,
+     1.19,
+     0.85
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.0,
+     -0.14,
+     0.15,
+     0.46,
+     0.77,
+     1.23,
+     1.71,
+     1.69,
+     2.13,
+     2.52,
+     2.32,
+     2.44,
+     2.32,
+     2.75,
+     3.1,
+     2.95,
+     2.82,
+     3.28,
+     3.13,
+     3.23,
+     3.48
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.0,
+     0.34,
+     0.71,
+     1.1,
+     1.38,
+     1.43,
+     1.44,
+     1.48,
+     1.16,
+     0.88,
+     1.28,
+     1.14,
+     1.48,
+     1.72,
+     1.65,
+     1.73,
+     1.79,
+     1.55,
+     1.3,
+     1.27,
+     1.78
+    ]
+   }
+  ],
+  "KOTAKBANK": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.28,
+     0.02,
+     0.11,
+     -0.28,
+     -0.57,
+     -0.5,
+     -0.85,
+     -1.16,
+     -1.46,
+     -1.17,
+     -0.97,
+     -1.18,
+     -0.83,
+     -0.83,
+     -0.73,
+     -0.5,
+     -0.42,
+     -0.4,
+     -0.67,
+     -0.99,
+     -0.96
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.47,
+     -0.29,
+     -0.14,
+     -0.13,
+     -0.59,
+     -0.57,
+     -0.64,
+     -0.83,
+     -1.26,
+     -1.2,
+     -1.27,
+     -1.59,
+     -1.87,
+     -2.18,
+     -2.41,
+     -2.22,
+     -2.7,
+     -2.61,
+     -2.47,
+     -2.57,
+     -3.05
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.07,
+     -0.27,
+     -0.14,
+     0.02,
+     -0.38,
+     -0.41,
+     -0.73,
+     -0.78,
+     -1.11,
+     -1.06,
+     -0.91,
+     -0.7,
+     -0.69,
+     -0.88,
+     -0.95,
+     -0.95,
+     -1.12,
+     -0.93,
+     -1.29,
+     -1.28,
+     -1.06
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     -0.03,
+     0.02,
+     0.15,
+     0.01,
+     0.12,
+     -0.1,
+     -0.28,
+     -0.76,
+     -0.75,
+     -0.68,
+     -1.14,
+     -1.62,
+     -1.53,
+     -1.6,
+     -1.89,
+     -1.83,
+     -2.14,
+     -2.78,
+     -3.17,
+     -3.66,
+     -3.59
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.3,
+     0.49,
+     0.44,
+     0.55,
+     0.46,
+     0.33,
+     0.29,
+     0.34,
+     0.13,
+     0.51,
+     0.6,
+     0.91,
+     0.61,
+     0.67,
+     0.79,
+     0.83,
+     0.45,
+     0.54,
+     0.57,
+     0.83,
+     0.57
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.05,
+     -0.26,
+     -0.37,
+     -0.32,
+     -0.58,
+     -0.84,
+     -1.02,
+     -0.98,
+     -0.91,
+     -0.98,
+     -1.22,
+     -1.1,
+     -0.95,
+     -0.98,
+     -0.94,
+     -0.75,
+     -0.81,
+     -0.99,
+     -1.37,
+     -1.78,
+     -1.82
+    ]
+   }
+  ]
+ },
+ "sector_paths": {
+  "Industrials": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.07,
+     0.36,
+     0.8,
+     0.64,
+     0.84,
+     0.7,
+     0.56,
+     0.42,
+     0.41,
+     0.42,
+     0.41,
+     0.31,
+     0.8,
+     0.81,
+     1.27,
+     1.39,
+     1.2,
+     1.68,
+     1.78,
+     1.76,
+     2.13
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.04,
+     -0.26,
+     -0.29,
+     0.02,
+     -0.2,
+     -0.23,
+     0.19,
+     0.47,
+     0.67,
+     0.91,
+     1.27,
+     1.49,
+     1.68,
+     2.02,
+     2.15,
+     2.23,
+     2.04,
+     1.87,
+     1.74,
+     1.95,
+     2.25
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.08,
+     0.28,
+     0.01,
+     -0.13,
+     -0.05,
+     -0.38,
+     -0.2,
+     -0.29,
+     -0.71,
+     -0.51,
+     -0.57,
+     -0.54,
+     -0.37,
+     -0.22,
+     -0.5,
+     -0.98,
+     -0.82,
+     -0.67,
+     -1.17,
+     -1.44,
+     -1.35
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.08,
+     0.31,
+     0.0,
+     -0.19,
+     -0.03,
+     -0.15,
+     -0.45,
+     -0.55,
+     -0.97,
+     -0.81,
+     -0.97,
+     -1.14,
+     -1.02,
+     -1.12,
+     -0.84,
+     -1.18,
+     -1.24,
+     -1.02,
+     -1.04,
+     -1.22,
+     -1.56
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     -0.15,
+     -0.2,
+     -0.46,
+     -0.71,
+     -0.34,
+     -0.2,
+     -0.03,
+     0.07,
+     -0.17,
+     -0.25,
+     -0.24,
+     0.15,
+     0.52,
+     0.87,
+     1.15,
+     1.02,
+     0.69,
+     0.95,
+     0.51,
+     0.73,
+     0.54
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.02,
+     0.09,
+     0.22,
+     -0.14,
+     -0.11,
+     0.02,
+     0.11,
+     -0.08,
+     0.15,
+     0.18,
+     0.11,
+     0.13,
+     -0.09,
+     -0.09,
+     -0.51,
+     -0.56,
+     -0.66,
+     -0.57,
+     -0.82,
+     -1.26,
+     -1.68
+    ]
+   }
+  ],
+  "Basic Materials": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.28,
+     0.25,
+     0.43,
+     0.37,
+     0.43,
+     0.59,
+     0.36,
+     0.73,
+     0.55,
+     0.5,
+     0.52,
+     0.34,
+     0.52,
+     0.53,
+     0.99,
+     1.11,
+     1.1,
+     1.28,
+     1.49,
+     1.34,
+     1.59
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.24,
+     -0.26,
+     -0.3,
+     -0.15,
+     -0.49,
+     -0.62,
+     -0.52,
+     -0.83,
+     -1.0,
+     -1.06,
+     -1.08,
+     -1.05,
+     -0.83,
+     -1.27,
+     -1.11,
+     -1.23,
+     -1.31,
+     -1.64,
+     -1.79,
+     -2.14,
+     -2.08
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.14,
+     0.15,
+     -0.23,
+     -0.6,
+     -0.74,
+     -0.6,
+     -0.71,
+     -0.77,
+     -0.88,
+     -0.69,
+     -0.67,
+     -0.99,
+     -1.34,
+     -1.36,
+     -1.29,
+     -1.66,
+     -1.86,
+     -1.77,
+     -1.86,
+     -2.1,
+     -2.05
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     -0.06,
+     0.29,
+     0.39,
+     0.14,
+     0.03,
+     0.12,
+     -0.23,
+     -0.54,
+     -0.34,
+     0.03,
+     0.23,
+     -0.09,
+     -0.1,
+     0.08,
+     -0.2,
+     -0.38,
+     -0.39,
+     -0.58,
+     -0.71,
+     -0.3,
+     -0.11
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.16,
+     0.15,
+     0.4,
+     0.18,
+     0.02,
+     -0.2,
+     -0.55,
+     -0.71,
+     -0.82,
+     -0.81,
+     -0.92,
+     -0.56,
+     -0.32,
+     -0.48,
+     -0.73,
+     -0.73,
+     -1.0,
+     -1.15,
+     -0.86,
+     -1.06,
+     -0.73
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.17,
+     0.3,
+     0.34,
+     0.5,
+     0.55,
+     0.72,
+     0.76,
+     0.6,
+     0.43,
+     0.82,
+     0.95,
+     1.28,
+     1.1,
+     1.27,
+     1.46,
+     1.53,
+     1.47,
+     1.83,
+     2.16,
+     2.55,
+     2.42
+    ]
+   }
+  ],
+  "Consumer Cyclical": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.46,
+     -0.48,
+     -0.52,
+     -0.87,
+     -0.87,
+     -0.74,
+     -0.93,
+     -1.35,
+     -1.16,
+     -1.64,
+     -1.49,
+     -1.87,
+     -2.11,
+     -2.05,
+     -1.91,
+     -2.28,
+     -2.72,
+     -3.08,
+     -2.95,
+     -2.83,
+     -2.82
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.06,
+     0.14,
+     0.43,
+     0.67,
+     0.66,
+     0.83,
+     0.8,
+     0.54,
+     0.72,
+     0.84,
+     1.23,
+     1.35,
+     1.11,
+     1.32,
+     1.36,
+     1.06,
+     1.1,
+     1.43,
+     1.49,
+     1.36,
+     1.33
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.03,
+     0.15,
+     0.22,
+     -0.16,
+     -0.61,
+     -0.79,
+     -1.1,
+     -1.21,
+     -1.39,
+     -1.37,
+     -1.24,
+     -1.53,
+     -1.54,
+     -1.61,
+     -2.09,
+     -2.09,
+     -2.46,
+     -2.6,
+     -2.8,
+     -2.88,
+     -3.19
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.35,
+     0.08,
+     -0.19,
+     -0.42,
+     -0.06,
+     0.15,
+     0.31,
+     0.29,
+     0.23,
+     0.38,
+     0.78,
+     1.06,
+     1.15,
+     1.03,
+     1.37,
+     1.5,
+     1.42,
+     1.14,
+     1.49,
+     1.08,
+     1.21
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     -0.16,
+     0.13,
+     0.19,
+     0.46,
+     0.49,
+     0.4,
+     0.65,
+     0.6,
+     0.51,
+     0.68,
+     0.87,
+     1.14,
+     1.26,
+     1.55,
+     1.7,
+     1.34,
+     1.13,
+     1.46,
+     1.54,
+     1.87,
+     1.53
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.17,
+     -0.35,
+     -0.25,
+     -0.53,
+     -0.65,
+     -0.61,
+     -0.83,
+     -1.07,
+     -1.38,
+     -1.14,
+     -1.04,
+     -0.94,
+     -1.2,
+     -1.56,
+     -1.35,
+     -1.11,
+     -1.54,
+     -1.32,
+     -1.34,
+     -1.64,
+     -2.01
+    ]
+   }
+  ],
+  "Financial Services": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     -0.03,
+     -0.03,
+     -0.03,
+     -0.06,
+     -0.17,
+     0.0,
+     0.12,
+     0.41,
+     0.21,
+     -0.16,
+     -0.27,
+     -0.15,
+     0.1,
+     0.08,
+     -0.35,
+     -0.46,
+     -0.45,
+     -0.44,
+     -0.57,
+     -0.86,
+     -0.53
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.1,
+     -0.39,
+     -0.26,
+     -0.51,
+     -0.61,
+     -0.94,
+     -1.24,
+     -1.61,
+     -1.46,
+     -1.69,
+     -1.7,
+     -1.87,
+     -1.74,
+     -1.57,
+     -1.87,
+     -1.67,
+     -1.83,
+     -1.72,
+     -2.05,
+     -2.26,
+     -2.43
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.32,
+     -0.83,
+     -1.15,
+     -1.24,
+     -1.69,
+     -2.04,
+     -1.91,
+     -2.01,
+     -2.11,
+     -2.47,
+     -2.31,
+     -2.63,
+     -3.07,
+     -3.22,
+     -3.27,
+     -3.32,
+     -3.71,
+     -3.55,
+     -3.82,
+     -3.57,
+     -4.01
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     -0.45,
+     -0.88,
+     -1.06,
+     -1.0,
+     -1.1,
+     -0.94,
+     -0.77,
+     -0.64,
+     -0.69,
+     -0.55,
+     -0.58,
+     -1.07,
+     -1.36,
+     -1.69,
+     -2.1,
+     -1.87,
+     -2.0,
+     -2.35,
+     -2.17,
+     -2.44,
+     -2.53
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.0,
+     -0.39,
+     -0.23,
+     -0.09,
+     -0.59,
+     -0.71,
+     -1.21,
+     -1.07,
+     -1.4,
+     -1.55,
+     -1.53,
+     -1.52,
+     -1.72,
+     -2.19,
+     -2.47,
+     -2.95,
+     -3.22,
+     -3.05,
+     -3.05,
+     -3.19,
+     -3.24
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.08,
+     -0.22,
+     -0.35,
+     -0.48,
+     -0.6,
+     -0.68,
+     -0.49,
+     -0.25,
+     -0.05,
+     -0.16,
+     0.04,
+     0.13,
+     -0.26,
+     -0.14,
+     -0.58,
+     -0.59,
+     -0.79,
+     -0.71,
+     -0.66,
+     -0.59,
+     -1.16
+    ]
+   }
+  ],
+  "Technology": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.08,
+     -0.09,
+     -0.2,
+     0.33,
+     0.39,
+     0.39,
+     0.33,
+     0.45,
+     0.56,
+     0.97,
+     0.97,
+     1.18,
+     1.7,
+     1.87,
+     1.85,
+     2.05,
+     2.15,
+     2.13,
+     2.61,
+     2.87,
+     3.42
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.03,
+     -0.16,
+     -0.04,
+     0.11,
+     0.02,
+     0.21,
+     0.47,
+     0.84,
+     1.29,
+     1.46,
+     1.82,
+     1.65,
+     1.96,
+     2.39,
+     2.4,
+     2.31,
+     2.22,
+     2.19,
+     2.32,
+     2.51,
+     2.81
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.21,
+     0.52,
+     0.22,
+     0.28,
+     0.2,
+     0.17,
+     0.14,
+     0.06,
+     0.23,
+     0.49,
+     0.26,
+     0.09,
+     -0.28,
+     -0.36,
+     -0.52,
+     -0.73,
+     -0.42,
+     -0.4,
+     -0.59,
+     -0.72,
+     -0.4
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.32,
+     0.66,
+     0.88,
+     1.12,
+     0.93,
+     0.73,
+     0.92,
+     1.07,
+     0.91,
+     0.85,
+     0.59,
+     0.85,
+     0.97,
+     1.31,
+     1.67,
+     1.7,
+     1.61,
+     1.51,
+     1.7,
+     2.06,
+     1.79
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     -0.1,
+     0.05,
+     -0.25,
+     -0.16,
+     -0.37,
+     -0.35,
+     -0.04,
+     -0.41,
+     -0.3,
+     -0.29,
+     -0.08,
+     -0.25,
+     -0.0,
+     0.23,
+     -0.21,
+     -0.4,
+     -0.65,
+     -0.45,
+     -0.26,
+     -0.31,
+     -0.76
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.2,
+     0.63,
+     0.61,
+     0.48,
+     0.8,
+     0.9,
+     0.72,
+     1.11,
+     1.01,
+     1.0,
+     0.91,
+     1.21,
+     1.19,
+     1.31,
+     1.6,
+     2.18,
+     2.03,
+     2.6,
+     2.95,
+     2.87,
+     3.13
+    ]
+   }
+  ],
+  "Healthcare": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.23,
+     0.32,
+     0.27,
+     0.36,
+     0.4,
+     0.26,
+     0.2,
+     0.22,
+     0.39,
+     0.64,
+     1.01,
+     0.91,
+     0.85,
+     1.35,
+     1.57,
+     1.57,
+     1.61,
+     2.01,
+     2.22,
+     2.39,
+     2.72
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.18,
+     0.09,
+     0.39,
+     0.62,
+     0.85,
+     0.67,
+     1.17,
+     1.01,
+     1.09,
+     1.2,
+     1.63,
+     1.94,
+     2.33,
+     2.49,
+     2.94,
+     2.87,
+     2.88,
+     3.02,
+     2.98,
+     2.88,
+     3.27
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.01,
+     0.35,
+     0.54,
+     0.28,
+     0.1,
+     -0.0,
+     0.0,
+     -0.07,
+     0.2,
+     0.16,
+     0.26,
+     0.36,
+     0.88,
+     0.98,
+     0.8,
+     1.32,
+     1.78,
+     1.49,
+     1.89,
+     2.0,
+     1.93
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.23,
+     0.47,
+     0.82,
+     0.63,
+     0.49,
+     0.39,
+     0.23,
+     0.26,
+     0.15,
+     0.13,
+     0.29,
+     0.34,
+     0.34,
+     1.01,
+     1.61,
+     2.14,
+     2.05,
+     2.38,
+     2.93,
+     2.98,
+     3.12
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.32,
+     0.65,
+     0.73,
+     0.59,
+     0.78,
+     0.97,
+     0.83,
+     0.82,
+     0.97,
+     0.79,
+     0.74,
+     0.81,
+     0.74,
+     1.06,
+     0.93,
+     0.94,
+     1.19,
+     0.84,
+     0.8,
+     0.73,
+     1.09
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.39,
+     0.36,
+     0.7,
+     0.5,
+     0.86,
+     0.76,
+     0.67,
+     0.55,
+     0.87,
+     0.71,
+     0.45,
+     0.19,
+     0.35,
+     0.54,
+     0.53,
+     0.76,
+     0.88,
+     1.21,
+     1.12,
+     1.37,
+     1.26
+    ]
+   }
+  ],
+  "Consumer Defensive": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.39,
+     0.55,
+     0.88,
+     0.83,
+     0.96,
+     0.71,
+     0.53,
+     0.64,
+     0.52,
+     0.8,
+     0.54,
+     0.84,
+     1.16,
+     1.49,
+     1.26,
+     1.32,
+     1.36,
+     1.42,
+     1.23,
+     0.86,
+     1.04
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.06,
+     -0.19,
+     -0.22,
+     0.16,
+     -0.06,
+     0.22,
+     0.08,
+     0.19,
+     -0.06,
+     0.24,
+     0.39,
+     0.26,
+     0.18,
+     0.11,
+     0.19,
+     0.3,
+     0.45,
+     0.11,
+     0.41,
+     0.79,
+     0.49
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.12,
+     -0.07,
+     0.16,
+     0.12,
+     0.05,
+     -0.12,
+     0.14,
+     0.03,
+     0.39,
+     0.46,
+     0.27,
+     0.15,
+     0.5,
+     0.76,
+     1.02,
+     0.57,
+     0.36,
+     0.63,
+     0.39,
+     0.39,
+     0.34
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.08,
+     0.04,
+     0.26,
+     0.41,
+     0.33,
+     0.29,
+     -0.05,
+     0.07,
+     0.04,
+     -0.31,
+     -0.58,
+     -0.71,
+     -0.7,
+     -0.61,
+     -0.42,
+     -0.05,
+     -0.28,
+     -0.43,
+     -0.34,
+     -0.24,
+     0.0
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.39,
+     0.54,
+     0.77,
+     1.03,
+     0.81,
+     0.81,
+     0.81,
+     0.62,
+     0.62,
+     0.53,
+     0.79,
+     0.8,
+     0.85,
+     1.34,
+     1.48,
+     1.94,
+     2.1,
+     2.16,
+     2.42,
+     2.14,
+     2.28
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.08,
+     -0.09,
+     0.11,
+     -0.01,
+     0.21,
+     0.47,
+     0.79,
+     1.08,
+     0.88,
+     0.7,
+     1.04,
+     1.27,
+     1.74,
+     1.82,
+     1.69,
+     1.55,
+     1.49,
+     1.62,
+     2.24,
+     2.62,
+     2.91
+    ]
+   }
+  ],
+  "Real Estate": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.31,
+     0.33,
+     0.09,
+     -0.09,
+     0.02,
+     -0.19,
+     -0.12,
+     -0.07,
+     -0.35,
+     -0.56,
+     -0.14,
+     -0.08,
+     -0.03,
+     0.0,
+     0.3,
+     0.45,
+     0.61,
+     0.66,
+     0.39,
+     0.31,
+     0.6
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     -0.44,
+     -0.45,
+     -0.3,
+     -0.1,
+     -0.54,
+     -0.87,
+     -0.89,
+     -1.33,
+     -1.61,
+     -1.74,
+     -1.62,
+     -2.01,
+     -2.37,
+     -2.55,
+     -2.72,
+     -2.9,
+     -2.74,
+     -2.88,
+     -3.06,
+     -2.46,
+     -2.38
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     -0.13,
+     -0.37,
+     -0.16,
+     0.11,
+     -0.29,
+     -0.24,
+     -0.2,
+     -0.23,
+     -0.39,
+     -0.55,
+     -0.49,
+     -0.92,
+     -0.73,
+     -1.11,
+     -1.39,
+     -1.49,
+     -1.84,
+     -1.48,
+     -1.55,
+     -1.61,
+     -1.48
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.16,
+     -0.07,
+     -0.07,
+     0.14,
+     -0.04,
+     0.12,
+     0.01,
+     -0.22,
+     -0.38,
+     -0.64,
+     -0.81,
+     -1.09,
+     -1.54,
+     -1.39,
+     -1.67,
+     -2.0,
+     -2.23,
+     -2.16,
+     -1.93,
+     -1.97,
+     -2.08
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.14,
+     -0.12,
+     -0.28,
+     -0.54,
+     -0.66,
+     -0.62,
+     -0.62,
+     -0.82,
+     -0.88,
+     -1.13,
+     -0.91,
+     -0.84,
+     -0.59,
+     -0.35,
+     -0.43,
+     -0.64,
+     -0.46,
+     -0.67,
+     -0.99,
+     -1.2,
+     -1.42
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     0.03,
+     -0.01,
+     -0.46,
+     -0.36,
+     -0.36,
+     -0.35,
+     -0.86,
+     -0.87,
+     -1.29,
+     -1.79,
+     -1.76,
+     -1.76,
+     -1.72,
+     -2.09,
+     -2.45,
+     -2.29,
+     -2.76,
+     -2.57,
+     -2.54,
+     -2.66,
+     -3.13
+    ]
+   }
+  ],
+  "Energy": [
+   {
+    "event": "Rate decision 2022-05-04",
+    "date": "2022-05-04",
+    "path": [
+     0.0,
+     0.1,
+     -0.26,
+     -0.45,
+     -0.27,
+     -0.4,
+     -0.55,
+     -0.35,
+     -0.44,
+     -0.41,
+     -0.38,
+     -0.2,
+     0.01,
+     -0.35,
+     -0.55,
+     -0.44,
+     -0.43,
+     -0.3,
+     -0.86,
+     -0.83,
+     -1.04,
+     -1.2
+    ]
+   },
+   {
+    "event": "Rate decision 2022-06-08",
+    "date": "2022-06-08",
+    "path": [
+     0.0,
+     0.07,
+     0.49,
+     0.33,
+     0.32,
+     0.31,
+     0.55,
+     0.5,
+     0.79,
+     0.88,
+     1.12,
+     1.23,
+     1.57,
+     1.47,
+     1.81,
+     1.99,
+     2.22,
+     2.66,
+     2.75,
+     2.59,
+     2.71,
+     2.84
+    ]
+   },
+   {
+    "event": "Rate decision 2020-03-27",
+    "date": "2020-03-27",
+    "path": [
+     0.0,
+     0.32,
+     0.44,
+     0.5,
+     0.8,
+     0.51,
+     0.69,
+     0.78,
+     1.04,
+     1.25,
+     1.25,
+     1.31,
+     1.56,
+     1.56,
+     1.1,
+     0.88,
+     1.0,
+     0.78,
+     0.98,
+     0.75,
+     0.77,
+     0.44
+    ]
+   },
+   {
+    "event": "Rate decision 2019-02-07",
+    "date": "2019-02-07",
+    "path": [
+     0.0,
+     0.22,
+     0.15,
+     0.31,
+     0.35,
+     0.81,
+     0.89,
+     0.91,
+     1.05,
+     1.32,
+     1.68,
+     1.87,
+     1.98,
+     2.19,
+     2.07,
+     2.3,
+     2.63,
+     2.86,
+     2.85,
+     2.63,
+     3.04,
+     2.83
+    ]
+   },
+   {
+    "event": "Rate decision 2023-02-08",
+    "date": "2023-02-08",
+    "path": [
+     0.0,
+     0.14,
+     -0.0,
+     -0.13,
+     0.18,
+     0.1,
+     0.05,
+     0.5,
+     0.37,
+     0.39,
+     0.24,
+     0.49,
+     0.38,
+     0.69,
+     0.84,
+     0.99,
+     1.29,
+     1.08,
+     1.44,
+     1.36,
+     1.76,
+     1.97
+    ]
+   },
+   {
+    "event": "Rate decision 2018-06-06",
+    "date": "2018-06-06",
+    "path": [
+     0.0,
+     -0.19,
+     0.03,
+     0.16,
+     0.04,
+     0.21,
+     0.01,
+     0.05,
+     0.45,
+     0.64,
+     0.45,
+     0.87,
+     1.15,
+     1.11,
+     0.93,
+     1.12,
+     0.81,
+     0.91,
+     0.69,
+     1.18,
+     1.12,
+     1.33
+    ]
+   }
+  ]
+ },
+ "validation_ref": "docs/impact_validation.json",
+ "n_events_same_direction": 6
+}

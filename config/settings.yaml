@@ -1,0 +1,154 @@
+# ---------------------------------------------------------------------------
+# Global runtime settings. Environment variables (.env) override these.
+# ---------------------------------------------------------------------------
+
+run:
+  # offline=true uses local history + deterministic stubs for every reasoning
+  # agent. Guarantees a complete 18-agent run with zero API keys - this is what
+  # `make demo` uses.
+  offline: false
+  max_concurrency: 8
+  persist_run_artifact: true
+  artifact_dir: ./data/runs
+  fail_fast: false
+
+storage:
+  duckdb_path: ./data/mirofish.duckdb
+  raw_dir: ./data/raw
+  processed_dir: ./data/processed
+  feature_dir: ./data/features
+  cache_dir: ./data/cache
+  cache_ttl_seconds:
+    ohlcv: 3600
+    fundamentals: 86400
+    macro: 43200
+    news: 900
+
+providers:
+  fmp:
+    enabled: true
+    rate_limit_per_minute: 120      # polite default; raise only on a high plan
+    timeout_seconds: 20
+    ticker_suffix: ".NS"
+    # Stable API base (https://financialmodelingprep.com/stable). Key: FMP_API_KEY.
+    stable_base_url: https://financialmodelingprep.com/stable
+    price_cache_ttl_seconds: 86400
+  nse:
+    enabled: true
+    rate_limit_per_minute: 60
+    timeout_seconds: 20
+  rbi:
+    enabled: true
+    timeout_seconds: 30
+  mospi:
+    enabled: true
+    timeout_seconds: 30
+  local_history:
+    enabled: true
+    # Auto-detects CSV or parquet, and normalises common column spellings
+    # (Date/date/timestamp, Close/close/CLOSE/Adj Close, etc.)
+    path: ./data/raw/history
+  news:
+    enabled: true
+    rss_feeds:
+      - https://www.moneycontrol.com/rss/marketreports.xml
+      - https://www.moneycontrol.com/rss/economy.xml
+      - https://www.business-standard.com/rss/markets-106.rss
+      - https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+
+llm:
+  provider: gemini
+  # backend: auto | gemini | openrouter | openai   (legacy: vertex | aistudio | mistral)
+  # Overridden by env MIROFISH_LLM_PROVIDER. See docs/llm_providers.md.
+  #   auto       -> first provider that has a key, in provider_order below
+  #   gemini     -> Vertex if a service account + project are set, else AI Studio
+  #   openrouter -> OpenRouter (OPENROUTER_API_KEY), OpenAI-compatible
+  #   openai     -> OpenAI (OPENAI_API_KEY)
+  #   mistral    -> opt-in only, never auto-selected
+  # With no key at all, runs are labelled offline and agents use rule-based fallbacks.
+  backend: auto
+  provider_order: [openrouter, gemini, openai]
+  # On a primary failure, one try on each other keyed provider (openrouter, openai).
+  fallback_enabled: true
+
+  vertex:
+    # Overridden by VERTEX_* / GOOGLE_CLOUD_* env vars in .env
+    service_account_file: ./secrets/service-account.json
+    project: null
+    location: asia-south1
+    # Vertex publishes different model ids from AI Studio. Verified available
+    # in asia-south1: gemini-1.5-flash-002, gemini-1.5-pro-002.
+    model: gemini-1.5-flash-002
+
+  # Used only by the aistudio backend.
+  # gemini-2.0-flash was retired 2026-03-03 (that was the earlier "limit: 0"
+  # cause). gemini-2.5-flash is confirmed working on this key (see AI Studio
+  # usage dashboard - real requests logged), the earlier 404 for it was a
+  # one-off, not a real block. The actual constraint on this key is a 5
+  # requests/minute cap - see llm.aistudio_min_interval_seconds below, which
+  # throttles calls to stay under that instead of bursting into a 429.
+  # gemini-2.5-flash and 2.0-flash are retired for new keys (404); 3.5-flash has a small free daily quota (429).
+  # 3.1-flash-lite answers in 1-2 s and did not throttle in a burst.
+  model: gemini-3.1-flash-lite
+  expert_model: gemini-3.1-flash-lite
+
+  # Free-tier AI Studio keys can be capped as low as 5 req/min. The
+  # orchestrator runs several LLM-backed agents in the same wave concurrently,
+  # which bursts past that instantly. This forces a minimum spacing between
+  # outgoing calls (process-wide) so the pipeline stays under the cap instead
+  # of hitting 429s and falling back to rule-based reasoning unnecessarily.
+  aistudio_min_interval_seconds: 2
+
+  # Mistral "La Plateforme". Requires MISTRAL_API_KEY in .env.
+  # ministral-3b-2512 is Mistral's smallest/cheapest model, well within the
+  # free "Experiment" tier's ~1B tokens/month allowance.
+  mistral:
+    model: ministral-3b-2512
+    base_url: https://api.mistral.ai/v1
+    price_per_1m_input: 0.04
+    price_per_1m_output: 0.04
+
+  # OpenRouter. Env: OPENROUTER_API_KEY, optional OPENROUTER_MODEL / OPENROUTER_REFERER.
+  # MIROFISH_LLM_MODEL overrides the model of whichever provider is primary.
+  # Prices are used only when the response carries no usage.cost; they are set
+  # above gpt-4o-mini list price so the estimate errs high.
+  openrouter:
+    model: openai/gpt-4o-mini
+    base_url: https://openrouter.ai/api/v1
+    referer: null
+    title: MiroFish
+    response_format: json_object   # json_object | json_schema | none
+    max_retries: 1
+    backoff_seconds: 2.0
+    price_per_1m_input: 0.30
+    price_per_1m_output: 1.20
+
+  # OpenAI: automatic fallback whenever the primary backend raises (auth,
+  # quota, transient error). Also usable as the primary via backend: openai.
+  fallback_to_openai: true   # legacy name; llm.fallback_enabled is the new switch
+  openai:
+    model: gpt-4o-mini
+    price_per_1m_input: 0.15
+    price_per_1m_output: 0.60
+  max_output_tokens: 2048
+  request_timeout_seconds: 20      # shorter than the agent timeout so provider failover can still happen
+  max_retries_on_schema_violation: 1
+  # Hard ceiling. Orchestrator aborts remaining LLM calls if exceeded.
+  max_run_cost_usd: 0.25
+  # Approximate USD per 1M tokens, used for the telemetry cost estimate only.
+  price_per_1m_input: 0.10
+  price_per_1m_output: 0.40
+
+reporting:
+  html: true
+  json: true
+  open_browser: false
+
+compliance:
+  # Printed on every report. See docs/compliance.md - this system is a research
+  # tool, not registered investment advice under SEBI (IA) Regulations 2013.
+  disclaimer: >
+    MiroFish is an experimental research system. Its output is generated by
+    statistical models and language models, is not investment advice, and is
+    not a recommendation to buy or sell any security. Not SEBI-registered.
+  require_disclaimer: true

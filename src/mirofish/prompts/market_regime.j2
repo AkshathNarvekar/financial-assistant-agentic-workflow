@@ -1,0 +1,45 @@
+Classify the current Indian equity market regime as of {{ as_of }}.
+
+Available regimes: {{ regimes | join(", ") }}
+
+MARKET STATE
+{{ digest }}
+
+Feature coverage this run: {{ coverage }}
+{% if rule_prior %}
+
+DETERMINISTIC PRIOR
+A rule-based classifier scored this state as: {{ rule_prior }}
+
+Rule-based probabilities:
+{% for regime, p in rule_probabilities.items() %}
+  {{ regime }}: {{ p }}
+{% endfor %}
+
+Signals the rule classifier fired on:
+{% for s in rule_signals %}
+  - {{ s }}
+{% endfor %}
+
+Treat this prior seriously. It is transparent and reproducible. Override it only
+if you can point to something in the market state that the rules demonstrably
+mishandle, and say explicitly what that is in your reasoning. Agreeing with the
+prior is a perfectly good answer.
+{% endif %}
+
+GUIDANCE
+  - HIGH_VOLATILITY is a regime in its own right and outranks directional labels
+    when volatility is extreme. A market can be both falling and high-volatility;
+    if volatility is the dominant feature, say HIGH_VOLATILITY.
+  - RECOVERY means short-horizon strength against a still-damaged medium-term
+    trend. DISTRIBUTION is its mirror: short-horizon weakness under a still-intact
+    uptrend, usually with deteriorating breadth.
+  - SIDEWAYS requires the absence of trend, not merely a small recent move.
+  - Set confidence honestly. If the signals conflict, confidence should be below
+    0.5. Do not report 0.9 confidence on a mixed picture.
+  - invalidation_trigger must be specific and observable - a level, a threshold,
+    or a named indicator crossing - not "if conditions change".
+{% if coverage != "100%" %}
+  - Feature coverage is {{ coverage }}. Reduce your confidence accordingly and
+    name the missing inputs in contradicting_signals if they matter.
+{% endif %}

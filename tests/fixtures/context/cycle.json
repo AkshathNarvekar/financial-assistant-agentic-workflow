@@ -1,0 +1,37 @@
+{
+ "schema_version": "1.0",
+ "slice": "cycle",
+ "status": "SAMPLE",
+ "source": {
+  "kind": "fixture",
+  "name": "sample_cycle",
+  "version": "0.1"
+ },
+ "quality": "SYNTHETIC",
+ "as_of": "2026-10-09",
+ "fetched_at": "2026-10-09T10:00:00Z",
+ "summary": "Sample cycle reading: the index is in an Expansion phase.",
+ "tags": [
+  "expansion"
+ ],
+ "scores": {
+  "share_change_building": 0.12
+ },
+ "payload": {
+  "index_phase": "Expansion",
+  "phase_counts": {
+   "Expansion": 26,
+   "Accumulation": 10,
+   "Distribution": 9,
+   "Contraction": 5
+  }
+ },
+ "warnings": [
+  "Sample values for layout testing; not real readings."
+ ],
+ "limitations": [
+  "Fixture data. Descriptive context only."
+ ],
+ "max_age_days": 7,
+ "_fixture": true
+}

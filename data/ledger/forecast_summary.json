@@ -1,0 +1,93 @@
+{
+  "min_cell": 30,
+  "entries": 186,
+  "stamps": [
+    "2026-11-17",
+    "2026-11-19",
+    "2026-12-04"
+  ],
+  "first_stamp": "2026-11-17",
+  "head": "f963096ecb242dc8d9260fae835a3fdc9c6d4366024798182b04e967f6b375fc",
+  "cells": {
+    "index|1": {
+      "n": 2,
+      "ready": false
+    },
+    "index|5": {
+      "n": 2,
+      "ready": false
+    },
+    "sector|1": {
+      "n": 22,
+      "ready": false
+    },
+    "sector|5": {
+      "n": 22,
+      "ready": false
+    },
+    "stock|1": {
+      "n": 100,
+      "ready": true,
+      "coverage_50": 0.5,
+      "coverage_50_ci": [
+        0.404,
+        0.596
+      ],
+      "coverage_90": 0.9,
+      "coverage_90_ci": [
+        0.826,
+        0.945
+      ],
+      "pinball": 0.004182,
+      "skill_vs_normal63": -0.0061
+    },
+    "stock|5": {
+      "n": 100,
+      "ready": true,
+      "coverage_50": 0.59,
+      "coverage_50_ci": [
+        0.492,
+        0.681
+      ],
+      "coverage_90": 0.94,
+      "coverage_90_ci": [
+        0.875,
+        0.972
+      ],
+      "pinball": 0.008868,
+      "skill_vs_normal63": -0.0094
+    }
+  },
+  "verified": true,
+  "timeline": {
+    "index|1": [
+      {
+        "target_date": "2026-11-18",
+        "n": 1,
+        "inside_50": 0.0,
+        "inside_90": 1.0
+      },
+      {
+        "target_date": "2026-11-20",
+        "n": 2,
+        "inside_50": 0.0,
+        "inside_90": 1.0
+      }
+    ],
+    "index|5": [
+      {
+        "target_date": "2026-11-25",
+        "n": 1,
+        "inside_50": 0.0,
+        "inside_90": 1.0
+      },
+      {
+        "target_date": "2026-11-27",
+        "n": 2,
+        "inside_50": 0.5,
+        "inside_90": 1.0
+      }
+    ]
+  },
+  "resolved": 248
+}

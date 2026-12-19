@@ -1,0 +1,175 @@
+{
+ "_fixture": true,
+ "schema_version": "1.0",
+ "scope": {
+  "kind": "NIFTY50",
+  "sector": null,
+  "symbol": null
+ },
+ "as_of": "2026-10-09",
+ "macro": {
+  "schema_version": "1.0",
+  "slice": "macro",
+  "status": "SAMPLE",
+  "source": {
+   "kind": "fixture",
+   "name": "sample_macro",
+   "version": "0.1"
+  },
+  "quality": "SYNTHETIC",
+  "as_of": "2026-10-09",
+  "fetched_at": "2026-10-09T10:00:00Z",
+  "summary": "Sample macro reading: inflation near the middle of its recent range, rates on hold.",
+  "tags": [
+   "rates",
+   "inflation"
+  ],
+  "scores": {
+   "policy_rate_pct": 6.5,
+   "cpi_yoy_pct": 4.4
+  },
+  "payload": {
+   "note": "invented"
+  },
+  "warnings": [
+   "Sample values for layout testing; not real readings."
+  ],
+  "limitations": [
+   "Fixture data. Descriptive context only."
+  ],
+  "max_age_days": 7
+ },
+ "breadth": {
+  "schema_version": "1.0",
+  "slice": "breadth",
+  "status": "SAMPLE",
+  "source": {
+   "kind": "fixture",
+   "name": "sample_breadth",
+   "version": "0.1"
+  },
+  "quality": "SYNTHETIC",
+  "as_of": "2026-10-09",
+  "fetched_at": "2026-10-09T10:00:00Z",
+  "summary": "Sample breadth reading: about half of Nifty 50 stocks above their 200-day average.",
+  "tags": [
+   "breadth"
+  ],
+  "scores": {
+   "share_above_200dma": 0.52,
+   "advance_decline_ratio": 1.05
+  },
+  "payload": {
+   "note": "invented"
+  },
+  "warnings": [
+   "Sample values for layout testing; not real readings."
+  ],
+  "limitations": [
+   "Fixture data. Descriptive context only."
+  ],
+  "max_age_days": 7
+ },
+ "cycle": {
+  "schema_version": "1.0",
+  "slice": "cycle",
+  "status": "SAMPLE",
+  "source": {
+   "kind": "fixture",
+   "name": "sample_cycle",
+   "version": "0.1"
+  },
+  "quality": "SYNTHETIC",
+  "as_of": "2026-10-09",
+  "fetched_at": "2026-10-09T10:00:00Z",
+  "summary": "Sample cycle reading: the index is in an Expansion phase.",
+  "tags": [
+   "expansion"
+  ],
+  "scores": {
+   "share_change_building": 0.12
+  },
+  "payload": {
+   "index_phase": "Expansion",
+   "phase_counts": {
+    "Expansion": 26,
+    "Accumulation": 10,
+    "Distribution": 9,
+    "Contraction": 5
+   }
+  },
+  "warnings": [
+   "Sample values for layout testing; not real readings."
+  ],
+  "limitations": [
+   "Fixture data. Descriptive context only."
+  ],
+  "max_age_days": 7
+ },
+ "price_band": {
+  "schema_version": "1.0",
+  "slice": "price_band",
+  "status": "SAMPLE",
+  "source": {
+   "kind": "fixture",
+   "name": "sample_price_band",
+   "version": "0.1"
+  },
+  "quality": "SYNTHETIC",
+  "as_of": "2026-10-09",
+  "fetched_at": "2026-10-09T10:00:00Z",
+  "summary": "Sample price band: a fictional one-month range of about minus 3 to plus 3 percent.",
+  "tags": [
+   "price_band"
+  ],
+  "scores": {
+   "low_pct": -3.1,
+   "high_pct": 3.0
+  },
+  "payload": {
+   "horizon_days": 21,
+   "note": "fictional values"
+  },
+  "warnings": [
+   "Sample values for layout testing; not real readings."
+  ],
+  "limitations": [
+   "Fixture data. Descriptive context only."
+  ],
+  "max_age_days": 7
+ },
+ "forensics": {
+  "schema_version": "1.0",
+  "slice": "forensics",
+  "status": "SAMPLE",
+  "source": {
+   "kind": "fixture",
+   "name": "sample_forensics",
+   "version": "0.1"
+  },
+  "quality": "SYNTHETIC",
+  "as_of": "2026-10-09",
+  "fetched_at": "2026-10-09T10:00:00Z",
+  "summary": "Sample forensics reading: no accounting flags raised for the sample basket.",
+  "tags": [
+   "forensics"
+  ],
+  "scores": {
+   "flagged_share": 0.04
+  },
+  "payload": {
+   "flagged_symbols": [
+    "FICTIONALCO"
+   ],
+   "note": "fictional values"
+  },
+  "warnings": [
+   "Sample values for layout testing; not real readings."
+  ],
+  "limitations": [
+   "Fixture data. Descriptive context only."
+  ],
+  "max_age_days": 7
+ },
+ "built_at": "2026-10-09T10:05:00Z"
+}

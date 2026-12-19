@@ -1,0 +1,46 @@
+{
+  "generated_on": "2026-10-21",
+  "benchmark": "^NSEI",
+  "period": {
+    "start": "2018-01-18",
+    "end": "2026-09-03"
+  },
+  "horizon_days": 21,
+  "n_calls": 187,
+  "n_effective": 37.4,
+  "rows": [
+    {
+      "name": "MiroFish rule path",
+      "accuracy": 0.5561,
+      "brier": 0.2948
+    },
+    {
+      "name": "12-month momentum",
+      "accuracy": 0.5401,
+      "brier": 0.2378
+    },
+    {
+      "name": "Always up",
+      "accuracy": 0.6791,
+      "brier": 0.2253
+    }
+  ],
+  "vs_momentum": {
+    "diff_pp": 1.6,
+    "ci_low": -4.21,
+    "ci_high": 8.42
+  },
+  "vs_always_up": {
+    "diff_pp": -12.3,
+    "ci_low": -21.05,
+    "ci_high": -4.74
+  },
+  "verdict": "MiroFish is nominally ahead of 12-month momentum but the gap is within noise, so it has not shown it beats it (accuracy difference +1.6pp, 95% CI -4.2 to +8.4; the Brier difference is within noise). MiroFish does not beat the always-up base rate; it is worse (accuracy difference -12.3pp, 95% CI -21.1 to -4.7; its Brier score is clearly higher). With this few independent samples, treat all of it as weak evidence.",
+  "notes": [
+    "Overlapping horizons: forecasts are made every few sessions over a multi-week horizon, so outcomes are correlated. The effective number of independent samples is far smaller than the number of calls, and the block bootstrap only approximately corrects for this.",
+    "Index only: this scores the benchmark index, not individual stocks or sectors.",
+    "Deterministic rule path only: the LLM agents were not invoked, so the LLM's marginal value is unmeasured.",
+    "No transaction costs, slippage or taxes are modelled.",
+    "Confidence is uncalibrated: Brier scores use the raw stated confidence, and no calibrator was fitted for this scorecard."
+  ]
+}

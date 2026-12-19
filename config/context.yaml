@@ -1,0 +1,31 @@
+# Context chain for MiroFish: other agents feed DESCRIPTIVE context (macro, breadth,
+# cycle, price band, forensics) through envelopes. Each slice resolves through an
+# ordered chain: http (the other agent's service) -> builtin (our local code) ->
+# fixture (SAMPLE data, labelled as such). Context never becomes a signal.
+# See docs/context_api.md. All keys are optional; defaults are in context/config.py.
+
+schema_version: "1.0"
+
+fixtures_dir: null            # default: tests/fixtures/context
+
+http:                         # off by default; turn on once a teammate's service is up
+  enabled: false
+  base_url: "http://127.0.0.1:8765"
+  timeout_s: 3.0
+
+builtin:                      # null = the usual locations
+  cycle_data_dir: null        # else env MARKET_CYCLE_DATA_DIR, else ../data/universe_cycle
+  panel_cache_dir: null       # else env MIROFISH_PANEL_CACHE, else ../data/panel_cache/prices
+  archive_dir: null           # else providers.local_history.path from settings
+  coverage_file: null         # Nifty 50 membership; default config/coverage.yaml
+  breadth_min_stocks: 5
+
+# max_age_days: oldest acceptable as_of, in calendar days before the run date.
+# stale_policy: drop (default) rejects a too-old real envelope; warn keeps it with a warning.
+# A slice may also override http: { enabled, base_url, timeout_s }.
+slices:
+  macro:      { chain: [http, builtin, fixture], max_age_days: 45 }
+  breadth:    { chain: [http, builtin, fixture], max_age_days: 3 }
+  cycle:      { chain: [http, builtin, fixture], max_age_days: 5 }
+  price_band: { chain: [http, fixture],          max_age_days: 3 }
+  forensics:  { chain: [http, fixture],          max_age_days: 30 }

@@ -1,0 +1,125 @@
+# Coverage options for MiroFish: which stocks a run can be scoped to.
+# Reference data only; nothing here is read at import time by the engine.
+# See docs/coverage_notes.md for sources, limits and the March/September update steps.
+
+nifty50:
+  label: "Nifty 50 - current constituents, applied to past dates (not point-in-time)"
+  point_in_time: false
+  # Membership below is the index as it stands after the September 2026 review
+  # (effective 2026-09-30: BSE in, Wipro out). Using it for earlier event dates
+  # includes stocks that were not members then and omits ones that were.
+  as_of: "2026-11-12"
+  verified_on: "2026-11-12"
+  review_cycle: "semi-annual, effective end of March and end of September"
+  last_review_effective: "2026-09-30"
+  source_url: "https://www.moneyworks4me.com/best-index/nse-stocks/top-nifty50-companies-list"
+  sources:
+    - name: "moneyworks4me, Nifty 50 companies list"
+      url: "https://www.moneyworks4me.com/best-index/nse-stocks/top-nifty50-companies-list"
+      page_date: "2026-11-12"
+      note: "50 names, company names only; BSE Ltd present, Wipro absent."
+    - name: "stockmojo, NIFTY index weightage"
+      url: "https://stockmojo.in/index-weightage/nifty"
+      page_date: "2026-10-29"
+      note: "50 NSE symbols; BSE present, Wipro absent."
+    - name: "NSE Indices press release, 2026-08-10 (announcement of the September 2026 changes)"
+      url: "https://niftyindices.com/Press_Release/ind_prs10082026.pdf"
+      page_date: "2026-08-10"
+      note: "Located through search; the PDF itself could not be fetched. The BSE-in / Wipro-out change is corroborated by several news write-ups."
+  verification: >-
+    The two constituent lists (moneyworks4me, stockmojo) were compared name by name and
+    contain the same 50 companies. The NSE Indices primary file (ind_nifty50list.csv) and
+    the factsheet PDF timed out and were not read, so this is a two-secondary-source
+    agreement, not a check against NSE's own file. Re-check against niftyindices.com
+    when it is reachable.
+  constituents:
+    - { symbol: "HDFCBANK.NS",   name: "HDFC Bank Ltd" }
+    - { symbol: "ICICIBANK.NS",  name: "ICICI Bank Ltd" }
+    - { symbol: "RELIANCE.NS",   name: "Reliance Industries Ltd" }
+    - { symbol: "BHARTIARTL.NS", name: "Bharti Airtel Ltd" }
+    - { symbol: "LT.NS",         name: "Larsen & Toubro Ltd" }
+    - { symbol: "SBIN.NS",       name: "State Bank of India" }
+    - { symbol: "INFY.NS",       name: "Infosys Ltd" }
+    - { symbol: "AXISBANK.NS",   name: "Axis Bank Ltd" }
+    - { symbol: "KOTAKBANK.NS",  name: "Kotak Mahindra Bank Ltd" }
+    - { symbol: "BAJFINANCE.NS", name: "Bajaj Finance Ltd" }
+    - { symbol: "M&M.NS",        name: "Mahindra & Mahindra Ltd" }
+    - { symbol: "ITC.NS",        name: "ITC Ltd" }
+    - { symbol: "ETERNAL.NS",    name: "Eternal Ltd", price_aliases: ["ZOMATO.NS"], alias_note: "Zomato renamed to Eternal in 2025; the old archive files use ZOMATO." }
+    - { symbol: "TCS.NS",        name: "Tata Consultancy Services Ltd" }
+    - { symbol: "SUNPHARMA.NS",  name: "Sun Pharmaceutical Industries Ltd" }
+    - { symbol: "TITAN.NS",      name: "Titan Company Ltd" }
+    - { symbol: "HINDUNILVR.NS", name: "Hindustan Unilever Ltd" }
+    - { symbol: "TATASTEEL.NS",  name: "Tata Steel Ltd" }
+    - { symbol: "MARUTI.NS",     name: "Maruti Suzuki India Ltd" }
+    - { symbol: "NTPC.NS",       name: "NTPC Ltd" }
+    - { symbol: "ADANIPORTS.NS", name: "Adani Ports and Special Economic Zone Ltd" }
+    - { symbol: "BEL.NS",        name: "Bharat Electronics Ltd" }
+    - { symbol: "HINDALCO.NS",   name: "Hindalco Industries Ltd" }
+    - { symbol: "SHRIRAMFIN.NS", name: "Shriram Finance Ltd" }
+    - { symbol: "BSE.NS",        name: "BSE Ltd" }
+    - { symbol: "HCLTECH.NS",    name: "HCL Technologies Ltd" }
+    - { symbol: "ULTRACEMCO.NS", name: "UltraTech Cement Ltd" }
+    - { symbol: "JSWSTEEL.NS",   name: "JSW Steel Ltd" }
+    - { symbol: "POWERGRID.NS",  name: "Power Grid Corporation of India Ltd" }
+    - { symbol: "BAJAJ-AUTO.NS", name: "Bajaj Auto Ltd" }
+    - { symbol: "GRASIM.NS",     name: "Grasim Industries Ltd" }
+    - { symbol: "INDIGO.NS",     name: "InterGlobe Aviation Ltd" }
+    - { symbol: "ASIANPAINT.NS", name: "Asian Paints Ltd" }
+    - { symbol: "COALINDIA.NS",  name: "Coal India Ltd" }
+    - { symbol: "BAJAJFINSV.NS", name: "Bajaj Finserv Ltd" }
+    - { symbol: "ADANIENT.NS",   name: "Adani Enterprises Ltd" }
+    - { symbol: "EICHERMOT.NS",  name: "Eicher Motors Ltd" }
+    - { symbol: "NESTLEIND.NS",  name: "Nestle India Ltd" }
+    - { symbol: "TECHM.NS",      name: "Tech Mahindra Ltd" }
+    - { symbol: "ONGC.NS",       name: "Oil & Natural Gas Corporation Ltd" }
+    - { symbol: "APOLLOHOSP.NS", name: "Apollo Hospitals Enterprise Ltd" }
+    - { symbol: "TRENT.NS",      name: "Trent Ltd" }
+    - { symbol: "SBILIFE.NS",    name: "SBI Life Insurance Company Ltd" }
+    - { symbol: "CIPLA.NS",      name: "Cipla Ltd" }
+    - { symbol: "DRREDDY.NS",    name: "Dr. Reddy's Laboratories Ltd" }
+    - { symbol: "MAXHEALTH.NS",  name: "Max Healthcare Institute Ltd" }
+    - { symbol: "JIOFIN.NS",     name: "Jio Financial Services Ltd" }
+    - { symbol: "TATACONSUM.NS", name: "Tata Consumer Products Ltd" }
+    - { symbol: "TMPV.NS",       name: "Tata Motors Passenger Vehicles Ltd", price_aliases: ["TATAMOTORS.NS"], alias_note: "Tata Motors was demerged; the passenger-vehicle company trades as TMPV. Pre-demerger history sits under TATAMOTORS in the archive." }
+    - { symbol: "HDFCLIFE.NS",   name: "HDFC Life Insurance Company Ltd" }
+
+# The 11 sector names exactly as they appear in the Market Cycle snapshot
+# (data/universe_cycle/latest.csv, column `sector`). Counts are all classified
+# stocks in that snapshot, dated 2026-10-19; they total 2,225.
+sectors:
+  snapshot: "data/universe_cycle/latest.csv"
+  snapshot_date: "2026-10-19"
+  total_classified: 2225
+  items:
+    - { name: "Basic Materials",        count: 400 }
+    - { name: "Communication Services", count: 71 }
+    - { name: "Consumer Cyclical",      count: 329 }
+    - { name: "Consumer Defensive",     count: 147 }
+    - { name: "Energy",                 count: 49 }
+    - { name: "Financial Services",     count: 238 }
+    - { name: "Healthcare",             count: 153 }
+    - { name: "Industrials",            count: 549 }
+    - { name: "Real Estate",            count: 79 }
+    - { name: "Technology",             count: 171 }
+    - { name: "Utilities",              count: 39 }
+
+# The universe offered to a run is whatever has price history, not everything classified.
+universe:
+  label: "Priced universe (stocks with local price history)"
+  classified_in_latest_csv: 2225
+  price_sources:
+    archive:
+      path_env: "LOCAL_HISTORY_PATH"
+      approx_stocks: 502
+      ends: "2024-02"
+    panel_cache:
+      path: "data/panel_cache/prices"
+      approx_stocks: 355
+      ends: "2026-10"
+    union_approx: "740 to 765"
+  notes:
+    - "Of 2,225 classified stocks, only about 740 to 765 (the union of the two price sources) have any price history. The rest have a sector and a Market Cycle phase but no returns, so they cannot enter an event study."
+    - "The archive covers about 502 stocks to 2024-02; the panel cache covers about 355 to 2026-10. They overlap, which is why the union is well below the sum."
+    - "Only stocks that still trade are present (survivorship): delisted and merged names are missing, which flatters past returns."
+    - "Counts are approximate and drift as the panel cache is rebuilt; scripts/verify_coverage.py prints the live numbers."

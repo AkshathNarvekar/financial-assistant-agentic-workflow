@@ -1,0 +1,1217 @@
+{
+  "all": {
+    "1": {
+      "methods": {
+        "fan": {
+          "n": 389,
+          "pinball19": 0.2673,
+          "crps_approx": 0.5347,
+          "coverage_50": 0.509,
+          "coverage_90": 0.892
+        },
+        "ewma_normal": {
+          "n": 389,
+          "pinball19": 0.2773,
+          "crps_approx": 0.5546,
+          "coverage_50": 0.519,
+          "coverage_90": 0.882
+        },
+        "garch": {
+          "n": 389,
+          "pinball19": 0.2761,
+          "crps_approx": 0.5521,
+          "coverage_50": 0.488,
+          "coverage_90": 0.889
+        },
+        "har": {
+          "n": 389,
+          "pinball19": 0.2788,
+          "crps_approx": 0.5576,
+          "coverage_50": 0.555,
+          "coverage_90": 0.915
+        },
+        "india_vix": {
+          "n": 389,
+          "pinball19": 0.2764,
+          "crps_approx": 0.5528,
+          "coverage_50": 0.604,
+          "coverage_90": 0.938
+        },
+        "normal63": {
+          "n": 389,
+          "pinball19": 0.2815,
+          "crps_approx": 0.563,
+          "coverage_50": 0.514,
+          "coverage_90": 0.889
+        },
+        "drift_rw": {
+          "n": 389,
+          "pinball19": 0.2816,
+          "crps_approx": 0.5632,
+          "coverage_50": 0.501,
+          "coverage_90": 0.895
+        },
+        "history1000": {
+          "n": 389,
+          "pinball19": 0.2819,
+          "crps_approx": 0.5638,
+          "coverage_50": 0.499,
+          "coverage_90": 0.879
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0359,
+          "dm_stat": 1.724,
+          "dm_p_fan_better": 0.0424
+        },
+        "garch": {
+          "skill": 0.0316,
+          "dm_stat": 1.486,
+          "dm_p_fan_better": 0.0686
+        },
+        "har": {
+          "skill": 0.0411,
+          "dm_stat": 1.895,
+          "dm_p_fan_better": 0.0291
+        },
+        "india_vix": {
+          "skill": 0.0327,
+          "dm_stat": 1.584,
+          "dm_p_fan_better": 0.0566
+        },
+        "normal63": {
+          "skill": 0.0504,
+          "dm_stat": 2.504,
+          "dm_p_fan_better": 0.0061
+        },
+        "drift_rw": {
+          "skill": 0.0506,
+          "dm_stat": 2.548,
+          "dm_p_fan_better": 0.0054
+        },
+        "history1000": {
+          "skill": 0.0517,
+          "dm_stat": 2.247,
+          "dm_p_fan_better": 0.0123
+        }
+      }
+    },
+    "5": {
+      "methods": {
+        "fan": {
+          "n": 388,
+          "pinball19": 0.6369,
+          "crps_approx": 1.2737,
+          "coverage_50": 0.513,
+          "coverage_90": 0.881
+        },
+        "ewma_normal": {
+          "n": 388,
+          "pinball19": 0.6474,
+          "crps_approx": 1.2948,
+          "coverage_50": 0.505,
+          "coverage_90": 0.884
+        },
+        "garch": {
+          "n": 388,
+          "pinball19": 0.6426,
+          "crps_approx": 1.2852,
+          "coverage_50": 0.5,
+          "coverage_90": 0.892
+        },
+        "har": {
+          "n": 388,
+          "pinball19": 0.6514,
+          "crps_approx": 1.3028,
+          "coverage_50": 0.575,
+          "coverage_90": 0.912
+        },
+        "india_vix": {
+          "n": 388,
+          "pinball19": 0.6424,
+          "crps_approx": 1.2848,
+          "coverage_50": 0.582,
+          "coverage_90": 0.943
+        },
+        "normal63": {
+          "n": 388,
+          "pinball19": 0.6559,
+          "crps_approx": 1.3119,
+          "coverage_50": 0.528,
+          "coverage_90": 0.884
+        },
+        "drift_rw": {
+          "n": 388,
+          "pinball19": 0.6547,
+          "crps_approx": 1.3094,
+          "coverage_50": 0.526,
+          "coverage_90": 0.871
+        },
+        "history1000": {
+          "n": 388,
+          "pinball19": 0.6556,
+          "crps_approx": 1.3112,
+          "coverage_50": 0.508,
+          "coverage_90": 0.887
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0163,
+          "dm_stat": 1.745,
+          "dm_p_fan_better": 0.0405
+        },
+        "garch": {
+          "skill": 0.0089,
+          "dm_stat": 0.894,
+          "dm_p_fan_better": 0.1857
+        },
+        "har": {
+          "skill": 0.0223,
+          "dm_stat": 2.006,
+          "dm_p_fan_better": 0.0224
+        },
+        "india_vix": {
+          "skill": 0.0087,
+          "dm_stat": 0.809,
+          "dm_p_fan_better": 0.2093
+        },
+        "normal63": {
+          "skill": 0.0291,
+          "dm_stat": 2.647,
+          "dm_p_fan_better": 0.0041
+        },
+        "drift_rw": {
+          "skill": 0.0273,
+          "dm_stat": 2.62,
+          "dm_p_fan_better": 0.0044
+        },
+        "history1000": {
+          "skill": 0.0286,
+          "dm_stat": 1.975,
+          "dm_p_fan_better": 0.0241
+        }
+      }
+    },
+    "21": {
+      "methods": {
+        "fan": {
+          "n": 385,
+          "pinball19": 1.332,
+          "crps_approx": 2.6639,
+          "coverage_50": 0.54,
+          "coverage_90": 0.909
+        },
+        "ewma_normal": {
+          "n": 385,
+          "pinball19": 1.369,
+          "crps_approx": 2.738,
+          "coverage_50": 0.499,
+          "coverage_90": 0.873
+        },
+        "garch": {
+          "n": 385,
+          "pinball19": 1.3631,
+          "crps_approx": 2.7263,
+          "coverage_50": 0.525,
+          "coverage_90": 0.909
+        },
+        "har": {
+          "n": 385,
+          "pinball19": 1.3757,
+          "crps_approx": 2.7513,
+          "coverage_50": 0.553,
+          "coverage_90": 0.932
+        },
+        "india_vix": {
+          "n": 385,
+          "pinball19": 1.3597,
+          "crps_approx": 2.7194,
+          "coverage_50": 0.551,
+          "coverage_90": 0.932
+        },
+        "normal63": {
+          "n": 385,
+          "pinball19": 1.3825,
+          "crps_approx": 2.7649,
+          "coverage_50": 0.509,
+          "coverage_90": 0.873
+        },
+        "drift_rw": {
+          "n": 385,
+          "pinball19": 1.366,
+          "crps_approx": 2.7319,
+          "coverage_50": 0.509,
+          "coverage_90": 0.87
+        },
+        "history1000": {
+          "n": 385,
+          "pinball19": 1.3608,
+          "crps_approx": 2.7216,
+          "coverage_50": 0.494,
+          "coverage_90": 0.873
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0271,
+          "dm_stat": 1.942,
+          "dm_p_fan_better": 0.0261
+        },
+        "garch": {
+          "skill": 0.0229,
+          "dm_stat": 1.809,
+          "dm_p_fan_better": 0.0352
+        },
+        "har": {
+          "skill": 0.0318,
+          "dm_stat": 2.441,
+          "dm_p_fan_better": 0.0073
+        },
+        "india_vix": {
+          "skill": 0.0204,
+          "dm_stat": 1.678,
+          "dm_p_fan_better": 0.0467
+        },
+        "normal63": {
+          "skill": 0.0365,
+          "dm_stat": 2.511,
+          "dm_p_fan_better": 0.006
+        },
+        "drift_rw": {
+          "skill": 0.0249,
+          "dm_stat": 2.188,
+          "dm_p_fan_better": 0.0143
+        },
+        "history1000": {
+          "skill": 0.0212,
+          "dm_stat": 1.03,
+          "dm_p_fan_better": 0.1516
+        }
+      }
+    },
+    "63": {
+      "methods": {
+        "fan": {
+          "n": 376,
+          "pinball19": 2.5686,
+          "crps_approx": 5.1372,
+          "coverage_50": 0.489,
+          "coverage_90": 0.91
+        },
+        "ewma_normal": {
+          "n": 376,
+          "pinball19": 2.709,
+          "crps_approx": 5.4181,
+          "coverage_50": 0.407,
+          "coverage_90": 0.814
+        },
+        "garch": {
+          "n": 376,
+          "pinball19": 2.6873,
+          "crps_approx": 5.3746,
+          "coverage_50": 0.46,
+          "coverage_90": 0.907
+        },
+        "har": {
+          "n": 376,
+          "pinball19": 2.6974,
+          "crps_approx": 5.3949,
+          "coverage_50": 0.508,
+          "coverage_90": 0.926
+        },
+        "india_vix": {
+          "n": 376,
+          "pinball19": 2.6754,
+          "crps_approx": 5.3507,
+          "coverage_50": 0.463,
+          "coverage_90": 0.907
+        },
+        "normal63": {
+          "n": 376,
+          "pinball19": 2.7093,
+          "crps_approx": 5.4185,
+          "coverage_50": 0.404,
+          "coverage_90": 0.83
+        },
+        "drift_rw": {
+          "n": 376,
+          "pinball19": 2.6293,
+          "crps_approx": 5.2587,
+          "coverage_50": 0.481,
+          "coverage_90": 0.835
+        },
+        "history1000": {
+          "n": 376,
+          "pinball19": 2.6853,
+          "crps_approx": 5.3706,
+          "coverage_50": 0.457,
+          "coverage_90": 0.84
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0518,
+          "dm_stat": 1.441,
+          "dm_p_fan_better": 0.0748
+        },
+        "garch": {
+          "skill": 0.0442,
+          "dm_stat": 1.398,
+          "dm_p_fan_better": 0.0811
+        },
+        "har": {
+          "skill": 0.0478,
+          "dm_stat": 1.6,
+          "dm_p_fan_better": 0.0548
+        },
+        "india_vix": {
+          "skill": 0.0399,
+          "dm_stat": 1.241,
+          "dm_p_fan_better": 0.1073
+        },
+        "normal63": {
+          "skill": 0.0519,
+          "dm_stat": 1.463,
+          "dm_p_fan_better": 0.0717
+        },
+        "drift_rw": {
+          "skill": 0.0231,
+          "dm_stat": 0.824,
+          "dm_p_fan_better": 0.2049
+        },
+        "history1000": {
+          "skill": 0.0435,
+          "dm_stat": 1.198,
+          "dm_p_fan_better": 0.1155
+        }
+      }
+    }
+  },
+  "before_2023": {
+    "1": {
+      "methods": {
+        "fan": {
+          "n": 198,
+          "pinball19": 0.3096,
+          "crps_approx": 0.6191,
+          "coverage_50": 0.545,
+          "coverage_90": 0.914
+        },
+        "ewma_normal": {
+          "n": 198,
+          "pinball19": 0.3286,
+          "crps_approx": 0.6573,
+          "coverage_50": 0.53,
+          "coverage_90": 0.884
+        },
+        "garch": {
+          "n": 198,
+          "pinball19": 0.3263,
+          "crps_approx": 0.6526,
+          "coverage_50": 0.475,
+          "coverage_90": 0.884
+        },
+        "har": {
+          "n": 198,
+          "pinball19": 0.3293,
+          "crps_approx": 0.6586,
+          "coverage_50": 0.515,
+          "coverage_90": 0.899
+        },
+        "india_vix": {
+          "n": 198,
+          "pinball19": 0.3276,
+          "crps_approx": 0.6552,
+          "coverage_50": 0.601,
+          "coverage_90": 0.944
+        },
+        "normal63": {
+          "n": 198,
+          "pinball19": 0.3356,
+          "crps_approx": 0.6713,
+          "coverage_50": 0.525,
+          "coverage_90": 0.894
+        },
+        "drift_rw": {
+          "n": 198,
+          "pinball19": 0.3348,
+          "crps_approx": 0.6695,
+          "coverage_50": 0.52,
+          "coverage_90": 0.904
+        },
+        "history1000": {
+          "n": 198,
+          "pinball19": 0.3327,
+          "crps_approx": 0.6654,
+          "coverage_50": 0.429,
+          "coverage_90": 0.848
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.058,
+          "dm_stat": 1.911,
+          "dm_p_fan_better": 0.028
+        },
+        "garch": {
+          "skill": 0.0513,
+          "dm_stat": 1.633,
+          "dm_p_fan_better": 0.0512
+        },
+        "har": {
+          "skill": 0.0599,
+          "dm_stat": 1.859,
+          "dm_p_fan_better": 0.0315
+        },
+        "india_vix": {
+          "skill": 0.055,
+          "dm_stat": 1.835,
+          "dm_p_fan_better": 0.0333
+        },
+        "normal63": {
+          "skill": 0.0777,
+          "dm_stat": 2.699,
+          "dm_p_fan_better": 0.0035
+        },
+        "drift_rw": {
+          "skill": 0.0753,
+          "dm_stat": 2.632,
+          "dm_p_fan_better": 0.0042
+        },
+        "history1000": {
+          "skill": 0.0695,
+          "dm_stat": 1.999,
+          "dm_p_fan_better": 0.0228
+        }
+      }
+    },
+    "5": {
+      "methods": {
+        "fan": {
+          "n": 198,
+          "pinball19": 0.7481,
+          "crps_approx": 1.4962,
+          "coverage_50": 0.505,
+          "coverage_90": 0.874
+        },
+        "ewma_normal": {
+          "n": 198,
+          "pinball19": 0.7632,
+          "crps_approx": 1.5263,
+          "coverage_50": 0.54,
+          "coverage_90": 0.879
+        },
+        "garch": {
+          "n": 198,
+          "pinball19": 0.756,
+          "crps_approx": 1.5121,
+          "coverage_50": 0.5,
+          "coverage_90": 0.874
+        },
+        "har": {
+          "n": 198,
+          "pinball19": 0.7711,
+          "crps_approx": 1.5423,
+          "coverage_50": 0.566,
+          "coverage_90": 0.879
+        },
+        "india_vix": {
+          "n": 198,
+          "pinball19": 0.7563,
+          "crps_approx": 1.5127,
+          "coverage_50": 0.611,
+          "coverage_90": 0.944
+        },
+        "normal63": {
+          "n": 198,
+          "pinball19": 0.777,
+          "crps_approx": 1.5541,
+          "coverage_50": 0.566,
+          "coverage_90": 0.879
+        },
+        "drift_rw": {
+          "n": 198,
+          "pinball19": 0.774,
+          "crps_approx": 1.548,
+          "coverage_50": 0.551,
+          "coverage_90": 0.869
+        },
+        "history1000": {
+          "n": 198,
+          "pinball19": 0.7729,
+          "crps_approx": 1.5458,
+          "coverage_50": 0.429,
+          "coverage_90": 0.843
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0197,
+          "dm_stat": 1.504,
+          "dm_p_fan_better": 0.0662
+        },
+        "garch": {
+          "skill": 0.0105,
+          "dm_stat": 0.743,
+          "dm_p_fan_better": 0.2288
+        },
+        "har": {
+          "skill": 0.0298,
+          "dm_stat": 1.894,
+          "dm_p_fan_better": 0.0291
+        },
+        "india_vix": {
+          "skill": 0.0109,
+          "dm_stat": 0.705,
+          "dm_p_fan_better": 0.2405
+        },
+        "normal63": {
+          "skill": 0.0372,
+          "dm_stat": 2.311,
+          "dm_p_fan_better": 0.0104
+        },
+        "drift_rw": {
+          "skill": 0.0334,
+          "dm_stat": 2.117,
+          "dm_p_fan_better": 0.0171
+        },
+        "history1000": {
+          "skill": 0.0321,
+          "dm_stat": 1.448,
+          "dm_p_fan_better": 0.0738
+        }
+      }
+    },
+    "21": {
+      "methods": {
+        "fan": {
+          "n": 198,
+          "pinball19": 1.6045,
+          "crps_approx": 3.209,
+          "coverage_50": 0.475,
+          "coverage_90": 0.919
+        },
+        "ewma_normal": {
+          "n": 198,
+          "pinball19": 1.6503,
+          "crps_approx": 3.3007,
+          "coverage_50": 0.449,
+          "coverage_90": 0.879
+        },
+        "garch": {
+          "n": 198,
+          "pinball19": 1.6365,
+          "crps_approx": 3.2731,
+          "coverage_50": 0.424,
+          "coverage_90": 0.899
+        },
+        "har": {
+          "n": 198,
+          "pinball19": 1.6464,
+          "crps_approx": 3.2928,
+          "coverage_50": 0.46,
+          "coverage_90": 0.909
+        },
+        "india_vix": {
+          "n": 198,
+          "pinball19": 1.6321,
+          "crps_approx": 3.2641,
+          "coverage_50": 0.51,
+          "coverage_90": 0.944
+        },
+        "normal63": {
+          "n": 198,
+          "pinball19": 1.6639,
+          "crps_approx": 3.3277,
+          "coverage_50": 0.475,
+          "coverage_90": 0.869
+        },
+        "drift_rw": {
+          "n": 198,
+          "pinball19": 1.6326,
+          "crps_approx": 3.2652,
+          "coverage_50": 0.49,
+          "coverage_90": 0.879
+        },
+        "history1000": {
+          "n": 198,
+          "pinball19": 1.6212,
+          "crps_approx": 3.2424,
+          "coverage_50": 0.369,
+          "coverage_90": 0.833
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0278,
+          "dm_stat": 1.87,
+          "dm_p_fan_better": 0.0308
+        },
+        "garch": {
+          "skill": 0.0196,
+          "dm_stat": 1.422,
+          "dm_p_fan_better": 0.0775
+        },
+        "har": {
+          "skill": 0.0254,
+          "dm_stat": 1.677,
+          "dm_p_fan_better": 0.0468
+        },
+        "india_vix": {
+          "skill": 0.0169,
+          "dm_stat": 1.331,
+          "dm_p_fan_better": 0.0916
+        },
+        "normal63": {
+          "skill": 0.0357,
+          "dm_stat": 2.324,
+          "dm_p_fan_better": 0.0101
+        },
+        "drift_rw": {
+          "skill": 0.0172,
+          "dm_stat": 1.169,
+          "dm_p_fan_better": 0.1213
+        },
+        "history1000": {
+          "skill": 0.0103,
+          "dm_stat": 0.345,
+          "dm_p_fan_better": 0.3651
+        }
+      }
+    },
+    "63": {
+      "methods": {
+        "fan": {
+          "n": 198,
+          "pinball19": 3.2621,
+          "crps_approx": 6.5242,
+          "coverage_50": 0.424,
+          "coverage_90": 0.864
+        },
+        "ewma_normal": {
+          "n": 198,
+          "pinball19": 3.3672,
+          "crps_approx": 6.7343,
+          "coverage_50": 0.384,
+          "coverage_90": 0.818
+        },
+        "garch": {
+          "n": 198,
+          "pinball19": 3.3721,
+          "crps_approx": 6.7442,
+          "coverage_50": 0.364,
+          "coverage_90": 0.833
+        },
+        "har": {
+          "n": 198,
+          "pinball19": 3.3836,
+          "crps_approx": 6.7672,
+          "coverage_50": 0.404,
+          "coverage_90": 0.859
+        },
+        "india_vix": {
+          "n": 198,
+          "pinball19": 3.3404,
+          "crps_approx": 6.6809,
+          "coverage_50": 0.449,
+          "coverage_90": 0.884
+        },
+        "normal63": {
+          "n": 198,
+          "pinball19": 3.3552,
+          "crps_approx": 6.7105,
+          "coverage_50": 0.389,
+          "coverage_90": 0.843
+        },
+        "drift_rw": {
+          "n": 198,
+          "pinball19": 3.3199,
+          "crps_approx": 6.6399,
+          "coverage_50": 0.475,
+          "coverage_90": 0.813
+        },
+        "history1000": {
+          "n": 198,
+          "pinball19": 3.4255,
+          "crps_approx": 6.851,
+          "coverage_50": 0.313,
+          "coverage_90": 0.768
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0312,
+          "dm_stat": 0.934,
+          "dm_p_fan_better": 0.1751
+        },
+        "garch": {
+          "skill": 0.0326,
+          "dm_stat": 1.065,
+          "dm_p_fan_better": 0.1434
+        },
+        "har": {
+          "skill": 0.0359,
+          "dm_stat": 1.245,
+          "dm_p_fan_better": 0.1065
+        },
+        "india_vix": {
+          "skill": 0.0235,
+          "dm_stat": 0.809,
+          "dm_p_fan_better": 0.2092
+        },
+        "normal63": {
+          "skill": 0.0278,
+          "dm_stat": 0.833,
+          "dm_p_fan_better": 0.2024
+        },
+        "drift_rw": {
+          "skill": 0.0174,
+          "dm_stat": 0.606,
+          "dm_p_fan_better": 0.2723
+        },
+        "history1000": {
+          "skill": 0.0477,
+          "dm_stat": 1.061,
+          "dm_p_fan_better": 0.1443
+        }
+      }
+    }
+  },
+  "2023_onward": {
+    "1": {
+      "methods": {
+        "fan": {
+          "n": 191,
+          "pinball19": 0.2235,
+          "crps_approx": 0.4471,
+          "coverage_50": 0.471,
+          "coverage_90": 0.869
+        },
+        "ewma_normal": {
+          "n": 191,
+          "pinball19": 0.2241,
+          "crps_approx": 0.4481,
+          "coverage_50": 0.508,
+          "coverage_90": 0.88
+        },
+        "garch": {
+          "n": 191,
+          "pinball19": 0.224,
+          "crps_approx": 0.448,
+          "coverage_50": 0.503,
+          "coverage_90": 0.895
+        },
+        "har": {
+          "n": 191,
+          "pinball19": 0.2265,
+          "crps_approx": 0.4529,
+          "coverage_50": 0.597,
+          "coverage_90": 0.932
+        },
+        "india_vix": {
+          "n": 191,
+          "pinball19": 0.2233,
+          "crps_approx": 0.4466,
+          "coverage_50": 0.607,
+          "coverage_90": 0.932
+        },
+        "normal63": {
+          "n": 191,
+          "pinball19": 0.2254,
+          "crps_approx": 0.4508,
+          "coverage_50": 0.503,
+          "coverage_90": 0.885
+        },
+        "drift_rw": {
+          "n": 191,
+          "pinball19": 0.2265,
+          "crps_approx": 0.4529,
+          "coverage_50": 0.482,
+          "coverage_90": 0.885
+        },
+        "history1000": {
+          "n": 191,
+          "pinball19": 0.2293,
+          "crps_approx": 0.4585,
+          "coverage_50": 0.571,
+          "coverage_90": 0.911
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0022,
+          "dm_stat": 0.091,
+          "dm_p_fan_better": 0.4636
+        },
+        "garch": {
+          "skill": 0.002,
+          "dm_stat": 0.082,
+          "dm_p_fan_better": 0.4674
+        },
+        "har": {
+          "skill": 0.0129,
+          "dm_stat": 0.53,
+          "dm_p_fan_better": 0.298
+        },
+        "india_vix": {
+          "skill": -0.0012,
+          "dm_stat": -0.046,
+          "dm_p_fan_better": 0.5185
+        },
+        "normal63": {
+          "skill": 0.0082,
+          "dm_stat": 0.333,
+          "dm_p_fan_better": 0.3697
+        },
+        "drift_rw": {
+          "skill": 0.0128,
+          "dm_stat": 0.531,
+          "dm_p_fan_better": 0.2976
+        },
+        "history1000": {
+          "skill": 0.0249,
+          "dm_stat": 1.045,
+          "dm_p_fan_better": 0.148
+        }
+      }
+    },
+    "5": {
+      "methods": {
+        "fan": {
+          "n": 190,
+          "pinball19": 0.5209,
+          "crps_approx": 1.0418,
+          "coverage_50": 0.521,
+          "coverage_90": 0.889
+        },
+        "ewma_normal": {
+          "n": 190,
+          "pinball19": 0.5268,
+          "crps_approx": 1.0536,
+          "coverage_50": 0.468,
+          "coverage_90": 0.889
+        },
+        "garch": {
+          "n": 190,
+          "pinball19": 0.5244,
+          "crps_approx": 1.0488,
+          "coverage_50": 0.5,
+          "coverage_90": 0.911
+        },
+        "har": {
+          "n": 190,
+          "pinball19": 0.5267,
+          "crps_approx": 1.0533,
+          "coverage_50": 0.584,
+          "coverage_90": 0.947
+        },
+        "india_vix": {
+          "n": 190,
+          "pinball19": 0.5237,
+          "crps_approx": 1.0474,
+          "coverage_50": 0.553,
+          "coverage_90": 0.942
+        },
+        "normal63": {
+          "n": 190,
+          "pinball19": 0.5298,
+          "crps_approx": 1.0595,
+          "coverage_50": 0.489,
+          "coverage_90": 0.889
+        },
+        "drift_rw": {
+          "n": 190,
+          "pinball19": 0.5304,
+          "crps_approx": 1.0608,
+          "coverage_50": 0.5,
+          "coverage_90": 0.874
+        },
+        "history1000": {
+          "n": 190,
+          "pinball19": 0.5334,
+          "crps_approx": 1.0668,
+          "coverage_50": 0.589,
+          "coverage_90": 0.932
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0111,
+          "dm_stat": 0.888,
+          "dm_p_fan_better": 0.1873
+        },
+        "garch": {
+          "skill": 0.0066,
+          "dm_stat": 0.498,
+          "dm_p_fan_better": 0.3092
+        },
+        "har": {
+          "skill": 0.0109,
+          "dm_stat": 0.751,
+          "dm_p_fan_better": 0.2263
+        },
+        "india_vix": {
+          "skill": 0.0053,
+          "dm_stat": 0.397,
+          "dm_p_fan_better": 0.3455
+        },
+        "normal63": {
+          "skill": 0.0167,
+          "dm_stat": 1.308,
+          "dm_p_fan_better": 0.0954
+        },
+        "drift_rw": {
+          "skill": 0.0179,
+          "dm_stat": 1.713,
+          "dm_p_fan_better": 0.0434
+        },
+        "history1000": {
+          "skill": 0.0234,
+          "dm_stat": 1.642,
+          "dm_p_fan_better": 0.0503
+        }
+      }
+    },
+    "21": {
+      "methods": {
+        "fan": {
+          "n": 187,
+          "pinball19": 1.0434,
+          "crps_approx": 2.0868,
+          "coverage_50": 0.61,
+          "coverage_90": 0.898
+        },
+        "ewma_normal": {
+          "n": 187,
+          "pinball19": 1.0711,
+          "crps_approx": 2.1423,
+          "coverage_50": 0.551,
+          "coverage_90": 0.866
+        },
+        "garch": {
+          "n": 187,
+          "pinball19": 1.0737,
+          "crps_approx": 2.1473,
+          "coverage_50": 0.631,
+          "coverage_90": 0.92
+        },
+        "har": {
+          "n": 187,
+          "pinball19": 1.089,
+          "crps_approx": 2.1781,
+          "coverage_50": 0.652,
+          "coverage_90": 0.957
+        },
+        "india_vix": {
+          "n": 187,
+          "pinball19": 1.0713,
+          "crps_approx": 2.1425,
+          "coverage_50": 0.594,
+          "coverage_90": 0.92
+        },
+        "normal63": {
+          "n": 187,
+          "pinball19": 1.0845,
+          "crps_approx": 2.169,
+          "coverage_50": 0.545,
+          "coverage_90": 0.877
+        },
+        "drift_rw": {
+          "n": 187,
+          "pinball19": 1.0836,
+          "crps_approx": 2.1673,
+          "coverage_50": 0.529,
+          "coverage_90": 0.861
+        },
+        "history1000": {
+          "n": 187,
+          "pinball19": 1.0851,
+          "crps_approx": 2.1701,
+          "coverage_50": 0.626,
+          "coverage_90": 0.914
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0259,
+          "dm_stat": 0.95,
+          "dm_p_fan_better": 0.171
+        },
+        "garch": {
+          "skill": 0.0282,
+          "dm_stat": 1.158,
+          "dm_p_fan_better": 0.1235
+        },
+        "har": {
+          "skill": 0.0419,
+          "dm_stat": 1.781,
+          "dm_p_fan_better": 0.0375
+        },
+        "india_vix": {
+          "skill": 0.026,
+          "dm_stat": 1.076,
+          "dm_p_fan_better": 0.141
+        },
+        "normal63": {
+          "skill": 0.0379,
+          "dm_stat": 1.324,
+          "dm_p_fan_better": 0.0928
+        },
+        "drift_rw": {
+          "skill": 0.0371,
+          "dm_stat": 2.086,
+          "dm_p_fan_better": 0.0185
+        },
+        "history1000": {
+          "skill": 0.0384,
+          "dm_stat": 1.606,
+          "dm_p_fan_better": 0.0542
+        }
+      }
+    },
+    "63": {
+      "methods": {
+        "fan": {
+          "n": 178,
+          "pinball19": 1.7972,
+          "crps_approx": 3.5945,
+          "coverage_50": 0.562,
+          "coverage_90": 0.961
+        },
+        "ewma_normal": {
+          "n": 178,
+          "pinball19": 1.977,
+          "crps_approx": 3.954,
+          "coverage_50": 0.433,
+          "coverage_90": 0.809
+        },
+        "garch": {
+          "n": 178,
+          "pinball19": 1.9255,
+          "crps_approx": 3.8511,
+          "coverage_50": 0.567,
+          "coverage_90": 0.989
+        },
+        "har": {
+          "n": 178,
+          "pinball19": 1.9342,
+          "crps_approx": 3.8684,
+          "coverage_50": 0.624,
+          "coverage_90": 1.0
+        },
+        "india_vix": {
+          "n": 178,
+          "pinball19": 1.9356,
+          "crps_approx": 3.8711,
+          "coverage_50": 0.478,
+          "coverage_90": 0.933
+        },
+        "normal63": {
+          "n": 178,
+          "pinball19": 1.9907,
+          "crps_approx": 3.9814,
+          "coverage_50": 0.421,
+          "coverage_90": 0.815
+        },
+        "drift_rw": {
+          "n": 178,
+          "pinball19": 1.8612,
+          "crps_approx": 3.7223,
+          "coverage_50": 0.489,
+          "coverage_90": 0.86
+        },
+        "history1000": {
+          "n": 178,
+          "pinball19": 1.862,
+          "crps_approx": 3.724,
+          "coverage_50": 0.618,
+          "coverage_90": 0.921
+        }
+      },
+      "fan_vs": {
+        "ewma_normal": {
+          "skill": 0.0909,
+          "dm_stat": 1.117,
+          "dm_p_fan_better": 0.132
+        },
+        "garch": {
+          "skill": 0.0666,
+          "dm_stat": 0.94,
+          "dm_p_fan_better": 0.1737
+        },
+        "har": {
+          "skill": 0.0708,
+          "dm_stat": 1.051,
+          "dm_p_fan_better": 0.1466
+        },
+        "india_vix": {
+          "skill": 0.0715,
+          "dm_stat": 0.956,
+          "dm_p_fan_better": 0.1695
+        },
+        "normal63": {
+          "skill": 0.0972,
+          "dm_stat": 1.232,
+          "dm_p_fan_better": 0.109
+        },
+        "drift_rw": {
+          "skill": 0.0343,
+          "dm_stat": 0.558,
+          "dm_p_fan_better": 0.2883
+        },
+        "history1000": {
+          "skill": 0.0348,
+          "dm_stat": 0.586,
+          "dm_p_fan_better": 0.279
+        }
+      }
+    }
+  },
+  "verdict_rule_fan_beats_in_both_periods": {
+    "1": {
+      "ewma_normal": "does not beat",
+      "garch": "does not beat",
+      "har": "does not beat",
+      "india_vix": "does not beat",
+      "normal63": "does not beat",
+      "drift_rw": "does not beat",
+      "history1000": "does not beat"
+    },
+    "5": {
+      "ewma_normal": "does not beat",
+      "garch": "does not beat",
+      "har": "does not beat",
+      "india_vix": "does not beat",
+      "normal63": "does not beat",
+      "drift_rw": "beats",
+      "history1000": "does not beat"
+    },
+    "21": {
+      "ewma_normal": "does not beat",
+      "garch": "does not beat",
+      "har": "beats",
+      "india_vix": "does not beat",
+      "normal63": "does not beat",
+      "drift_rw": "does not beat",
+      "history1000": "does not beat"
+    },
+    "63": {
+      "ewma_normal": "does not beat",
+      "garch": "does not beat",
+      "har": "does not beat",
+      "india_vix": "does not beat",
+      "normal63": "does not beat",
+      "drift_rw": "does not beat",
+      "history1000": "does not beat"
+    }
+  },
+  "params": {
+    "paths": 1000,
+    "step_sessions": 5,
+    "start": "2019-01-01",
+    "split": "2023-01-01",
+    "plan": "docs/baselines_plan.md"
+  }
+}
